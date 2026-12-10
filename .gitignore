@@ -1,0 +1,24 @@
+# IDEs e editores
+.idea/
+.vscode/
+*.iml
+
+# Ferramentas de assistentes
+.claude/
+CLAUDE.md
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+*~
+
+# Dados sensíveis de estudantes (notas, frequências)
+**/notas-da-disciplina/
+**/_relatorio-de-notas/

@@ -22,7 +22,7 @@
 
 | Projeto | Tema | Conteúdo | Arquivos |
 |:--:|:--|:--|:--|
-| PP01 | Arena Bot: Sistema Competitivo de Coleta | Unidades 1 a 4 | [📄 especificação](projetos-praticos/RUS0086_IA_PP01.pdf) · [📄 protocolo de avaliação](projetos-praticos/RUS0086_IA_PP01_protocolo-de-avaliacao.pdf) |
+| PP01 | Arena Bot: Sistema Competitivo de Coleta | Unidades 1 a 4 | [📄 especificação](projetos-praticos/RUS0086_IA_PP01.pdf) · [📄 protocolo de avaliação](projetos-praticos/RUS0086_IA_PP01_protocolo-de-avaliacao.pdf) · [💻 código do Arena Bot](projetos-praticos/arena-bot) |
 | PP02 | Reconhecimento de Dígitos Manuscritos em Tempo Real | Unidades 5 a 8 | [📄 especificação](projetos-praticos/RUS0086_IA_PP02.pdf) |
 
 ## 🗂️ Conteúdo

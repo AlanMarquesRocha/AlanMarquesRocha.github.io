@@ -26,7 +26,6 @@
 | [listas-de-exercicio](listas-de-exercicio) | Listas de exercícios |
 | [codigos](codigos) | Códigos desenvolvidos em sala |
 | [projetos-praticos](projetos-praticos) | Enunciados dos projetos práticos |
-| [material-complementar](material-complementar) | Artigos, leituras e referências extras |
 
 ---
 

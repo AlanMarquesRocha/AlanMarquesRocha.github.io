@@ -46,6 +46,13 @@
 | 06 | 03 | Árvores de Decisão com a base Iris | [📄 lista-06](listas-de-exercicio/RUS0310_ML_lista-06.pdf) · [📄 parte 2](listas-de-exercicio/RUS0310_ML_lista-06_parte-2.pdf) · [📄 versão completa](listas-de-exercicio/RUS0310_ML_lista-06_complexa.pdf) |
 | 07 | 05 | Aprendizagem Bayesiana: Naive Bayes gaussiano | [📄 lista-07](listas-de-exercicio/RUS0310_ML_lista-07.pdf) |
 
+## 🛠️ Projetos práticos
+
+| Projeto | Tema | Conteúdo | Arquivos |
+|:--:|:--|:--|:--|
+| PP01 | Predição de Evasão Estudantil no Ensino Superior | Unidades 1 a 4 | [📄 especificação](projetos-praticos/RUS0310_ML_PP01.pdf) · [📄 protocolo de avaliação](projetos-praticos/RUS0310_ML_PP01_protocolo-de-avaliacao.pdf) |
+| PP02 | Diagnóstico de Doenças Foliares com Redes Convolucionais e Transferência de Aprendizado | Unidades 5 a 8 | [📄 especificação](projetos-praticos/RUS0310_ML_PP02.pdf) |
+
 ## 🗂️ Pastas
 
 | Pasta | Descrição |
@@ -54,7 +61,6 @@
 | [listas-de-exercicio](listas-de-exercicio) | Listas de exercícios |
 | [codigos](codigos) | Códigos e notebooks usados em sala |
 | [projetos-praticos](projetos-praticos) | Enunciados dos projetos práticos |
-| [material-complementar](material-complementar) | Artigos, leituras e referências extras |
 
 ---
 

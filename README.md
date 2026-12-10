@@ -21,7 +21,7 @@ Prof. Alan Marques da Rocha
 
 ## 📚 Sobre o repositório
 
-Este repositório reúne os **materiais didáticos** das disciplinas que leciono na Universidade Federal do Ceará, Campus de Russas: slides de aula, listas de exercícios, códigos, projetos práticos e material complementar.
+Este repositório reúne os **materiais didáticos** das disciplinas que leciono na Universidade Federal do Ceará, Campus de Russas: slides de aula, listas de exercícios, códigos e projetos práticos.
 
 Os materiais estão organizados **por semestre letivo** e, dentro de cada semestre, **por disciplina**, sempre identificada pelo seu código oficial.
 
@@ -59,16 +59,13 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
  ┃ ┃ ┣ 📂 aulas/                           # slides e notas de aula
  ┃ ┃ ┣ 📂 listas-de-exercicio/
  ┃ ┃ ┣ 📂 codigos/                         # códigos usados em sala
- ┃ ┃ ┣ 📂 projetos-praticos/
- ┃ ┃ ┗ 📂 material-complementar/
+ ┃ ┃ ┗ 📂 projetos-praticos/
  ┃ ┣ 📂 RUS0310-aprendizado-de-maquina/
  ┃ ┃ ┗ ...
  ┃ ┗ 📂 RUS0090-ingles-instrumental-I/
  ┃   ┣ 📂 aulas/
  ┃   ┣ 📂 atividades/
- ┃   ┣ 📂 listas-de-exercicio/
- ┃   ┣ 📂 material-complementar/
- ┃   ┗ 📂 projeto-final/
+ ┃   ┗ 📂 listas-de-exercicio/
  ┣ 📂 2027.1/
  ┃ ┣ 📂 RUS0059-linguagens-de-programacao/
  ┃ ┃ ┗ ...

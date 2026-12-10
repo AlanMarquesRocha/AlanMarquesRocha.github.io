@@ -25,8 +25,6 @@
 | [aulas](aulas) | Slides e notas de aula |
 | [atividades](atividades) | Atividades em sala |
 | [listas-de-exercicio](listas-de-exercicio) | Listas de exercícios |
-| [material-complementar](material-complementar) | Textos e leituras de apoio |
-| [projeto-final](projeto-final) | Orientações do projeto final |
 
 ---
 

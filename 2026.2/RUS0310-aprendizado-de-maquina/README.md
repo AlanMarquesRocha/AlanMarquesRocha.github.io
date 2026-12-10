@@ -18,7 +18,35 @@
 | **Pré-requisito** | RUS0008 — Probabilidade e Estatística |
 | **Professor** | Alan Marques da Rocha |
 
-## 🗂️ Conteúdo
+## 📑 Aulas
+
+| Unidade | Tema | Slides |
+|:--:|:--|:--|
+| 00 | Apresentação da disciplina | [📄 aula-00](aulas/RUS0310_ML_aula-00.pdf) |
+| 01 | Introdução ao Aprendizado de Máquina: conceitos, tipos, etapas e paradigmas | [📄 unidade-01](aulas/RUS0310_ML_unidade-01.pdf) |
+| 02 | Extração de Características: preparação dos dados, extração e seleção de atributos | [📄 unidade-02](aulas/RUS0310_ML_unidade-02.pdf) |
+| 03 | Árvores de Decisão: indução, critérios de divisão, poda e avaliação | [📄 unidade-03](aulas/RUS0310_ML_unidade-03.pdf) · [📄 unidade-03 (v2, exercícios guiados)](aulas/RUS0310_ML_unidade-03_v2.pdf) |
+| 04 | Aprendizagem Baseada em Instâncias: k-NN, medidas de distância e avaliação de desempenho | [📄 unidade-04](aulas/RUS0310_ML_unidade-04.pdf) |
+| 05 | Aprendizagem Bayesiana: classificação probabilística e Naive Bayes | [📄 unidade-05](aulas/RUS0310_ML_unidade-05.pdf) |
+| 06 | Redes Neurais Artificiais: Perceptron, MLP e retropropagação, redes convolucionais | [📄 parte 1](aulas/RUS0310_ML_unidade-06_parte-1.pdf) · [📄 parte 2](aulas/RUS0310_ML_unidade-06_parte-2.pdf) · [📄 parte 3](aulas/RUS0310_ML_unidade-06_parte-3.pdf) |
+| 07 | Máquinas de Vetores de Suporte (SVM): margem, margem suave e kernels | [📄 unidade-07](aulas/RUS0310_ML_unidade-07.pdf) |
+| 08 | Tópicos Avançados em Aprendizado de Máquina | [📄 unidade-08](aulas/RUS0310_ML_unidade-08.pdf) |
+| 09 | Projeto de Sistemas Inteligentes | Desenvolvida nos projetos práticos PP01 e PP02 |
+
+## ✍️ Listas de exercícios
+
+| Lista | Unidade | Tema | Arquivo |
+|:--:|:--:|:--|:--|
+| 00 | — | Revisão dos conceitos matemáticos essenciais | [📄 lista-00](listas-de-exercicio/RUS0310_ML_lista-00.pdf) |
+| 01 | 01 | Introdução ao Aprendizado de Máquina | [📄 lista-01](listas-de-exercicio/RUS0310_ML_lista-01.pdf) |
+| 02 | 02 | Extração de Características | [📄 lista-02](listas-de-exercicio/RUS0310_ML_lista-02.pdf) |
+| 03 | 02 | Redução de dimensionalidade: Análise de Componentes Principais (PCA) | [📄 lista-03](listas-de-exercicio/RUS0310_ML_lista-03.pdf) |
+| 04 | 04 | k-NN, medidas de distância e avaliação | [📄 lista-04](listas-de-exercicio/RUS0310_ML_lista-04.pdf) |
+| 05 | 04 | Implementação do k-NN do zero com a base Iris | [📄 lista-05](listas-de-exercicio/RUS0310_ML_lista-05.pdf) |
+| 06 | 03 | Árvores de Decisão com a base Iris | [📄 lista-06](listas-de-exercicio/RUS0310_ML_lista-06.pdf) · [📄 parte 2](listas-de-exercicio/RUS0310_ML_lista-06_parte-2.pdf) · [📄 versão completa](listas-de-exercicio/RUS0310_ML_lista-06_complexa.pdf) |
+| 07 | 05 | Aprendizagem Bayesiana: Naive Bayes gaussiano | [📄 lista-07](listas-de-exercicio/RUS0310_ML_lista-07.pdf) |
+
+## 🗂️ Pastas
 
 | Pasta | Descrição |
 |:--|:--|

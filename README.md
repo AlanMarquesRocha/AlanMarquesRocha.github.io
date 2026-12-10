@@ -9,7 +9,7 @@ Prof. Alan Marques da Rocha
 
 <p>
   <img src="https://img.shields.io/badge/UFC-Campus%20de%20Russas-1E5A96?style=for-the-badge" alt="UFC Campus de Russas"/>
-  <img src="https://img.shields.io/badge/Semestre%20atual-2026.2-E5B42E?style=for-the-badge" alt="Semestre atual 2026.2"/>
+  <img src="https://img.shields.io/badge/Semestres-2026.2%20%7C%202027.1-E5B42E?style=for-the-badge" alt="Semestres 2026.2 e 2027.1"/>
   <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-2E8B57?style=for-the-badge" alt="Licença MIT"/>
 </p>
 
@@ -24,6 +24,15 @@ Prof. Alan Marques da Rocha
 Este repositório reúne os **materiais didáticos** das disciplinas que leciono na Universidade Federal do Ceará, Campus de Russas: slides de aula, listas de exercícios, códigos, projetos práticos e material complementar.
 
 Os materiais estão organizados **por semestre letivo** e, dentro de cada semestre, **por disciplina**, sempre identificada pelo seu código oficial.
+
+---
+
+## 🗓️ Semestre 2027.1
+
+| Código | Disciplina | Curso | CH | Caráter | Pasta |
+|:------:|:-----------|:------|:--:|:-------:|:-----:|
+| `RUS0059` | 💻 **Linguagens de Programação** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0059-linguagens-de-programacao) |
+| `RUS0072` | 🔣 **Linguagens Formais e Autômatos** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0072-linguagens-formais-e-automatos) |
 
 ---
 
@@ -42,6 +51,11 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 ```text
 📦 ufc-russas-disciplinas
  ┣ 📂 assets/                              # imagens usadas na documentação
+ ┣ 📂 2027.1/
+ ┃ ┣ 📂 RUS0059-linguagens-de-programacao/
+ ┃ ┃ ┗ ...
+ ┃ ┗ 📂 RUS0072-linguagens-formais-e-automatos/
+ ┃   ┗ ...
  ┣ 📂 2026.2/                              # semestre letivo
  ┃ ┣ 📂 RUS0086-inteligencia-artificial/
  ┃ ┃ ┣ 📂 aulas/                           # slides e notas de aula

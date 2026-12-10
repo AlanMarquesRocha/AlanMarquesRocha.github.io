@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/brasao-ufc.png" alt="Brasão da Universidade Federal do Ceará" width="110"/>
+<img src="assets/logo-ufc-russas.png" alt="Universidade Federal do Ceará – Campus de Russas" width="200"/>
 
 # Materiais de Disciplinas · UFC Campus de Russas
 

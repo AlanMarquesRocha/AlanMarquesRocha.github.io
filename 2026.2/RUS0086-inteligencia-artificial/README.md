@@ -18,6 +18,16 @@
 | **Pré-requisito** | RUS0062 — Lógica para Computação |
 | **Professor** | Alan Marques da Rocha |
 
+## ✍️ Listas de exercícios
+
+| Lista | Unidade | Tema | Arquivo |
+|:--:|:--:|:--|:--|
+| 00 | — | Revisão dos conceitos matemáticos essenciais | [📄 lista-00](listas-de-exercicio/RUS0086_IA_lista-00.pdf) |
+| 01 | 01 | Introdução à Inteligência Artificial | [📄 lista-01](listas-de-exercicio/RUS0086_IA_lista-01.pdf) |
+| 02 | 02 | Agentes Inteligentes: conceito, estrutura e racionalidade | [📄 lista-02](listas-de-exercicio/RUS0086_IA_lista-02.pdf) |
+| 03 | 03 | Busca heurística: admissibilidade, busca gulosa e A* | [📄 lista-03](listas-de-exercicio/RUS0086_IA_lista-03.pdf) |
+| 05 | 05 | Aprendizado | [📄 lista-05](listas-de-exercicio/RUS0086_IA_lista-05.pdf) |
+
 ## 🛠️ Projetos práticos
 
 | Projeto | Tema | Conteúdo | Arquivos |

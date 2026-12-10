@@ -2,7 +2,7 @@
 
 <img src="assets/logo-ufc-russas.png" alt="Universidade Federal do Ceará – Campus de Russas" width="200"/>
 
-# Materiais de Disciplinas · UFC Campus de Russas
+# Materiais de Disciplinas · UFC Campus de Russas (Em construção)
 
 **Universidade Federal do Ceará — Campus de Russas**<br/>
 Prof. Alan Marques da Rocha

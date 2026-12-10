@@ -50,7 +50,7 @@
 
 | Projeto | Tema | Conteúdo | Arquivos |
 |:--:|:--|:--|:--|
-| PP01 | Predição de Evasão Estudantil no Ensino Superior | Unidades 1 a 4 | [📄 especificação](projetos-praticos/RUS0310_ML_PP01.pdf) · [📄 protocolo de avaliação](projetos-praticos/RUS0310_ML_PP01_protocolo-de-avaliacao.pdf) |
+| PP01 | Predição de Evasão Estudantil no Ensino Superior | Unidades 1 a 4 | [📄 especificação](projetos-praticos/RUS0310_ML_PP01.pdf) |
 | PP02 | Diagnóstico de Doenças Foliares com Redes Convolucionais e Transferência de Aprendizado | Unidades 5 a 8 | [📄 especificação](projetos-praticos/RUS0310_ML_PP02.pdf) |
 
 ## 🗂️ Pastas

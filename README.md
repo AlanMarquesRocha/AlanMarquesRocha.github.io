@@ -27,15 +27,6 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 
 ---
 
-## 🗓️ Semestre 2027.1
-
-| Código | Disciplina | Curso | CH | Caráter | Pasta |
-|:------:|:-----------|:------|:--:|:-------:|:-----:|
-| `RUS0059` | 💻 **Linguagens de Programação** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0059-linguagens-de-programacao) |
-| `RUS0072` | 🔣 **Linguagens Formais e Autômatos** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0072-linguagens-formais-e-automatos) |
-
----
-
 ## 🗓️ Semestre 2026.2
 
 | Código | Disciplina | Curso | CH | Caráter | Pasta |
@@ -46,16 +37,23 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 
 ---
 
+## 🗓️ Semestre 2027.1
+
+| Código | Disciplina | Curso | CH | Caráter | Pasta |
+|:------:|:-----------|:------|:--:|:-------:|:-----:|
+| `RUS0059` | 💻 **Linguagens de Programação** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0059-linguagens-de-programacao) |
+| `RUS0072` | 🔣 **Linguagens Formais e Autômatos** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0072-linguagens-formais-e-automatos) |
+| `RUS0086` | 🤖 **Inteligência Artificial** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2026.2/RUS0086-inteligencia-artificial) ¹ |
+
+¹ O material de Inteligência Artificial é o mesmo de 2026.2 e fica na pasta daquele semestre.
+
+---
+
 ## 🗂️ Estrutura
 
 ```text
 📦 ufc-russas-disciplinas
  ┣ 📂 assets/                              # imagens usadas na documentação
- ┣ 📂 2027.1/
- ┃ ┣ 📂 RUS0059-linguagens-de-programacao/
- ┃ ┃ ┗ ...
- ┃ ┗ 📂 RUS0072-linguagens-formais-e-automatos/
- ┃   ┗ ...
  ┣ 📂 2026.2/                              # semestre letivo
  ┃ ┣ 📂 RUS0086-inteligencia-artificial/
  ┃ ┃ ┣ 📂 aulas/                           # slides e notas de aula
@@ -71,6 +69,11 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
  ┃   ┣ 📂 listas-de-exercicio/
  ┃   ┣ 📂 material-complementar/
  ┃   ┗ 📂 projeto-final/
+ ┣ 📂 2027.1/
+ ┃ ┣ 📂 RUS0059-linguagens-de-programacao/
+ ┃ ┃ ┗ ...
+ ┃ ┗ 📂 RUS0072-linguagens-formais-e-automatos/
+ ┃   ┗ ...
  ┣ 📜 LICENSE
  ┗ 📜 README.md
 ```

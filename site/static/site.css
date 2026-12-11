@@ -616,22 +616,24 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .zoom-barra {
   position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 6;
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px;
-  background: var(--azul-800); border: 2px solid var(--ouro); border-right: 0;
-  border-radius: 12px 0 0 12px; box-shadow: var(--sombra-forte);
+  background: rgba(255, 255, 255, .72);              /* clara e um pouco transparente */
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(15, 46, 87, .18); border-right: 0;
+  border-radius: 12px 0 0 12px; box-shadow: 0 4px 14px rgba(15, 46, 87, .18);
 }
 .zoom-barra[hidden] { display: none; }
 .zoom-barra button {
-  width: 34px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #fff;
+  width: 34px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #0f2e57;
   display: grid; place-items: center; cursor: pointer; font: inherit; transition: background .15s;
 }
-.zoom-barra button:hover:not(:disabled) { background: var(--azul-600); }
-.zoom-barra button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 1px; }
+.zoom-barra button:hover:not(:disabled) { background: rgba(15, 46, 87, .1); }
+.zoom-barra button:focus-visible { outline: 2px solid #0f2e57; outline-offset: 1px; }
 .zoom-barra button:disabled { opacity: .35; cursor: default; }
 .zoom-barra svg { width: 18px; height: 18px; fill: currentColor; }
-.zoom-barra .zoom-valor { font-size: .68rem; font-weight: 700; letter-spacing: .01em; color: var(--ouro); height: 22px; }
+.zoom-barra .zoom-valor { font-size: .68rem; font-weight: 700; letter-spacing: .01em; color: #0f2e57; height: 22px; }
 /* em celulares e tablets a barra fica um pouco mais compacta para cobrir menos o conteúdo */
 @media (max-width: 700px) {
-  .zoom-barra { padding: 4px 3px; border-radius: 10px 0 0 10px; opacity: .92; }
+  .zoom-barra { padding: 4px 3px; border-radius: 10px 0 0 10px; }
   .zoom-barra button { width: 30px; height: 30px; }
   .zoom-barra .zoom-valor { height: 20px; font-size: .62rem; }
 }

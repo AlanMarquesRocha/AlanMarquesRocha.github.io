@@ -1,0 +1,7 @@
+# Logos das instituições exibidas na formação acadêmica (página Sobre).
+# nome da instituição (como aparece no Lattes ou em formacao_extra) -> imagem em site/static/instituicoes/.
+# Sem imagem, aparece um selo com a sigla.
+"Universidade Federal do Ceará": {imagem: ufc.png, sigla: UFC}
+"Universidade de São Paulo": {imagem: usp.png, sigla: USP}
+"Universidade Norte do Paraná": {sigla: UNOPAR}
+"Instituto Federal de Educação, Ciência e Tecnologia do Ceará": {imagem: ifce.png, sigla: IFCE}

@@ -300,6 +300,10 @@ conteudo:
   "Rede neural convolucional híbrida otimizada por algoritmos genéticos para classificação em imagens eletroluminescentes de células fotovoltaicas": "Red neuronal convolucional híbrida optimizada por algoritmos genéticos para la clasificación de imágenes electroluminiscentes de células fotovoltaicas"
   "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacional": "Detección de Fallas en Células de Módulos Fotovoltaicos mediante Visión por Computadora"
 
+  # formação extra (config.yml)
+  "Ensino médio integrado ao técnico": "Enseñanza media técnica"
+  "Telecomunicações": "Telecomunicaciones"
+
 padroes:
   - { de: '^Aula (\d+)$', para: 'Clase \1' }
   - { de: '^Aulas (\d+) e (\d+)$', para: 'Clases \1 y \2' }

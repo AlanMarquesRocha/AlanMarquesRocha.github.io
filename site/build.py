@@ -98,6 +98,23 @@ def ferramentas_html(logos: dict):
     return ferramenta, ordenar
 
 
+def instituicoes_html() -> "callable":
+    """instituicao(nome) -> logo pequena da instituição (ou selo com a sigla), conforme site/instituicoes.yml."""
+    arq = SITE / "instituicoes.yml"
+    dados = yaml.safe_load(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    dados = {k.lower(): v for k, v in (dados or {}).items()}
+
+    def instituicao(nome):
+        d = dados.get(str(nome).lower())
+        if not d:
+            return Markup("")
+        if d.get("imagem"):
+            return Markup(f'<span class="inst-logo" title="{html.escape(str(nome))}">'
+                          f'<img src="{{{{RAIZ}}}}static/instituicoes/{d["imagem"]}" alt="{html.escape(d.get("sigla", nome))}"></span>')
+        return Markup(f'<span class="inst-logo inst-sigla" title="{html.escape(str(nome))}">{html.escape(d.get("sigla", ""))}</span>')
+    return instituicao
+
+
 def localizador(codigo: str, tr: "Tradutor"):
     """Texto no idioma da página para os dados dos projetos.
 
@@ -845,6 +862,11 @@ class Construtor:
             self.zipar(proj)
         self.tradutores = []
         ferramenta, ordenar_ferramentas = ferramentas_html(carregar_logos())
+        instituicao = instituicoes_html()
+        # formação: a do Lattes mais a de config.yml (formacao_extra), da mais recente para a mais antiga
+        formacao = list((self.lattes or {}).get("formacao", [])) + list(prof.get("formacao_extra") or [])
+        formacao.sort(key=lambda f: -((f.get("fim") or f.get("inicio") or 9999)
+                                      if f.get("fim") or f.get("inicio") else 9999))
 
         for codigo, prefixo, lang_html in IDIOMAS:
             tr = Tradutor(codigo, lang_html)
@@ -863,7 +885,8 @@ class Construtor:
                          t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
                          md=lambda texto, base, tr=tr: self.inline(texto, base, tr),
                          loc=localizador(codigo, tr),
-                         ferramenta=ferramenta, ordenar_ferramentas=ordenar_ferramentas)
+                         ferramenta=ferramenta, ordenar_ferramentas=ordenar_ferramentas,
+                         instituicao=instituicao, formacao=formacao)
 
             def pagina(destino: str, template: str, prefixo=prefixo, comum=comum, **ctx):
                 caminho = prefixo + destino

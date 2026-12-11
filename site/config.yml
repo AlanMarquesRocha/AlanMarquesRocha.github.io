@@ -58,6 +58,12 @@ professor:
   mostrar_atuacao: false
   # E-mail público (opcional). Vazio = não aparece no site.
   email: ""
+  # Formações que não estão no Lattes (aparecem na formação acadêmica, em ordem cronológica).
+  formacao_extra:
+    - nivel: "Ensino médio integrado ao técnico"
+      curso: "Telecomunicações"
+      instituicao: "Instituto Federal de Educação, Ciência e Tecnologia do Ceará"
+      fim: 2012
   # Áreas de atuação (página Sobre), com as traduções. Vazio = usa as áreas do Lattes.
   areas:
     - {pt: "Inteligência Artificial", en: "Artificial Intelligence", es: "Inteligencia Artificial"}

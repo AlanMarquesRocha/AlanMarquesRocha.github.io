@@ -31,16 +31,16 @@
       </section>
       {% endif %}
 
-      {% if lattes and lattes.formacao %}
+      {% if formacao %}
       <section>
         <h2>{{ _('formacao') }}</h2>
         <ol class="linha-tempo">
-          {% for f in lattes.formacao %}
+          {% for f in formacao %}
           <li>
             <span class="lt-ano">{{ m.periodo(f.inicio, f.fim, _) }}</span>
             <div>
               <strong>{% if f.curso %}{{ _('nivel_em', nivel=t(f.nivel), curso=t(f.curso)) }}{% else %}{{ t(f.nivel) }}{% endif %}</strong>
-              <span class="lt-inst">{{ f.instituicao }}</span>
+              <span class="lt-inst">{{ instituicao(f.instituicao) }}<span>{{ f.instituicao }}</span></span>
               {% if f.titulo %}{% set titulo = t(f.titulo) %}<span class="lt-titulo"{% if lang != "pt" and titulo == f.titulo %} lang="pt-BR"{% endif %}>{{ titulo }}</span>{% endif %}
               {% if f.orientador and f.orientador not in ["-", "—", "–"] %}<span class="lt-obs">{{ _('orientacao') }}: {{ f.orientador }}</span>{% endif %}
             </div>

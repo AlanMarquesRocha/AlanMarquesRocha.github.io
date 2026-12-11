@@ -2,6 +2,10 @@
 <html lang="{{ lang_html }}">
 <head>
   <meta charset="utf-8">
+  {#- Política de segurança de conteúdo: só recursos do próprio site; o formulário fala apenas com o Web3Forms.
+      Fica logo após o charset para valer antes de qualquer outro recurso. -#}
+  <meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}{{ site.titulo }}{% endblock %}</title>
   <meta name="description" content="{% block descricao %}{{ _('descricao_site') }}{% endblock %}">
@@ -17,7 +21,7 @@
   <link rel="icon" href="{{ raiz }}static/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="{{ raiz }}static/fonts/selawik-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ raiz }}static/site.css">
-  <script>document.documentElement.dataset.tema = localStorage.getItem("tema") || "";</script>
+  <script src="{{ raiz }}static/tema.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">{{ _('pular') }}</a>

@@ -43,12 +43,24 @@ O workflow só publica se todas as etapas passarem:
 | Regras de publicação (`site/checar.py`, `site/seguranca.py`) | nomes proibidos (resoluções, notas, protocolos...) e o **conteúdo** dos arquivos: segredos, CPF válido, matrícula com número, e-mail `@alu.ufc.br`, tipo de arquivo, tamanho, links simbólicos, SVG com script; PDFs são lidos por dentro |
 | Testes (`site/tests/`) | regras acima e filtragem de HTML, com dados sintéticos |
 | Links | nenhum link interno quebrado |
+| CSP (`checar.py csp`) | toda página tem a política de segurança de conteúdo antes de qualquer recurso e nenhuma tem script, estilo ou evento embutido |
 
 Outras proteções:
 - O HTML dos READMEs de código passa por um filtro (`nh3`) que remove scripts, eventos, estilos e esquemas de URL perigosos.
 - As Actions são fixadas pelo SHA do commit; o Dependabot propõe atualizações mensais para revisão.
 - No GitHub estão ligados: Secret Scanning, Push Protection e alertas/correções do Dependabot.
 - O formulário só mostra sucesso com confirmação explícita do serviço e desiste após 15 s.
+- **CSP** (meta tag em `base.html`, texto em `build.py`): scripts, estilos, fontes e imagens só do próprio site;
+  a única conexão externa permitida é o envio do formulário ao Web3Forms; sem `<object>`, `<iframe>` nem `<base>`.
+  Por isso **não** coloque `<script>`, `style="..."` ou `onclick` no HTML: use `site/static/site.js` e `site.css`.
+  O tema (`tema.js`) e os redirecionamentos (`redirecionar.js`) ficam em arquivos próprios pelo mesmo motivo.
+- `Referrer-Policy` por meta tag: outros sites recebem só a origem, não o endereço completo da página.
+- Vulnerabilidades são relatadas pelo relato privado do GitHub (ver `SECURITY.md`).
+
+Limitações do GitHub Pages (risco residual aceito): não é possível definir cabeçalhos HTTP próprios. Ficam de fora
+`frame-ancestors`/`X-Frame-Options` (o site pode ser exibido dentro de outro site), `Permissions-Policy`,
+`X-Content-Type-Options` e HSTS próprio. O site não tem login nem ações sensíveis, o que reduz o impacto. Se esses
+cabeçalhos passarem a ser exigidos, será preciso outra hospedagem (por exemplo, Cloudflare Pages ou Netlify).
 
 A verificação de conteúdo é uma rede de segurança, não uma garantia: um arquivo com dados de alunos fica
 público no repositório no momento em que é enviado, mesmo que a publicação no site seja barrada.

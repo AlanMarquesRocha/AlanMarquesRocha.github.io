@@ -28,14 +28,23 @@ from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlparse
 
 import markdown
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seguranca  # noqa: E402
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
+
+# Política de segurança de conteúdo (CSP), aplicada por meta tag porque o GitHub Pages não aceita cabeçalhos próprios.
+# Nada de script ou estilo embutido no HTML: tudo vem de arquivos do próprio site.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
+       "connect-src https://api.web3forms.com; form-action https://api.web3forms.com; "
+       "object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests")
+CSP_REDIRECIONAMENTO = "default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'"
 
 SITE = Path(__file__).resolve().parent
 RAIZ = SITE.parent
@@ -895,14 +904,15 @@ class Construtor:
                          ferramenta=ferramenta, ordenar_ferramentas=ordenar_ferramentas,
                          instituicao=instituicao, formacao=formacao)
 
-            def pagina(destino: str, template: str, prefixo=prefixo, comum=comum, **ctx):
+            def pagina(destino: str, template: str, prefixo=prefixo, comum=comum, raiz_fixa=None, **ctx):
                 caminho = prefixo + destino
-                raiz = "../" * caminho.count("/")
+                # a 404 é servida em qualquer endereço, então usa caminhos a partir da raiz do domínio
+                raiz = raiz_fixa if raiz_fixa is not None else "../" * caminho.count("/")
                 pag = raiz + prefixo
                 alternativas = [{"codigo": c, "lang": lh, "url": raiz + px + destino, "atual": c == comum["lang"],
                                  "absoluta": cfg["site"]["url"] + px + destino.removesuffix("index.html")}
                                 for c, px, lh in IDIOMAS]
-                html_ = env.get_template(template).render(**comum, **ctx, raiz=raiz, pag=pag,
+                html_ = env.get_template(template).render(**comum, **ctx, raiz=raiz, pag=pag, csp=CSP,
                                                           pagina_atual=destino, alternativas=alternativas)
                 html_ = html_.replace("{{RAIZ}}", raiz).replace("{{PAG}}", pag)
                 alvo = self.saida / caminho
@@ -932,7 +942,7 @@ class Construtor:
                 pagina("publicacoes/index.html", "publicacoes.html", secao="publicacoes")
             pagina("privacidade/index.html", "privacidade.html", secao="privacidade")
             if codigo == "pt":
-                pagina("404.html", "404.html", secao="")
+                pagina("404.html", "404.html", secao="", raiz_fixa=urlparse(cfg["site"]["url"]).path or "/")
 
         if pubs:
             (self.saida / "publicacoes" / "publicacoes.bib").write_text(self.bibtex(pubs), encoding="utf-8")
@@ -965,16 +975,18 @@ class Construtor:
         for antigo in self.config.get("redirecionar_de") or []:
             antigo = antigo.strip("/")
             for pagina in [p for p in self.paginas if not p.endswith("404.html")]:
-                destino_rel = "../" * (antigo.count("/") + 1 + pagina.count("/")) + pagina
+                raiz_rel = "../" * (antigo.count("/") + 1 + pagina.count("/"))
+                destino_rel = raiz_rel + pagina
                 absoluto = base + pagina.removesuffix("index.html")
                 alvo = self.saida / antigo / pagina
                 alvo.parent.mkdir(parents=True, exist_ok=True)
                 alvo.write_text(
                     "<!DOCTYPE html>\n<html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"
+                    f"<meta http-equiv=\"Content-Security-Policy\" content=\"{CSP_REDIRECIONAMENTO}\">"
                     f"<title>Página movida</title><link rel=\"canonical\" href=\"{absoluto}\">"
                     "<meta name=\"robots\" content=\"noindex\">"
                     f"<meta http-equiv=\"refresh\" content=\"0; url={destino_rel}\">"
-                    f"<script>location.replace({json.dumps(destino_rel)} + location.hash)</script></head>"
+                    f"<script src=\"{raiz_rel}static/redirecionar.js\" data-destino=\"{html.escape(destino_rel)}\"></script></head>"
                     f"<body><p>Esta página mudou para <a href=\"{destino_rel}\">{absoluto}</a>.</p></body></html>\n",
                     encoding="utf-8")
 

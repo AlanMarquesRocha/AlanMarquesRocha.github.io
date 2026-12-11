@@ -184,17 +184,6 @@ conteudo:
   "Professor": "Profesor"
   "Professor Assistente": "Profesor Asistente"
   "Universidade Federal do Ceará — Campus de Russas": "Universidad Federal de Ceará — Campus de Russas"
-  "Alan Marques da Rocha atualmente é doutorando na área de sinais e sistemas com linha de pesquisa em processamento de sinais e imagens pelo Programa de Pós-graduação em Engenharia de Teleinformática do Centro de Tecnologia da Universidade Federal do Ceará (PPGETI/UFC). Possui mestrado na linha de pesquisa de algoritmos e computação distribuída em Engenharia Elétrica e Computação (PPGEEC/UFC, 2024), MBA em Data Science e Analytics pela Escola Superior de Agricultura Luiz de Queiroz da Universidade de São Paulo (USP/ESALQ, 2024), Pós-graduação em Inteligência Artificial e Machine Learning pela (UNOPAR, 2023) e bacharelado em Engenharia Elétrica com ênfase em computação (UFC, 2021). Cursou o ensino médio integrado em Telecomunicações no Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE, 2012). Tem interesse nas seguintes áreas: Aprendizado de máquina, aprendizado profundo, reconhecimento de padrões e visão computacional.": >-
-    Alan Marques da Rocha es actualmente doctorando en el área de señales y sistemas, con línea de
-    investigación en procesamiento de señales e imágenes, en el Programa de Posgrado en Ingeniería de
-    Teleinformática del Centro de Tecnología de la Universidad Federal de Ceará (PPGETI/UFC). Tiene
-    maestría en Ingeniería Eléctrica y de Computación, en la línea de investigación de algoritmos y
-    computación distribuida (PPGEEC/UFC, 2024), MBA en Data Science y Analytics por la Escuela Superior
-    de Agricultura Luiz de Queiroz de la Universidad de São Paulo (USP/ESALQ, 2024), especialización en
-    Inteligencia Artificial y Machine Learning (UNOPAR, 2023) y grado en Ingeniería Eléctrica con
-    énfasis en computación (UFC, 2021). Cursó la enseñanza media integrada en Telecomunicaciones en el
-    Instituto Federal de Educación, Ciencia y Tecnología de Ceará (IFCE, 2012). Áreas de interés:
-    aprendizaje automático, aprendizaje profundo, reconocimiento de patrones y visión por computadora.
 
   # formación y áreas (Lattes)
   "Doutorado": "Doctorado"
@@ -292,6 +281,11 @@ conteudo:
 
   # projetos (Lattes)
   "O grupo realiza pesquisas na área de engenharia biomédica, bem como discute e desenvolve novas tecnologias e métodos computacionais utilizando processamento de sinais, visão computacional e ciência de dados. O grupo é aberto e mantém contínua conversa e negociação para a criação e fortalecimento de parcerias em PDI nacionais e internacionais, acadêmicas e empresariais. O grupo é composto por alunos de graduação, mestrado, doutorado, pesquisadores em pós-doutorado, além de pesquisadores e colaboradores externos. O grupo é liderado pelo Prof. Dr. Victor Hugo e Prof. Dr. Paulo Cortez": "El grupo realiza investigaciones en el área de ingeniería biomédica y discute y desarrolla nuevas tecnologías y métodos computacionales utilizando procesamiento de señales, visión por computadora y ciencia de datos. El grupo es abierto y mantiene un diálogo y una negociación continuos para crear y fortalecer alianzas de I+D+i nacionales e internacionales, académicas y empresariales. Está compuesto por estudiantes de grado, maestría y doctorado, investigadores posdoctorales, además de investigadores y colaboradores externos. El grupo está liderado por el Prof. Dr. Victor Hugo y el Prof. Dr. Paulo Cortez."
+
+  # títulos de tese, dissertação e TCC (Lattes)
+  "Aprendizado Profundo com Regularização Biomecânica Diferenciável para Segmentação Espaço-Temporal do Ventrículo Esquerdo e Estimativa da Fração de Ejeção em Ecocardiografia": "Aprendizaje Profundo con Regularización Biomecánica Diferenciable para la Segmentación Espaciotemporal del Ventrículo Izquierdo y la Estimación de la Fracción de Eyección en Ecocardiografía"
+  "Rede neural convolucional híbrida otimizada por algoritmos genéticos para classificação em imagens eletroluminescentes de células fotovoltaicas": "Red neuronal convolucional híbrida optimizada por algoritmos genéticos para la clasificación de imágenes electroluminiscentes de células fotovoltaicas"
+  "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacoonal": "Detección de Fallas en Células de Módulos Fotovoltaicos mediante Visión por Computadora"
 
 padroes:
   - { de: '^Aula (\d+)$', para: 'Clase \1' }

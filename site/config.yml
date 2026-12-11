@@ -19,8 +19,41 @@ professor:
   instituicao: "Universidade Federal do Ceará — Campus de Russas"
   # Foto opcional: coloque o arquivo em site/static/ e informe o nome (ex.: foto.jpg).
   foto: "foto.jpg"
-  # Texto de apresentação. Vazio = usa o resumo do Lattes.
-  bio: ""
+  # Texto de apresentação (página inicial e Sobre), com as versões em inglês e espanhol.
+  # Ao editar o texto em português, ajuste também bio_en e bio_es. Vazio = usa o resumo do Lattes.
+  bio: >-
+    Doutorando na área de sinais e sistemas com linha de pesquisa em processamento de sinais e imagens
+    pelo Programa de Pós-graduação em Engenharia de Teleinformática do Centro de Tecnologia da
+    Universidade Federal do Ceará (PPGETI/UFC). Possui mestrado na linha de pesquisa de algoritmos e
+    computação distribuída em Engenharia Elétrica e Computação (PPGEEC/UFC, 2024), MBA em Data Science e
+    Analytics pela Escola Superior de Agricultura Luiz de Queiroz da Universidade de São Paulo
+    (USP/ESALQ, 2024), Pós-graduação em Inteligência Artificial e Machine Learning pela (UNOPAR, 2023) e
+    bacharelado em Engenharia Elétrica com ênfase em computação (UFC, 2021). Cursou o ensino médio
+    integrado em Telecomunicações no Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE,
+    2012). Tem interesse nas seguintes áreas: Aprendizado de máquina, aprendizado profundo,
+    reconhecimento de padrões e visão computacional.
+  bio_en: >-
+    Ph.D. candidate in signals and systems, with research in signal and image processing, at the
+    Graduate Program in Teleinformatics Engineering of the Technology Center of the Federal University
+    of Ceará (PPGETI/UFC). Holds a master's degree in Electrical and Computer Engineering, in the
+    research line of algorithms and distributed computing (PPGEEC/UFC, 2024), an MBA in Data Science and
+    Analytics from the Luiz de Queiroz College of Agriculture of the University of São Paulo (USP/ESALQ,
+    2024), a graduate specialization in Artificial Intelligence and Machine Learning (UNOPAR, 2023) and
+    a bachelor's degree in Electrical Engineering with emphasis on computing (UFC, 2021). Completed a
+    technical high school program in Telecommunications at the Federal Institute of Education, Science
+    and Technology of Ceará (IFCE, 2012). Research interests: machine learning, deep learning, pattern
+    recognition and computer vision.
+  bio_es: >-
+    Doctorando en el área de señales y sistemas, con línea de investigación en procesamiento de señales
+    e imágenes, en el Programa de Posgrado en Ingeniería de Teleinformática del Centro de Tecnología de
+    la Universidad Federal de Ceará (PPGETI/UFC). Tiene maestría en Ingeniería Eléctrica y de
+    Computación, en la línea de investigación de algoritmos y computación distribuida (PPGEEC/UFC,
+    2024), MBA en Data Science y Analytics por la Escuela Superior de Agricultura Luiz de Queiroz de la
+    Universidad de São Paulo (USP/ESALQ, 2024), especialización en Inteligencia Artificial y Machine
+    Learning (UNOPAR, 2023) y grado en Ingeniería Eléctrica con énfasis en computación (UFC, 2021).
+    Cursó la enseñanza media integrada en Telecomunicaciones en el Instituto Federal de Educación,
+    Ciencia y Tecnología de Ceará (IFCE, 2012). Áreas de interés: aprendizaje automático, aprendizaje
+    profundo, reconocimiento de patrones y visión por computadora.
   # Caixa "Atuação profissional" (vínculos do Lattes) na página Sobre.
   mostrar_atuacao: false
   # E-mail público (opcional). Vazio = não aparece no site.

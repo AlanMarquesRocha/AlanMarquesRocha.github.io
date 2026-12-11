@@ -84,7 +84,8 @@ make checar         # mesmas verificações do GitHub Actions
 ## Personalizar
 
 - **Foto:** coloque `site/static/foto.jpg` e preencha `professor.foto: foto.jpg` em `site/config.yml`.
-- **Apresentação:** `professor.bio` em `site/config.yml` (vazio = resumo do Lattes).
+- **Apresentação:** `professor.bio` em `site/config.yml`, com as traduções em `bio_en` e `bio_es` logo abaixo.
+  Ao editar o texto em português, ajuste também as duas traduções.
 - **Semestre em destaque:** `semestre_atual` em `site/config.yml`.
 - **Visual:** `site/static/site.css` e `site/templates/`.
 - **Fonte:** Segoe UI quando instalada (Windows); nos demais sistemas, Selawik, a versão livre da Microsoft com as mesmas medidas (`site/static/fonts/`, licença OFL).

@@ -763,8 +763,10 @@ class Construtor:
             if orcid and not orcid.startswith("http"):
                 orcid = "https://orcid.org/" + orcid.rsplit("/", 1)[-1]
             links["orcid"] = orcid
+        def paragrafos(texto):
+            return [p.strip() for p in re.split(r"\n\s*\n|(?<=\.)\s{2,}", texto or "") if p.strip()]
         bio = prof.get("bio") or (self.lattes or {}).get("resumo", "")
-        paragrafos_bio = [p.strip() for p in re.split(r"\n\s*\n|(?<=\.)\s{2,}", bio) if p.strip()]
+        paragrafos_bio = paragrafos(bio)
 
         semestres = sorted(self.ofertas, reverse=True)
         atual = cfg.get("semestre_atual") or (semestres[-1] if semestres else "")
@@ -805,6 +807,9 @@ class Construtor:
         for codigo, prefixo, lang_html in IDIOMAS:
             tr = Tradutor(codigo, lang_html)
             self.tradutores.append(tr)
+            # biografia no idioma da página: bio_en / bio_es do config.yml; se faltar, tradução por frase
+            bio_idioma = paragrafos(prof.get(f"bio_{codigo}")) if codigo != "pt" else []
+            bio_idioma = bio_idioma or [tr(p) for p in paragrafos_bio]
             comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
                          pubs=pubs, github=self.url_github, ramo=self.ramo,
                          tem_publicacoes=bool(pubs.get("total")), tem_grupos=bool(grupos),
@@ -830,9 +835,9 @@ class Construtor:
                 self.paginas.append(caminho)
 
             pagina("index.html", "inicio.html", secao="inicio", ofertas=self.ofertas, semestres=semestres,
-                   atual=atual, totais=totais, bio=paragrafos_bio,
+                   atual=atual, totais=totais, bio=bio_idioma,
                    codigos=self.codigos, carrossel=pubs.get("itens", []), andamento=andamento)
-            pagina("sobre/index.html", "sobre.html", secao="sobre", bio=paragrafos_bio, totais=totais)
+            pagina("sobre/index.html", "sobre.html", secao="sobre", bio=bio_idioma, totais=totais)
             pagina("disciplinas/index.html", "disciplinas.html", secao="disciplinas",
                    ofertas=self.ofertas, semestres=semestres, atual=atual)
             for d in self.disciplinas.values():

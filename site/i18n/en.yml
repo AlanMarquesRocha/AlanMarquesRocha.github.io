@@ -184,18 +184,6 @@ conteudo:
   "Professor": "Professor"
   "Professor Assistente": "Assistant Professor"
   "Universidade Federal do Ceará — Campus de Russas": "Federal University of Ceará — Russas Campus"
-  "Alan Marques da Rocha atualmente é doutorando na área de sinais e sistemas com linha de pesquisa em processamento de sinais e imagens pelo Programa de Pós-graduação em Engenharia de Teleinformática do Centro de Tecnologia da Universidade Federal do Ceará (PPGETI/UFC). Possui mestrado na linha de pesquisa de algoritmos e computação distribuída em Engenharia Elétrica e Computação (PPGEEC/UFC, 2024), MBA em Data Science e Analytics pela Escola Superior de Agricultura Luiz de Queiroz da Universidade de São Paulo (USP/ESALQ, 2024), Pós-graduação em Inteligência Artificial e Machine Learning pela (UNOPAR, 2023) e bacharelado em Engenharia Elétrica com ênfase em computação (UFC, 2021). Cursou o ensino médio integrado em Telecomunicações no Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE, 2012). Tem interesse nas seguintes áreas: Aprendizado de máquina, aprendizado profundo, reconhecimento de padrões e visão computacional.": >-
-    Alan Marques da Rocha is currently a Ph.D. candidate in signals and systems, with research in
-    signal and image processing, at the Graduate Program in Teleinformatics Engineering of the
-    Technology Center of the Federal University of Ceará (PPGETI/UFC). Holds a master's degree in
-    Electrical and Computer Engineering, in the research line of algorithms and distributed computing
-    (PPGEEC/UFC, 2024), an MBA in Data Science and Analytics from the Luiz de Queiroz College of
-    Agriculture of the University of São Paulo (USP/ESALQ, 2024), a graduate specialization in
-    Artificial Intelligence and Machine Learning (UNOPAR, 2023) and a bachelor's degree in Electrical
-    Engineering with emphasis on computing (UFC, 2021). Completed a technical high school program in
-    Telecommunications at the Federal Institute of Education, Science and Technology of Ceará
-    (IFCE, 2012). Research interests: machine learning, deep learning, pattern recognition and
-    computer vision.
 
   # formação e áreas (Lattes)
   "Doutorado": "Ph.D."
@@ -293,6 +281,11 @@ conteudo:
 
   # projetos (Lattes)
   "O grupo realiza pesquisas na área de engenharia biomédica, bem como discute e desenvolve novas tecnologias e métodos computacionais utilizando processamento de sinais, visão computacional e ciência de dados. O grupo é aberto e mantém contínua conversa e negociação para a criação e fortalecimento de parcerias em PDI nacionais e internacionais, acadêmicas e empresariais. O grupo é composto por alunos de graduação, mestrado, doutorado, pesquisadores em pós-doutorado, além de pesquisadores e colaboradores externos. O grupo é liderado pelo Prof. Dr. Victor Hugo e Prof. Dr. Paulo Cortez": "The group conducts research in biomedical engineering and discusses and develops new technologies and computational methods using signal processing, computer vision and data science. The group is open and maintains ongoing dialogue and negotiation to create and strengthen national and international R&D&I partnerships, both academic and industrial. It is made up of undergraduate, master's and doctoral students, postdoctoral researchers, and external researchers and collaborators. The group is led by Prof. Dr. Victor Hugo and Prof. Dr. Paulo Cortez."
+
+  # títulos de tese, dissertação e TCC (Lattes)
+  "Aprendizado Profundo com Regularização Biomecânica Diferenciável para Segmentação Espaço-Temporal do Ventrículo Esquerdo e Estimativa da Fração de Ejeção em Ecocardiografia": "Deep Learning with Differentiable Biomechanical Regularization for Spatio-Temporal Left Ventricle Segmentation and Ejection Fraction Estimation in Echocardiography"
+  "Rede neural convolucional híbrida otimizada por algoritmos genéticos para classificação em imagens eletroluminescentes de células fotovoltaicas": "Hybrid convolutional neural network optimized by genetic algorithms for the classification of electroluminescent images of photovoltaic cells"
+  "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacoonal": "Fault Detection in Photovoltaic Module Cells by Computer Vision"
 
 padroes:
   - { de: '^Aula (\d+)$', para: 'Lecture \1' }

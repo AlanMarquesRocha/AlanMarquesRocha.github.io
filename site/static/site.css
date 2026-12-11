@@ -167,6 +167,7 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
   background: linear-gradient(145deg, var(--azul-600), var(--azul-900)); color: var(--ouro);
 }
 .numeros {
+  position: relative; z-index: 1;
   max-width: var(--largura); margin: 2.75rem auto 0; display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   background: var(--superficie); color: var(--texto); border-radius: var(--raio) var(--raio) 0 0;
@@ -574,12 +575,12 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 
 /* ---------- cubo mágico no topo da página inicial (montado e animado em site.js) ---------- */
 .cubo-cena {
-  --peca: 62px;                       /* tamanho de cada peça; o cubo tem 3 peças por lado */
+  --peca: 124px;                      /* tamanho de cada peça; o cubo tem 3 peças por lado */
   position: absolute; z-index: 0; pointer-events: none;
   width: calc(var(--peca) * 3); height: calc(var(--peca) * 3);
-  right: calc(var(--peca) * -1.5);    /* metade do cubo fica para fora da tela */
+  left: calc(var(--peca) * -1.5);     /* metade do cubo fica para fora da tela, à esquerda */
   top: 38%; transform: translateY(-50%);
-  perspective: 1100px;
+  perspective: 1800px;
 }
 .cubo {
   position: absolute; inset: 0; transform-style: preserve-3d;
@@ -587,11 +588,13 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 }
 .cubo .peca { position: absolute; left: var(--peca); top: var(--peca); width: var(--peca); height: var(--peca); transform-style: preserve-3d; }
 .cubo .face {
-  position: absolute; inset: 0; background: #0b1626; border-radius: 6px;
+  position: absolute; inset: 0; background: #0b1626; border-radius: 10px;
   backface-visibility: hidden;
 }
 .cubo .face::after {
-  content: ""; position: absolute; inset: 4px; border-radius: 7px; background: var(--cor, transparent);
+  content: ""; position: absolute; inset: 7px; border-radius: 12px; background: var(--cor, transparent);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -6px 10px rgba(0,0,0,.18);
 }
+/* em telas em que o cubo passa por baixo do texto, ele fica translúcido para não atrapalhar a leitura */
+@media (max-width: 1500px) { .cubo-cena { opacity: .32; } }
 @media (max-width: 900px) { .cubo-cena { display: none; } }

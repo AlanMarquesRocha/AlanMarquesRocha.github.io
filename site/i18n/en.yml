@@ -121,6 +121,19 @@ ui:
   nao_encontrada_texto: "The address may have changed. Materials are organized by semester under"
   voltar_inicio: "Back to home"
 
+  # ementa e plano da disciplina
+  plano_titulo: "Syllabus and course plan"
+  ementa: "Syllabus"
+  conteudo_programatico: "Course content"
+  unidade_n: "Unit {n}"
+  objetivos: "Objectives"
+  objetivo_geral: "General objective"
+  objetivos_especificos: "Specific objectives"
+  bibliografia: "Bibliography"
+  bib_basica: "Core"
+  bib_complementar: "Supplementary"
+  plano_fonte: "According to the course plan ({semestre})."
+
   # contato
   contato_obrigatorios: "* All fields are required."
   erro_obrigatorio: "Please fill in this field."

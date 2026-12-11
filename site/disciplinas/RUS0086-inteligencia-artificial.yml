@@ -1,0 +1,124 @@
+# Plano da disciplina exibido na página de RUS0086 (fonte: Plano de Ensino 2026.2, SEI 6509532).
+# Textos com versões pt / en / es. A bibliografia fica como no original.
+# Metodologia e avaliação mudam a cada semestre e não entram no site.
+
+ementa:
+  pt: "Conceito de IA, histórico e metas. Agentes inteligentes. Solução de problemas, busca e jogos. Sistemas lógicos, conhecimento e raciocínio. Sistemas baseados em conhecimento. Planejamento. Incerteza, probabilidade e teoria da decisão. Aprendizado. Linguagem e comunicação. Percepção. Robótica. Questões filosóficas."
+  en: "Concept of AI, history and goals. Intelligent agents. Problem solving, search and games. Logical systems, knowledge and reasoning. Knowledge-based systems. Planning. Uncertainty, probability and decision theory. Learning. Language and communication. Perception. Robotics. Philosophical issues."
+  es: "Concepto de IA, historia y metas. Agentes inteligentes. Resolución de problemas, búsqueda y juegos. Sistemas lógicos, conocimiento y razonamiento. Sistemas basados en conocimiento. Planificación. Incertidumbre, probabilidad y teoría de la decisión. Aprendizaje. Lenguaje y comunicación. Percepción. Robótica. Cuestiones filosóficas."
+
+objetivo_geral:
+  pt: "Capacitar o estudante a compreender os fundamentos teóricos e práticos da inteligência artificial, sendo capaz de modelar problemas e projetar, implementar e avaliar agentes e algoritmos inteligentes para sua resolução."
+  en: "Enable students to understand the theoretical and practical foundations of artificial intelligence, being able to model problems and to design, implement and evaluate intelligent agents and algorithms to solve them."
+  es: "Capacitar al estudiante para comprender los fundamentos teóricos y prácticos de la inteligencia artificial, siendo capaz de modelar problemas y de diseñar, implementar y evaluar agentes y algoritmos inteligentes para resolverlos."
+
+objetivos_especificos:
+  - pt: "Compreender o conceito, o histórico, as metas e os fundamentos da IA."
+    en: "Understand the concept, history, goals and foundations of AI."
+    es: "Comprender el concepto, la historia, las metas y los fundamentos de la IA."
+  - pt: "Caracterizar agentes inteligentes e seus ambientes de atuação."
+    en: "Characterize intelligent agents and their environments."
+    es: "Caracterizar agentes inteligentes y sus entornos de actuación."
+  - pt: "Aplicar estratégias de busca cega, busca heurística e busca competitiva (jogos) na solução de problemas."
+    en: "Apply uninformed, heuristic and adversarial search (games) to solve problems."
+    es: "Aplicar estrategias de búsqueda ciega, búsqueda heurística y búsqueda competitiva (juegos) en la resolución de problemas."
+  - pt: "Representar conhecimento por meio de lógica e realizar inferências e raciocínio automatizado."
+    en: "Represent knowledge with logic and perform inference and automated reasoning."
+    es: "Representar el conocimiento mediante lógica y realizar inferencias y razonamiento automatizado."
+  - pt: "Compreender sistemas baseados em conhecimento e técnicas de planejamento."
+    en: "Understand knowledge-based systems and planning techniques."
+    es: "Comprender sistemas basados en conocimiento y técnicas de planificación."
+  - pt: "Modelar e tratar a incerteza com probabilidade e teoria da decisão."
+    en: "Model and handle uncertainty with probability and decision theory."
+    es: "Modelar y tratar la incertidumbre con probabilidad y teoría de la decisión."
+  - pt: "Aplicar técnicas de aprendizado de máquina, incluindo redes neurais."
+    en: "Apply machine learning techniques, including neural networks."
+    es: "Aplicar técnicas de aprendizaje automático, incluidas las redes neuronales."
+  - pt: "Reconhecer abordagens de processamento de linguagem, percepção e robótica."
+    en: "Recognize approaches to language processing, perception and robotics."
+    es: "Reconocer enfoques de procesamiento del lenguaje, percepción y robótica."
+  - pt: "Discutir criticamente as questões filosóficas e éticas associadas à IA."
+    en: "Critically discuss the philosophical and ethical issues associated with AI."
+    es: "Discutir críticamente las cuestiones filosóficas y éticas asociadas a la IA."
+
+# Conteúdo programático por unidade (do calendário de atividades); ch = carga horária das aulas da unidade
+unidades:
+  - numero: 1
+    ch: 2h
+    titulo: {pt: "Conceito de IA, histórico e metas", en: "Concept of AI, history and goals", es: "Concepto de IA, historia y metas"}
+    topicos:
+      - {pt: "Estado da arte e aplicações", en: "State of the art and applications", es: "Estado del arte y aplicaciones"}
+  - numero: 2
+    ch: 4h
+    titulo: {pt: "Agentes Inteligentes", en: "Intelligent Agents", es: "Agentes Inteligentes"}
+    topicos:
+      - {pt: "Conceito, estrutura e racionalidade", en: "Concept, structure and rationality", es: "Concepto, estructura y racionalidad"}
+  - numero: 3
+    ch: 8h
+    titulo: {pt: "Solução de Problemas", en: "Problem Solving", es: "Resolución de Problemas"}
+    topicos:
+      - {pt: "Formulação de problemas e busca cega", en: "Problem formulation and uninformed search", es: "Formulación de problemas y búsqueda ciega"}
+      - {pt: "Busca heurística (informada)", en: "Heuristic (informed) search", es: "Búsqueda heurística (informada)"}
+      - {pt: "Busca competitiva e jogos", en: "Adversarial search and games", es: "Búsqueda competitiva y juegos"}
+      - {pt: "Aula prática em laboratório", en: "Hands-on lab session", es: "Clase práctica en laboratorio"}
+  - numero: 4
+    ch: 4h
+    titulo: {pt: "Sistemas Lógicos", en: "Logical Systems", es: "Sistemas Lógicos"}
+    topicos:
+      - {pt: "Representação do conhecimento por meio da lógica", en: "Knowledge representation with logic", es: "Representación del conocimiento mediante la lógica"}
+      - {pt: "Inferência e raciocínio automatizado", en: "Inference and automated reasoning", es: "Inferencia y razonamiento automatizado"}
+  - numero: 5
+    ch: 4h
+    titulo: {pt: "Sistemas Baseados em Conhecimento", en: "Knowledge-Based Systems", es: "Sistemas Basados en Conocimiento"}
+    topicos:
+      - {pt: "Arquitetura e bases de conhecimento", en: "Architecture and knowledge bases", es: "Arquitectura y bases de conocimiento"}
+      - {pt: "Sistemas especialistas e aplicações", en: "Expert systems and applications", es: "Sistemas expertos y aplicaciones"}
+  - numero: 6
+    ch: 4h
+    titulo: {pt: "Planejamento", en: "Planning", es: "Planificación"}
+    topicos:
+      - {pt: "Fundamentos e representação de ações", en: "Foundations and action representation", es: "Fundamentos y representación de acciones"}
+      - {pt: "Algoritmos de planejamento e aplicações", en: "Planning algorithms and applications", es: "Algoritmos de planificación y aplicaciones"}
+  - numero: 7
+    ch: 8h
+    titulo: {pt: "Incerteza", en: "Uncertainty", es: "Incertidumbre"}
+    topicos:
+      - {pt: "Fundamentos de probabilidade e raciocínio probabilístico", en: "Probability foundations and probabilistic reasoning", es: "Fundamentos de probabilidad y razonamiento probabilístico"}
+      - {pt: "Redes bayesianas (com aula prática em laboratório)", en: "Bayesian networks (with a hands-on lab session)", es: "Redes bayesianas (con clase práctica en laboratorio)"}
+      - {pt: "Teoria da decisão", en: "Decision theory", es: "Teoría de la decisión"}
+  - numero: 8
+    ch: 6h
+    titulo: {pt: "Aprendizado", en: "Learning", es: "Aprendizaje"}
+    topicos:
+      - {pt: "Conceitos e paradigmas de aprendizado de máquina", en: "Machine learning concepts and paradigms", es: "Conceptos y paradigmas de aprendizaje automático"}
+      - {pt: "Redes neurais artificiais (com aula prática em laboratório)", en: "Artificial neural networks (with a hands-on lab session)", es: "Redes neuronales artificiales (con clase práctica en laboratorio)"}
+  - numero: 9
+    ch: 4h
+    titulo: {pt: "Percepção", en: "Perception", es: "Percepción"}
+    topicos:
+      - {pt: "Visão computacional e sistemas perceptivos", en: "Computer vision and perceptual systems", es: "Visión por computadora y sistemas perceptivos"}
+      - {pt: "Introdução às redes neurais convolucionais (aula prática em laboratório)", en: "Introduction to convolutional neural networks (hands-on lab session)", es: "Introducción a las redes neuronales convolucionales (clase práctica en laboratorio)"}
+  - numero: 10
+    ch: 2h
+    titulo: {pt: "Robótica", en: "Robotics", es: "Robótica"}
+    topicos:
+      - {pt: "Fundamentos e aplicações", en: "Foundations and applications", es: "Fundamentos y aplicaciones"}
+      - {pt: "Limites e implicações éticas da IA", en: "Limits and ethical implications of AI", es: "Límites e implicaciones éticas de la IA"}
+  - numero: 11
+    ch: 2h
+    titulo: {pt: "Linguagem e Comunicação", en: "Language and Communication", es: "Lenguaje y Comunicación"}
+    topicos:
+      - {pt: "Introdução ao processamento de linguagem natural", en: "Introduction to natural language processing", es: "Introducción al procesamiento del lenguaje natural"}
+
+bibliografia:
+  basica:
+    - "RUSSELL, S.; NORVIG, P. Inteligência Artificial. 2. ed. Rio de Janeiro: Campus, 2004."
+    - "COPPIN, B. Inteligência Artificial. Rio de Janeiro: LTC, 2010."
+    - "SHOHAM, Y.; LEYTON-BROWN, K. Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations. Cambridge University Press, 2009."
+  complementar:
+    - "OSBORNE, M. J. A Course in Game Theory. MIT Press, 2009."
+    - "TURBAN, E.; ARONSON, J. E. Decision Support and Business Intelligence Systems. 8. ed. Prentice Hall, 2007."
+    - "WOOLDRIDGE, M. An Introduction to MultiAgent Systems. 2. ed. Wiley, 2009."
+    - "BRACHMAN, R.; LEVESQUE, H. Knowledge Representation and Reasoning. Morgan Kaufmann, 2004."
+    - "BRATKO, I. Prolog Programming for Artificial Intelligence. 4. ed. Addison Wesley, 2011."
+    - "HAYKIN, S. Redes Neurais: Princípios e Prática. 2. ed. Porto Alegre: Bookman, 2001."

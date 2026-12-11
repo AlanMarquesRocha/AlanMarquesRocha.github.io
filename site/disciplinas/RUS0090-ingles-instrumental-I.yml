@@ -1,0 +1,75 @@
+# Plano da disciplina exibido na página de RUS0090 (fonte: Plano de Ensino 2026.2, SEI 6553080).
+# Textos com versões pt / en / es. A bibliografia fica como no original.
+# Metodologia e avaliação mudam a cada semestre e não entram no site.
+# O plano não divide o conteúdo em unidades: os tópicos do calendário foram agrupados em blocos temáticos.
+
+ementa:
+  pt: "Aspectos de linguística textual e análise do discurso. Habilidades e estratégias de leitura. Concepção de leitura como processo entre leitor, autor e texto. Sistemas morfo-lexical, sintático, semântico e retórico da língua inglesa."
+  en: "Aspects of text linguistics and discourse analysis. Reading skills and strategies. Reading as a process between reader, author and text. Morpho-lexical, syntactic, semantic and rhetorical systems of the English language."
+  es: "Aspectos de lingüística textual y análisis del discurso. Habilidades y estrategias de lectura. Concepción de la lectura como proceso entre lector, autor y texto. Sistemas morfoléxico, sintáctico, semántico y retórico de la lengua inglesa."
+
+objetivo_geral:
+  pt: "Desenvolver no estudante a capacidade de compreender e interpretar textos técnicos em língua inglesa relacionados à área de tecnologia, utilizando estratégias de leitura instrumental que favoreçam a autonomia no acesso a documentações, artigos científicos e materiais técnicos atualizados."
+  en: "Develop the student's ability to understand and interpret technical texts in English related to technology, using reading strategies for specific purposes that foster autonomy in accessing documentation, scientific papers and up-to-date technical materials."
+  es: "Desarrollar en el estudiante la capacidad de comprender e interpretar textos técnicos en lengua inglesa relacionados con el área de tecnología, utilizando estrategias de lectura instrumental que favorezcan la autonomía en el acceso a documentaciones, artículos científicos y materiales técnicos actualizados."
+
+objetivos_especificos:
+  - pt: "Reconhecer estruturas linguísticas e vocabulário técnico recorrentes em textos da área da computação e da engenharia de software."
+    en: "Recognize linguistic structures and technical vocabulary common in computing and software engineering texts."
+    es: "Reconocer estructuras lingüísticas y vocabulario técnico recurrentes en textos del área de la computación y de la ingeniería de software."
+  - pt: "Aplicar estratégias de leitura (skimming, scanning, inferência lexical e contextual) para a compreensão eficiente de textos técnicos em inglês."
+    en: "Apply reading strategies (skimming, scanning, lexical and contextual inference) to understand technical texts in English efficiently."
+    es: "Aplicar estrategias de lectura (skimming, scanning, inferencia léxica y contextual) para la comprensión eficiente de textos técnicos en inglés."
+  - pt: "Interpretar documentações oficiais de linguagens de programação, frameworks e ferramentas de desenvolvimento."
+    en: "Interpret official documentation of programming languages, frameworks and development tools."
+    es: "Interpretar documentaciones oficiales de lenguajes de programación, frameworks y herramientas de desarrollo."
+  - pt: "Estimular a autonomia do estudante na busca e atualização de conhecimentos técnicos disponíveis majoritariamente em inglês."
+    en: "Encourage student autonomy in seeking and updating technical knowledge available mostly in English."
+    es: "Estimular la autonomía del estudiante en la búsqueda y actualización de conocimientos técnicos disponibles mayoritariamente en inglés."
+
+# Blocos temáticos (agrupando os tópicos do calendário de atividades); ch = carga horária das aulas do bloco
+unidades:
+  - numero: 1
+    ch: 8h
+    titulo: {pt: "Leitura em inglês técnico", en: "Reading technical English", es: "Lectura en inglés técnico"}
+    topicos:
+      - {pt: "Introdução ao inglês técnico", en: "Introduction to technical English", es: "Introducción al inglés técnico"}
+      - {pt: "Leitura em língua estrangeira", en: "Reading in a foreign language", es: "Lectura en lengua extranjera"}
+      - {pt: "Estratégias de leitura: skimming", en: "Reading strategies: skimming", es: "Estrategias de lectura: skimming"}
+  - numero: 2
+    ch: 12h
+    titulo: {pt: "Aspectos linguísticos", en: "Linguistic aspects", es: "Aspectos lingüísticos"}
+    topicos:
+      - {pt: "Cognatos e falsos cognatos", en: "Cognates and false cognates", es: "Cognados y falsos cognados"}
+      - {pt: "Estruturas gramaticais funcionais", en: "Functional grammatical structures", es: "Estructuras gramaticales funcionales"}
+      - {pt: "Morfo-lexical: prefixos e sufixos comuns", en: "Morpho-lexical: common prefixes and suffixes", es: "Morfoléxico: prefijos y sufijos comunes"}
+      - {pt: "Polissemia em inglês", en: "Polysemy in English", es: "Polisemia en inglés"}
+  - numero: 3
+    ch: 8h
+    titulo: {pt: "Vocabulário técnico", en: "Technical vocabulary", es: "Vocabulario técnico"}
+    topicos:
+      - {pt: "Vocabulário técnico simples", en: "Basic technical vocabulary", es: "Vocabulario técnico simple"}
+      - {pt: "Vocabulário técnico específico", en: "Specialized technical vocabulary", es: "Vocabulario técnico específico"}
+  - numero: 4
+    ch: 12h
+    titulo: {pt: "Leitura e análise de textos técnicos", en: "Reading and analysis of technical texts", es: "Lectura y análisis de textos técnicos"}
+    topicos:
+      - {pt: "Análise de discurso em textos técnicos", en: "Discourse analysis in technical texts", es: "Análisis del discurso en textos técnicos"}
+      - {pt: "Leitura crítica de artigos", en: "Critical reading of papers", es: "Lectura crítica de artículos"}
+      - {pt: "Técnicas de resumo em inglês", en: "Summarizing techniques in English", es: "Técnicas de resumen en inglés"}
+      - {pt: "Estudos de caso: manual técnico, relatório técnico e artigo científico em inglês", en: "Case studies: technical manual, technical report and scientific paper in English", es: "Estudios de caso: manual técnico, informe técnico y artículo científico en inglés"}
+  - numero: 5
+    ch: 10h
+    titulo: {pt: "Produção e escrita técnica", en: "Technical writing and production", es: "Producción y escritura técnica"}
+    topicos:
+      - {pt: "Produção e escrita técnica", en: "Technical writing", es: "Producción y escritura técnica"}
+      - {pt: "Técnicas de paráfrase", en: "Paraphrasing techniques", es: "Técnicas de paráfrasis"}
+      - {pt: "Conversação e discussão", en: "Conversation and discussion", es: "Conversación y discusión"}
+
+bibliografia:
+  basica:
+    - "GREENALL, Simon. Effective reading: reading skills for advanced students. Cambridge: Cambridge University Press, 1986."
+    - "GUIMARÃES, Elisa. A articulação do texto. 4. ed. São Paulo: Ática, 1995."
+    - "KATO, Mary A. No mundo da escrita: uma perspectiva psicolinguística. 3. ed. São Paulo: Ática, 1990."
+  complementar:
+    - "KLEIMAN, Ângela. Leitura: ensino e pesquisa. 2. ed. Campinas: Pontes, 1989."

@@ -319,6 +319,7 @@ class Disciplina:
     info: "OrderedDict[str, str]" = field(default_factory=OrderedDict)
     secoes: list[Secao] = field(default_factory=list)
     projetos_codigo: list[ProjetoCodigo] = field(default_factory=list)
+    plano: dict = field(default_factory=dict)   # site/disciplinas/<pasta>.yml (ementa, unidades...)
     n_aulas: int = 0
     n_listas: int = 0
     n_arquivos: int = 0
@@ -477,6 +478,9 @@ class Construtor:
         d.ch = d.ch or re.sub(r"[`*]", "", d.info.get("Carga horária", ""))
         d.carater = d.carater or re.sub(r"[`*]", "", d.info.get("Caráter", ""))
         d.atualizado = data_git(pasta)
+        plano = SITE / "disciplinas" / f"{nome_pasta}.yml"
+        if plano.exists():
+            d.plano = yaml.safe_load(plano.read_text(encoding="utf-8")) or {}
         return d
 
     def montar_secoes(self, d: Disciplina) -> None:

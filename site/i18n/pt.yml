@@ -129,6 +129,19 @@ ui:
   nao_encontrada_texto: "O endereço pode ter mudado. Os materiais estão organizados por semestre em"
   voltar_inicio: "Voltar ao início"
 
+  # ementa e plano da disciplina
+  plano_titulo: "Ementa e plano da disciplina"
+  ementa: "Ementa"
+  conteudo_programatico: "Conteúdo programático"
+  unidade_n: "Unidade {n}"
+  objetivos: "Objetivos"
+  objetivo_geral: "Objetivo geral"
+  objetivos_especificos: "Objetivos específicos"
+  bibliografia: "Bibliografia"
+  bib_basica: "Básica"
+  bib_complementar: "Complementar"
+  plano_fonte: "Conforme o plano de ensino da disciplina ({semestre})."
+
   # contato
   contato_obrigatorios: "* Todos os campos são obrigatórios."
   erro_obrigatorio: "Preencha este campo."

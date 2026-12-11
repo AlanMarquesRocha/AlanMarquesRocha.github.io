@@ -1,0 +1,117 @@
+# Plano da disciplina exibido na página de RUS0310 (fonte: Plano de Ensino 2026.2, SEI 6507685).
+# Textos com versões pt / en / es. A bibliografia fica como no original.
+# Metodologia e avaliação mudam a cada semestre e não entram no site.
+
+ementa:
+  pt: "Introdução. Extração de características. Árvores de decisão. Aprendizagem baseada em instâncias. Aprendizagem bayesiana. Redes neurais artificiais. Máquinas de vetor de suporte. Tópicos avançados em aprendizagem de máquina. Projeto de sistemas inteligentes."
+  en: "Introduction. Feature extraction. Decision trees. Instance-based learning. Bayesian learning. Artificial neural networks. Support vector machines. Advanced topics in machine learning. Intelligent systems design."
+  es: "Introducción. Extracción de características. Árboles de decisión. Aprendizaje basado en instancias. Aprendizaje bayesiano. Redes neuronales artificiales. Máquinas de vectores de soporte. Temas avanzados en aprendizaje automático. Diseño de sistemas inteligentes."
+
+objetivo_geral:
+  pt: "Capacitar o estudante a compreender os fundamentos teóricos e práticos de aprendizado de máquina, sendo capaz de modelar problemas e selecionar, implementar e avaliar algoritmos de aprendizagem para sua resolução."
+  en: "Enable students to understand the theoretical and practical foundations of machine learning, being able to model problems and to select, implement and evaluate learning algorithms to solve them."
+  es: "Capacitar al estudiante para comprender los fundamentos teóricos y prácticos del aprendizaje automático, siendo capaz de modelar problemas y de seleccionar, implementar y evaluar algoritmos de aprendizaje para resolverlos."
+
+objetivos_especificos:
+  - pt: "Compreender os conceitos, os tipos e as etapas de um processo de aprendizado de máquina."
+    en: "Understand the concepts, types and stages of a machine learning process."
+    es: "Comprender los conceptos, los tipos y las etapas de un proceso de aprendizaje automático."
+  - pt: "Aplicar técnicas de extração e seleção de características a partir de dados."
+    en: "Apply feature extraction and selection techniques to data."
+    es: "Aplicar técnicas de extracción y selección de características a partir de datos."
+  - pt: "Implementar e avaliar classificadores baseados em árvores de decisão."
+    en: "Implement and evaluate classifiers based on decision trees."
+    es: "Implementar y evaluar clasificadores basados en árboles de decisión."
+  - pt: "Empregar métodos de aprendizagem baseada em instâncias."
+    en: "Use instance-based learning methods."
+    es: "Emplear métodos de aprendizaje basado en instancias."
+  - pt: "Aplicar técnicas de aprendizagem bayesiana e classificação probabilística."
+    en: "Apply Bayesian learning and probabilistic classification techniques."
+    es: "Aplicar técnicas de aprendizaje bayesiano y clasificación probabilística."
+  - pt: "Compreender e implementar redes neurais artificiais."
+    en: "Understand and implement artificial neural networks."
+    es: "Comprender e implementar redes neuronales artificiales."
+  - pt: "Utilizar máquinas de vetores de suporte (SVM) na resolução de problemas de classificação."
+    en: "Use support vector machines (SVM) to solve classification problems."
+    es: "Utilizar máquinas de vectores de soporte (SVM) en la resolución de problemas de clasificación."
+  - pt: "Avaliar o desempenho de modelos por meio de métricas e protocolos experimentais adequados."
+    en: "Evaluate model performance with appropriate metrics and experimental protocols."
+    es: "Evaluar el desempeño de los modelos mediante métricas y protocolos experimentales adecuados."
+  - pt: "Reconhecer tópicos avançados e tendências do aprendizado de máquina."
+    en: "Recognize advanced topics and trends in machine learning."
+    es: "Reconocer temas avanzados y tendencias del aprendizaje automático."
+  - pt: "Projetar e desenvolver um sistema inteligente integrando as técnicas estudadas."
+    en: "Design and develop an intelligent system that integrates the techniques studied."
+    es: "Diseñar y desarrollar un sistema inteligente que integre las técnicas estudiadas."
+
+# Conteúdo programático por unidade (do calendário de atividades); ch = carga horária das aulas da unidade
+unidades:
+  - numero: 1
+    ch: 4h
+    titulo: {pt: "Introdução ao Aprendizado de Máquina", en: "Introduction to Machine Learning", es: "Introducción al Aprendizaje Automático"}
+    topicos:
+      - {pt: "Conceitos, tipos e etapas de um processo de aprendizado de máquina", en: "Concepts, types and stages of a machine learning process", es: "Conceptos, tipos y etapas de un proceso de aprendizaje automático"}
+      - {pt: "Paradigmas de aprendizagem e aplicações reais", en: "Learning paradigms and real-world applications", es: "Paradigmas de aprendizaje y aplicaciones reales"}
+  - numero: 2
+    ch: 6h
+    titulo: {pt: "Extração de Características", en: "Feature Extraction", es: "Extracción de Características"}
+    topicos:
+      - {pt: "Preparação e análise de dados", en: "Data preparation and analysis", es: "Preparación y análisis de datos"}
+      - {pt: "Técnicas de extração e seleção de atributos", en: "Feature extraction and selection techniques", es: "Técnicas de extracción y selección de atributos"}
+      - {pt: "Exemplos práticos e resolução de exercícios", en: "Practical examples and exercises", es: "Ejemplos prácticos y resolución de ejercicios"}
+  - numero: 3
+    ch: 6h
+    titulo: {pt: "Árvores de Decisão", en: "Decision Trees", es: "Árboles de Decisión"}
+    topicos:
+      - {pt: "Fundamentos e algoritmos de indução", en: "Foundations and induction algorithms", es: "Fundamentos y algoritmos de inducción"}
+      - {pt: "Critérios de divisão e poda", en: "Splitting criteria and pruning", es: "Criterios de división y poda"}
+      - {pt: "Implementação e avaliação de classificadores", en: "Implementation and evaluation of classifiers", es: "Implementación y evaluación de clasificadores"}
+  - numero: 4
+    ch: 6h
+    titulo: {pt: "Aprendizagem Baseada em Instâncias", en: "Instance-Based Learning", es: "Aprendizaje Basado en Instancias"}
+    topicos:
+      - {pt: "Fundamentos e algoritmo k-NN", en: "Foundations and the k-NN algorithm", es: "Fundamentos y algoritmo k-NN"}
+      - {pt: "Medidas de distância e aplicações", en: "Distance measures and applications", es: "Medidas de distancia y aplicaciones"}
+      - {pt: "Avaliação de desempenho de modelos: métricas e protocolos experimentais", en: "Model performance evaluation: metrics and experimental protocols", es: "Evaluación del desempeño de modelos: métricas y protocolos experimentales"}
+  - numero: 5
+    ch: 6h
+    titulo: {pt: "Aprendizagem Bayesiana", en: "Bayesian Learning", es: "Aprendizaje Bayesiano"}
+    topicos:
+      - {pt: "Fundamentos da classificação probabilística", en: "Foundations of probabilistic classification", es: "Fundamentos de la clasificación probabilística"}
+      - {pt: "Classificador Naive Bayes", en: "The Naive Bayes classifier", es: "Clasificador Naive Bayes"}
+      - {pt: "Aplicações e resolução de exercícios", en: "Applications and exercises", es: "Aplicaciones y resolución de ejercicios"}
+  - numero: 6
+    ch: 6h
+    titulo: {pt: "Redes Neurais Artificiais", en: "Artificial Neural Networks", es: "Redes Neuronales Artificiales"}
+    topicos:
+      - {pt: "Fundamentos e o modelo Perceptron simples", en: "Foundations and the simple Perceptron model", es: "Fundamentos y el modelo Perceptrón simple"}
+      - {pt: "Redes multicamadas e retropropagação", en: "Multilayer networks and backpropagation", es: "Redes multicapa y retropropagación"}
+      - {pt: "Implementação e aplicações", en: "Implementation and applications", es: "Implementación y aplicaciones"}
+  - numero: 7
+    ch: 6h
+    titulo: {pt: "Máquinas de Vetores de Suporte (SVM)", en: "Support Vector Machines (SVM)", es: "Máquinas de Vectores de Soporte (SVM)"}
+    topicos:
+      - {pt: "Fundamentos", en: "Foundations", es: "Fundamentos"}
+      - {pt: "Funções kernel", en: "Kernel functions", es: "Funciones kernel"}
+      - {pt: "Aplicação em problemas de classificação", en: "Application to classification problems", es: "Aplicación en problemas de clasificación"}
+  - numero: 8
+    ch: 4h
+    titulo: {pt: "Tópicos Avançados em Aprendizagem de Máquina", en: "Advanced Topics in Machine Learning", es: "Temas Avanzados en Aprendizaje Automático"}
+    topicos: []
+  - numero: 9
+    ch: 2h
+    titulo: {pt: "Projeto de Sistemas Inteligentes", en: "Intelligent Systems Design", es: "Diseño de Sistemas Inteligentes"}
+    topicos:
+      - {pt: "Integração das técnicas estudadas (desenvolvida nos projetos práticos PP01 e PP02)", en: "Integration of the techniques studied (developed in hands-on projects PP01 and PP02)", es: "Integración de las técnicas estudiadas (desarrollada en los proyectos prácticos PP01 y PP02)"}
+
+
+bibliografia:
+  basica:
+    - "BISHOP, C. M. Pattern Recognition and Machine Learning. Springer-Verlag, 2006."
+    - "THEODORIDIS, S.; KOUTROUMBAS, K. Pattern Recognition. 4. ed. Academic Press, 2008."
+    - "HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. The Elements of Statistical Learning: Data Mining, Inference, and Prediction. 2. ed. Springer-Verlag, 2008."
+  complementar:
+    - "DUDA, R. O.; HART, P. E.; STORK, D. G. Pattern Classification. 2. ed. Wiley-Interscience, 2000."
+    - "MURPHY, K. P. Machine Learning: A Probabilistic Perspective. MIT Press, 2012."
+    - "CRISTIANINI, N.; SHAWE-TAYLOR, J. An Introduction to Support Vector Machines. Cambridge University Press, 2000."
+    - "SCHALKOFF, R. Pattern Recognition: Statistical, Structural and Neural Approaches. John Wiley and Sons, 1992."

@@ -28,9 +28,10 @@
         {% for k, v in d.info.items() %}<div><dt>{{ t(k) }}</dt><dd>{{ md(v, d.pasta) }}</dd></div>{% endfor %}
       </dl>
       {% endif %}
-      {% if d.secoes %}
+      {% if d.secoes or d.plano %}
       <nav class="indice" aria-label="{{ _('nesta_pagina') }}">
         <p>{{ _('nesta_pagina') }}</p>
+        {% if d.plano %}<a href="#plano">{{ _('plano_titulo') }}</a>{% endif %}
         {% for s in d.secoes %}<a href="#{{ s.id }}">{{ t(s.titulo) }}</a>{% endfor %}
       </nav>
       {% endif %}
@@ -41,6 +42,49 @@
     </aside>
 
     <div class="disc-principal">
+      {% if d.plano %}{% set pl = d.plano %}
+      <section id="plano" class="secao-mat plano">
+        <h2>{{ _('plano_titulo') }}</h2>
+        {% if pl.ementa %}
+        <div class="ementa"><span class="pub-tipo">{{ _('ementa') }}</span><p>{{ loc(pl.ementa) }}</p></div>
+        {% endif %}
+
+        {% if pl.unidades %}
+        <h3>{{ _('conteudo_programatico') }}</h3>
+        <ol class="unidades">
+          {% for u in pl.unidades %}
+          <li class="unidade">
+            <span class="unidade-num" aria-hidden="true">{{ '%02d' % u.numero }}</span>
+            <div>
+              <p class="unidade-titulo"><span class="sr">{{ _('unidade_n', n=u.numero) }}: </span>{{ loc(u.titulo) }}{% if u.ch %} <small>{{ u.ch }}</small>{% endif %}</p>
+              {% if u.topicos %}<ul>{% for tp in u.topicos %}<li>{{ loc(tp) }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+
+        {% if pl.objetivo_geral or pl.objetivos_especificos %}
+        <details class="plano-bloco" open>
+          <summary>{{ _('objetivos') }}</summary>
+          {% if pl.objetivo_geral %}<p><strong>{{ _('objetivo_geral') }}:</strong> {{ loc(pl.objetivo_geral) }}</p>{% endif %}
+          {% if pl.objetivos_especificos %}
+          <p><strong>{{ _('objetivos_especificos') }}:</strong></p>
+          <ul>{% for o in pl.objetivos_especificos %}<li>{{ loc(o) }}</li>{% endfor %}</ul>
+          {% endif %}
+        </details>
+        {% endif %}
+
+        {% if pl.bibliografia %}
+        <details class="plano-bloco">
+          <summary>{{ _('bibliografia') }}</summary>
+          {% if pl.bibliografia.basica %}<p><strong>{{ _('bib_basica') }}</strong></p><ol class="biblio">{% for b in pl.bibliografia.basica %}<li>{{ b }}</li>{% endfor %}</ol>{% endif %}
+          {% if pl.bibliografia.complementar %}<p><strong>{{ _('bib_complementar') }}</strong></p><ol class="biblio">{% for b in pl.bibliografia.complementar %}<li>{{ b }}</li>{% endfor %}</ol>{% endif %}
+        </details>
+        {% endif %}
+        <p class="nota">{{ _('plano_fonte', semestre=d.semestre) }}</p>
+      </section>
+      {% endif %}
       {% if not d.secoes %}
         <div class="vazio">
           <p class="vazio-icone" aria-hidden="true">🛠️</p>

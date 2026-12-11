@@ -496,3 +496,35 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .campo-erro { font-size: .82rem; font-weight: 600; color: #ffb4a8; min-height: 0; }
 .campo-erro:empty { display: none; }
 .contato-form .nota { margin: -.3rem 0 0; font-size: .82rem; }
+
+/* ---------- ementa e plano da disciplina ---------- */
+.plano h3 { font-size: 1.15rem; margin: 1.6rem 0 .7rem; color: var(--destaque); }
+.ementa { background: var(--superficie); border: 1px solid var(--borda); border-left: 4px solid var(--ouro); border-radius: 0 var(--raio) var(--raio) 0; padding: 1rem 1.25rem; box-shadow: var(--sombra); }
+.ementa p { margin: .35rem 0 0; font-size: 1.02rem; }
+.unidades { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
+.unidade { display: flex; gap: .8rem; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: .85rem 1rem; box-shadow: var(--sombra); }
+.unidade-num { flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; background: var(--azul-800); color: var(--ouro); font-variant-numeric: tabular-nums; }
+.unidade-titulo { margin: 0; font-weight: 700; color: var(--destaque); line-height: 1.3; }
+.unidade-titulo small { font-weight: 600; color: var(--texto-2); margin-left: .25rem; }
+.unidade ul { margin: .35rem 0 0; padding-left: 1.05rem; font-size: .9rem; color: var(--texto-2); }
+.plano-bloco { margin-top: 1rem; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: .8rem 1.1rem; }
+.plano-bloco summary { cursor: pointer; font-weight: 700; color: var(--destaque); font-size: 1.05rem; }
+.plano-bloco[open] summary { margin-bottom: .5rem; }
+.plano-bloco .tabela-rolagem { box-shadow: none; }
+.plano-bloco .tabela-mat td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.formula code { font-size: .95rem; }
+.biblio { padding-left: 1.3rem; font-size: .93rem; }
+.biblio li { margin-bottom: .3rem; }
+
+/* texto justificado dentro das caixas (com hifenização pelo idioma da página) */
+.cartao-resumo, .projeto-desc, .ementa p, .unidade li, .plano-bloco p, .plano-bloco li,
+.texto p, .texto li, .leiame p, .leiame li, .hipoteses li, .metodo li, .pergunta,
+.pub-autores, .slide-autores, .projeto-figura figcaption, .lt-titulo, .lista-projetos p, .caixa p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
+
+/* caixas da ementa: mesmo efeito dos quadrados de projeto ao passar o mouse */
+.ementa, .unidade, .plano-bloco { transition: transform .15s, box-shadow .15s, border-color .15s; }
+.ementa:hover, .unidade:hover, .plano-bloco:hover { transform: translateY(-3px); box-shadow: var(--sombra-forte); border-color: var(--azul-600); }
+.ementa:hover { border-left-color: var(--ouro); }
+@media (prefers-reduced-motion: reduce) { .ementa:hover, .unidade:hover, .plano-bloco:hover { transform: none; } }

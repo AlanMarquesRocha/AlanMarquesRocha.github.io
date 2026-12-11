@@ -39,3 +39,10 @@ repositorio:
 
 # Semestre em andamento: aparece em destaque na página inicial.
 semestre_atual: "2026.2"
+
+# Correções aplicadas ao importar o Lattes (site/lattes.py), sem alterar o currículo.
+lattes_ajustes:
+  atuacao:
+    - instituicao: "Universidade Federal do Ceará"
+      de: "Professor Substituto"
+      para: "Professor Assistente"

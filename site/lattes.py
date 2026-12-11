@@ -259,13 +259,38 @@ def converter(raiz: ET.Element) -> dict:
     }
 
 
+def aplicar_ajustes(dados: dict) -> list[str]:
+    """Correções definidas em site/config.yml (lattes_ajustes) sem alterar o Lattes."""
+    import yaml
+    cfg = yaml.safe_load((Path(__file__).resolve().parent / "config.yml").read_text(encoding="utf-8"))
+    feitos = []
+    for aj in (cfg.get("lattes_ajustes") or {}).get("atuacao", []):
+        for v in dados.get("atuacao", []):
+            if v.get("instituicao") == aj.get("instituicao") and v.get("cargo") == aj.get("de"):
+                v["cargo"] = aj["para"]
+                feitos.append(f"{v['instituicao']}: {aj['de']} -> {aj['para']}")
+    return feitos
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("arquivo", type=Path, help="XML ou ZIP exportado do Lattes")
+    ap.add_argument("arquivo", type=Path, nargs="?", help="XML ou ZIP exportado do Lattes")
+    ap.add_argument("--so-ajustes", action="store_true",
+                    help="só reaplica lattes_ajustes do config.yml no lattes.json existente")
     ap.add_argument("-o", "--saida", type=Path, default=SAIDA_PADRAO)
     args = ap.parse_args()
 
+    if args.so_ajustes:
+        dados = json.loads(args.saida.read_text(encoding="utf-8"))
+        feitos = aplicar_ajustes(dados)
+        args.saida.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("Ajustes aplicados: " + ("; ".join(feitos) or "nenhum"))
+        return
+    if not args.arquivo:
+        ap.error("informe o XML/ZIP do Lattes (ou use --so-ajustes)")
     dados = converter(ler_xml(args.arquivo.expanduser()))
+    for f in aplicar_ajustes(dados):
+        print(f"  ajuste: {f}")
     args.saida.parent.mkdir(parents=True, exist_ok=True)
     args.saida.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

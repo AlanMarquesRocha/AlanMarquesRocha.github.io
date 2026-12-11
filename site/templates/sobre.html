@@ -53,10 +53,11 @@
     </div>
 
     <aside class="sobre-lateral">
-      {% if lattes and lattes.areas %}
+      {% set areas = prof.areas or (lattes.areas if lattes else []) %}
+      {% if areas %}
       <section class="caixa">
         <h2>{{ _('areas') }}</h2>
-        <ul class="tags">{% for a in lattes.areas %}<li>{{ t(a) }}</li>{% endfor %}</ul>
+        <ul class="tags">{% for a in areas %}<li>{{ loc(a) }}</li>{% endfor %}</ul>
       </section>
       {% endif %}
       {% if lattes and lattes.atuacao and prof.mostrar_atuacao %}

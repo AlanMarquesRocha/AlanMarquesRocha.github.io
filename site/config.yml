@@ -58,6 +58,12 @@ professor:
   mostrar_atuacao: false
   # E-mail público (opcional). Vazio = não aparece no site.
   email: ""
+  # Áreas de atuação (página Sobre), com as traduções. Vazio = usa as áreas do Lattes.
+  areas:
+    - {pt: "Inteligência Artificial", en: "Artificial Intelligence", es: "Inteligencia Artificial"}
+    - {pt: "Aprendizado de Máquina", en: "Machine Learning", es: "Aprendizaje Automático"}
+    - {pt: "Aprendizado Profundo", en: "Deep Learning", es: "Aprendizaje Profundo"}
+    - {pt: "Reconhecimento de Padrões", en: "Pattern Recognition", es: "Reconocimiento de Patrones"}
 
 links:
   github: "https://github.com/AlanMarquesRocha/AlanMarquesRocha.github.io"

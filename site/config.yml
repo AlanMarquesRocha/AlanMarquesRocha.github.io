@@ -9,7 +9,7 @@ site:
   subtitulo: "Materiais de disciplinas · UFC Campus de Russas"
   descricao: "Página do Prof. Alan Rocha: materiais das disciplinas, códigos e publicações. Universidade Federal do Ceará, Campus de Russas."
   idioma: pt-BR
-  url: "https://alanmarquesrocha.github.io/ufc-russas-disciplinas/"
+  url: "https://alanmarquesrocha.github.io/"
 
 professor:
   nome: "Alan Marques da Rocha"
@@ -26,7 +26,7 @@ professor:
   email: ""
 
 links:
-  github: "https://github.com/AlanMarquesRocha/ufc-russas-disciplinas"
+  github: "https://github.com/AlanMarquesRocha/AlanMarquesRocha.github.io"
   # Vazio = usa o identificador do Lattes / ORCID que vier do XML.
   lattes: ""
   orcid: ""
@@ -34,7 +34,7 @@ links:
 
 repositorio:
   usuario: AlanMarquesRocha
-  nome: ufc-russas-disciplinas
+  nome: AlanMarquesRocha.github.io
   ramo: main
 
 # Semestre em andamento: aparece em destaque na página inicial.
@@ -46,3 +46,7 @@ lattes_ajustes:
     - instituicao: "Universidade Federal do Ceará"
       de: "Professor Substituto"
       para: "Professor Assistente"
+
+# Endereços antigos do site: cada página ganha ali um redirecionamento para o endereço atual.
+redirecionar_de:
+  - ufc-russas-disciplinas

@@ -816,9 +816,29 @@ class Construtor:
             if p.startswith("assets/"):
                 shutil.copy2(RAIZ / p, self.saida / "static" / PurePosixPath(p).name)
         self.sitemap()
+        self.redirecionamentos()
         for tr in self.tradutores:
             for f in sorted(tr.faltando):
                 self.avisos.append(f"sem tradução ({tr.codigo}): {f[:90]}")
+
+    def redirecionamentos(self) -> None:
+        """Páginas nos endereços antigos (ex.: /ufc-russas-disciplinas/...) que levam ao atual."""
+        base = self.config["site"]["url"].rstrip("/") + "/"
+        for antigo in self.config.get("redirecionar_de") or []:
+            antigo = antigo.strip("/")
+            for pagina in [p for p in self.paginas if not p.endswith("404.html")]:
+                destino_rel = "../" * (antigo.count("/") + 1 + pagina.count("/")) + pagina
+                absoluto = base + pagina.removesuffix("index.html")
+                alvo = self.saida / antigo / pagina
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_text(
+                    "<!DOCTYPE html>\n<html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"
+                    f"<title>Página movida</title><link rel=\"canonical\" href=\"{absoluto}\">"
+                    "<meta name=\"robots\" content=\"noindex\">"
+                    f"<meta http-equiv=\"refresh\" content=\"0; url={destino_rel}\">"
+                    f"<script>location.replace({json.dumps(destino_rel)} + location.hash)</script></head>"
+                    f"<body><p>Esta página mudou para <a href=\"{destino_rel}\">{absoluto}</a>.</p></body></html>\n",
+                    encoding="utf-8")
 
     def zipar(self, proj: ProjetoCodigo) -> None:
         nome = f"{proj.slug}.zip"

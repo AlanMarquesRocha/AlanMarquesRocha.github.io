@@ -4,7 +4,7 @@ O site é gerado a partir do próprio repositório: **não há página para edit
 Basta manter os READMEs e as pastas organizados; a cada `push` na `main` o GitHub
 Actions verifica, gera e publica o site.
 
-🌐 https://alanmarquesrocha.github.io/ufc-russas-disciplinas/
+🌐 https://alanmarquesrocha.github.io/
 
 ## De onde vem cada parte
 

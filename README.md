@@ -13,7 +13,7 @@ Prof. Alan Rocha
   <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-2E8B57?style=for-the-badge" alt="Licença MIT"/>
 </p>
 
-🌐 **Site:** [alanmarquesrocha.github.io/ufc-russas-disciplinas](https://alanmarquesrocha.github.io/ufc-russas-disciplinas/)
+🌐 **Site:** [alanmarquesrocha.github.io](https://alanmarquesrocha.github.io/)
 
 *Virtus unita fortior* — a virtude unida é mais forte.
 
@@ -25,7 +25,7 @@ Prof. Alan Rocha
 
 Este repositório reúne os **materiais didáticos** das disciplinas que leciono na Universidade Federal do Ceará, Campus de Russas: slides de aula, listas de exercícios, códigos e projetos práticos.
 
-Os materiais também podem ser acessados pelo [site](https://alanmarquesrocha.github.io/ufc-russas-disciplinas/), que traz ainda a apresentação do professor e as publicações. O site é gerado automaticamente a partir deste repositório (veja [`site/README.md`](site/README.md)).
+Os materiais também podem ser acessados pelo [site](https://alanmarquesrocha.github.io/), que traz ainda a apresentação do professor e as publicações. O site é gerado automaticamente a partir deste repositório (veja [`site/README.md`](site/README.md)).
 
 Os materiais estão organizados **por semestre letivo** e, dentro de cada semestre, **por disciplina**, sempre identificada pelo seu código oficial.
 
@@ -56,7 +56,7 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 ## 🗂️ Estrutura
 
 ```text
-📦 ufc-russas-disciplinas
+📦 AlanMarquesRocha.github.io
  ┣ 📂 assets/                              # imagens usadas na documentação
  ┣ 📂 2026.2/                              # semestre letivo
  ┃ ┣ 📂 RUS0086-inteligencia-artificial/
@@ -94,7 +94,7 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 2. Navegue pelas pastas ou baixe o repositório completo:
 
    ```bash
-   git clone https://github.com/AlanMarquesRocha/ufc-russas-disciplinas.git
+   git clone https://github.com/AlanMarquesRocha/AlanMarquesRocha.github.io.git
    ```
 
 3. Dúvidas sobre o conteúdo devem ser levadas para a aula, para o horário de atendimento ou para os canais oficiais da disciplina.

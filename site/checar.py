@@ -2,7 +2,7 @@
 """Verificações do pipeline do site.
 
   python site/checar.py repo          regras de publicação do repositório
-  python site/checar.py links _site [--base /ufc-russas-disciplinas]
+  python site/checar.py links _site [--base /subpasta]
                                       links internos do site gerado
 
 "repo" falha se algum arquivo versionado não puder ser publicado:

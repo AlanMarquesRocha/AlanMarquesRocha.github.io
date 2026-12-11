@@ -611,3 +611,24 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .privacidade li { margin-bottom: .55rem; }
 .privacidade .ementa { margin-bottom: 1rem; }
 .contato .nota a { color: #f1d27a; }
+
+/* ---------- barra lateral de zoom (fixa no centro da borda direita) ---------- */
+.zoom-barra {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 6;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px;
+  background: var(--azul-800); border: 2px solid var(--ouro); border-right: 0;
+  border-radius: 12px 0 0 12px; box-shadow: var(--sombra-forte);
+}
+.zoom-barra[hidden] { display: none; }
+.zoom-barra button {
+  width: 34px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #fff;
+  display: grid; place-items: center; cursor: pointer; font: inherit; transition: background .15s;
+}
+.zoom-barra button:hover:not(:disabled) { background: var(--azul-600); }
+.zoom-barra button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 1px; }
+.zoom-barra button:disabled { opacity: .35; cursor: default; }
+.zoom-barra svg { width: 18px; height: 18px; fill: currentColor; }
+.zoom-barra .zoom-valor { font-size: .68rem; font-weight: 700; letter-spacing: .01em; color: var(--ouro); height: 22px; }
+/* em celulares o zoom é feito com os dedos; a barra não aparece para não cobrir o conteúdo */
+@media (max-width: 700px) { .zoom-barra { display: none !important; } }
+@media print { .zoom-barra { display: none !important; } }

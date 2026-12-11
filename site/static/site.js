@@ -32,6 +32,37 @@
     });
   });
 
+  // barra lateral de zoom: aumenta/reduz a página inteira (80% a 150%) e lembra a escolha
+  const barraZoom = document.querySelector(".zoom-barra");
+  if (barraZoom) {
+    const NIVEIS = [0.8, 0.9, 1, 1.1, 1.25, 1.5];
+    const raizZoom = document.documentElement;
+    const valor = barraZoom.querySelector(".zoom-valor");
+    const mais = barraZoom.querySelector(".zoom-mais");
+    const menos = barraZoom.querySelector(".zoom-menos");
+    let atual = parseFloat(raizZoom.style.zoom) || 1;
+    const aplicarZoom = (z) => {
+      atual = z;
+      raizZoom.style.zoom = z === 1 ? "" : String(z);
+      barraZoom.style.zoom = z === 1 ? "" : String(1 / z);   // a barra mantém sempre o mesmo tamanho
+      valor.textContent = `${Math.round(z * 100)}%`;
+      mais.disabled = z >= NIVEIS[NIVEIS.length - 1];
+      menos.disabled = z <= NIVEIS[0];
+      try { z === 1 ? localStorage.removeItem("zoom") : localStorage.setItem("zoom", String(z)); } catch (e) { /* sem armazenamento */ }
+      window.dispatchEvent(new Event("resize"));   // o cubo e outros elementos se reajustam
+    };
+    const passo = (dir) => {
+      const i = NIVEIS.findIndex((n) => n >= atual - 0.001);
+      const prox = NIVEIS[Math.min(NIVEIS.length - 1, Math.max(0, (i < 0 ? 2 : i) + dir))];
+      aplicarZoom(prox);
+    };
+    mais.addEventListener("click", () => passo(+1));
+    menos.addEventListener("click", () => passo(-1));
+    valor.addEventListener("click", () => aplicarZoom(1));
+    barraZoom.hidden = false;
+    aplicarZoom(NIVEIS.includes(atual) ? atual : 1);
+  }
+
   // botão "voltar ao topo"
   const topo = document.querySelector(".topo-btn");
   if (topo) {

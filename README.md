@@ -35,9 +35,9 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 
 | Código | Disciplina | Curso | CH | Caráter | Pasta |
 |:------:|:-----------|:------|:--:|:-------:|:-----:|
-| `RUS0086` | 🤖 **Inteligência Artificial** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2026.2/RUS0086-inteligencia-artificial) |
 | `RUS0310` | 🧠 **Aprendizado de Máquina** | Ciência da Computação | 64h | Optativa | [📂 abrir](2026.2/RUS0310-aprendizado-de-maquina) |
 | `RUS0090` | 🌎 **Inglês Instrumental I** | Engenharia de Software | 64h | Optativa | [📂 abrir](2026.2/RUS0090-ingles-instrumental-I) |
+| `RUS0086` | 🤖 **Inteligência Artificial** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2026.2/RUS0086-inteligencia-artificial) |
 
 ---
 
@@ -45,9 +45,9 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 
 | Código | Disciplina | Curso | CH | Caráter | Pasta |
 |:------:|:-----------|:------|:--:|:-------:|:-----:|
+| `RUS0086` | 🤖 **Inteligência Artificial** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2026.2/RUS0086-inteligencia-artificial) ¹ |
 | `RUS0059` | 💻 **Linguagens de Programação** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0059-linguagens-de-programacao) |
 | `RUS0072` | 🔣 **Linguagens Formais e Autômatos** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2027.1/RUS0072-linguagens-formais-e-automatos) |
-| `RUS0086` | 🤖 **Inteligência Artificial** | Ciência da Computação | 64h | Obrigatória | [📂 abrir](2026.2/RUS0086-inteligencia-artificial) ¹ |
 
 ¹ O material de Inteligência Artificial é o mesmo de 2026.2 e fica na pasta daquele semestre.
 

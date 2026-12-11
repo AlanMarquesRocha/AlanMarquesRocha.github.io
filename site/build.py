@@ -814,6 +814,9 @@ class Construtor:
             # biografia no idioma da página: bio_en / bio_es do config.yml; se faltar, tradução por frase
             bio_idioma = paragrafos(prof.get(f"bio_{codigo}")) if codigo != "pt" else []
             bio_idioma = bio_idioma or [tr(p) for p in paragrafos_bio]
+            # disciplinas de cada semestre em ordem alfabética do nome no idioma da página (sem acentos)
+            ofertas = OrderedDict((sem, sorted(ofs, key=lambda o, tr=tr: slug(tr(o.disciplina.nome))))
+                                  for sem, ofs in self.ofertas.items())
             comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
                          pubs=pubs, github=self.url_github, ramo=self.ramo,
                          tem_publicacoes=bool(pubs.get("total")), tem_grupos=bool(grupos),
@@ -838,12 +841,12 @@ class Construtor:
                 alvo.write_text(html_, encoding="utf-8")
                 self.paginas.append(caminho)
 
-            pagina("index.html", "inicio.html", secao="inicio", ofertas=self.ofertas, semestres=semestres,
+            pagina("index.html", "inicio.html", secao="inicio", ofertas=ofertas, semestres=semestres,
                    atual=atual, totais=totais, bio=bio_idioma,
                    codigos=self.codigos, carrossel=pubs.get("itens", []), andamento=andamento)
             pagina("sobre/index.html", "sobre.html", secao="sobre", bio=bio_idioma, totais=totais)
             pagina("disciplinas/index.html", "disciplinas.html", secao="disciplinas",
-                   ofertas=self.ofertas, semestres=semestres, atual=atual)
+                   ofertas=ofertas, semestres=semestres, atual=atual)
             for d in self.disciplinas.values():
                 ofertada_em = [s for s, ofs in self.ofertas.items() for o in ofs if o.disciplina is d]
                 pagina(d.url + "index.html", "disciplina.html", secao="disciplinas", d=d,

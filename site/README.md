@@ -56,7 +56,8 @@ Cada projeto da aba "Projetos" tem uma pasta em `site/projetos/<nome>/` com:
 - as imagens (capa e figuras). Só imagens saem dessa pasta para o site; o `projeto.yml` não é publicado.
 
 As ferramentas listadas em `ferramentas:` aparecem como logos quando houver ícone em `site/logos.yml`
-(ícones do [Simple Icons](https://simpleicons.org), licença CC0, guardados em `site/static/logos/`);
+(ícones do [Simple Icons](https://simpleicons.org), licença CC0, e logos oficiais dos repositórios de cada
+ferramenta, marcas de seus donos usadas só para identificá-las; todos guardados em `site/static/logos/`);
 as demais aparecem como texto. Para incluir um logo, baixe o `.svg` do Simple Icons para essa pasta e
 acrescente o nome, o arquivo e a cor da marca em `site/logos.yml`.
 

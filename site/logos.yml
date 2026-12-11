@@ -1,6 +1,6 @@
 # Logos das ferramentas exibidas nos projetos (ícones do Simple Icons, licença CC0, versão 16.40.0).
 # nome da ferramenta (como aparece em "ferramentas:" do projeto) -> arquivo em site/static/logos/ e cor da marca.
-# Ferramentas que não estão aqui aparecem como texto.
+# Ferramentas que não estão aqui aparecem como texto (hoje: timm, ImageHash, fvcore e nnU-Net, que não têm logo própria).
 Python: {arquivo: python.svg, cor: "#3776AB"}
 PyTorch: {arquivo: pytorch.svg, cor: "#EE4C2C"}
 scikit-learn: {arquivo: scikitlearn.svg, cor: "#F7931E"}
@@ -9,3 +9,18 @@ NumPy: {arquivo: numpy.svg, cor: "#013243"}
 SciPy: {arquivo: scipy.svg, cor: "#8CAAE6"}
 pytest: {arquivo: pytest.svg, cor: "#0A9EDC"}
 OpenCV: {arquivo: opencv.svg, cor: "#5C3EE8"}
+torchvision: {arquivo: pytorch.svg, cor: "#EE4C2C"}   # a documentação do torchvision usa a chama do PyTorch
+
+# Logos oficiais dos projetos (marcas de seus respectivos donos, usadas só para identificar a ferramenta).
+# "imagem" = arquivo exibido como está; "larga: true" = logo com o nome escrito (retângulo mais largo).
+Matplotlib: {imagem: matplotlib.png}
+seaborn: {imagem: seaborn.png}
+scikit-image: {imagem: scikit-image.png}
+SimpleITK: {imagem: simpleitk.png}
+MONAI: {imagem: monai.png, larga: true}
+nibabel: {imagem: nibabel.png}
+pydicom: {imagem: pydicom.png}
+pingouin: {imagem: pingouin.png, larga: true}
+TensorBoard: {imagem: tensorboard.png}
+statsmodels: {imagem: statsmodels.png}
+scikit-posthocs: {imagem: scikit-posthocs.png}

@@ -68,23 +68,29 @@ def carregar_logos() -> dict:
         return {}
     logos = {}
     for nome, dados in (yaml.safe_load(arq.read_text(encoding="utf-8")) or {}).items():
-        svg = (SITE / "static" / "logos" / dados["arquivo"]).read_text(encoding="utf-8")
+        if dados.get("imagem"):  # logo oficial, exibido como imagem
+            logos[nome.lower()] = (f'<img src="{{{{RAIZ}}}}static/logos/{dados["imagem"]}" alt="">',
+                                   bool(dados.get("larga")))
+            continue
+        svg = (SITE / "static" / "logos" / dados["arquivo"]).read_text(encoding="utf-8")  # Simple Icons
         svg = re.sub(r"<title>.*?</title>", "", svg)
         svg = svg.replace("<svg ", f'<svg aria-hidden="true" focusable="false" fill="{dados["cor"]}" ', 1)
         svg = re.sub(r'\s(role)="[^"]*"', "", svg)
-        logos[nome.lower()] = svg
+        logos[nome.lower()] = (svg, False)
     return logos
 
 
 def ferramentas_html(logos: dict):
     """ferramenta(nome, foco) -> logo com o nome ao passar o mouse, ou o nome em texto."""
     def ferramenta(nome, foco=False):
-        svg = logos.get(str(nome).lower())
-        if not svg:
+        logo = logos.get(str(nome).lower())
+        if not logo:
             return Markup(f'<span class="pilula ferramenta-texto">{html.escape(str(nome))}</span>')
+        conteudo, larga = logo
         tab = ' tabindex="0"' if foco else ""
-        return Markup(f'<span class="ferramenta-logo" role="img" aria-label="{html.escape(str(nome))}" '
-                      f'data-nome="{html.escape(str(nome))}"{tab}>{svg}</span>')
+        classe = "ferramenta-logo ferramenta-larga" if larga else "ferramenta-logo"
+        return Markup(f'<span class="{classe}" role="img" aria-label="{html.escape(str(nome))}" '
+                      f'data-nome="{html.escape(str(nome))}"{tab}>{conteudo}</span>')
 
     def ordenar(nomes):
         """Ferramentas com logo primeiro, mantendo a ordem original dentro de cada grupo."""

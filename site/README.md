@@ -47,6 +47,17 @@ Em pull requests o pipeline roda os passos 1 a 3, sem publicar.
 O XML tem dados pessoais (CPF, endereço, nascimento): ele **não** vai para o repositório.
 O script copia para o JSON apenas resumo, formação, áreas, atuação, projetos e publicações.
 
+## Projetos em desenvolvimento
+
+Cada projeto da aba "Projetos" tem uma pasta em `site/projetos/<nome>/` com:
+
+- `projeto.yml`: título, resumo, ideia, pergunta, hipóteses, método, ferramentas, áreas e imagens,
+  com versões `_en` e `_es` dos textos;
+- as imagens (capa e figuras). Só imagens saem dessa pasta para o site; o `projeto.yml` não é publicado.
+
+Os repositórios dos projetos são privados: nenhum código ou resultado deles vai para o site.
+Quando o projeto terminar, mude `situacao` para `concluido` e ele sai da aba.
+
 ## Idiomas (português, inglês e espanhol)
 
 O site sai em três versões: português na raiz, inglês em `/en/` e espanhol em `/es/`.

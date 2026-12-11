@@ -432,3 +432,31 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .lista-concluidos { display: grid; gap: .7rem; }
 .lista-concluidos .projeto { box-shadow: none; padding: .9rem 1.2rem; }
 .lista-concluidos .projeto h3 { font-size: 1.02rem; }
+
+/* ---------- quadrados e página de projeto ---------- */
+.cartao-projeto {
+  display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--borda);
+  border-radius: var(--raio); overflow: hidden; text-decoration: none; color: var(--texto); box-shadow: var(--sombra);
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.cartao-projeto:hover { transform: translateY(-3px); box-shadow: var(--sombra-forte); border-color: var(--azul-600); }
+.cartao-projeto-capa { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--superficie-2); border-bottom: 3px solid var(--ouro); }
+.cartao-projeto-capa img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.cartao-projeto:hover .cartao-projeto-capa img { transform: scale(1.04); }
+.capa-diagrama { background: #f7f8fb; }
+.capa-diagrama img { object-fit: contain; padding: .4rem; }
+.cartao-projeto-corpo { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.2rem 1.1rem; flex: 1; }
+.cartao-projeto-titulo { color: var(--destaque); font-size: 1.05rem; line-height: 1.35; }
+.projeto-titulo { font-size: clamp(1.6rem, 3.4vw, 2.3rem); max-width: 30ch; }
+.projeto-texto section { margin-bottom: 2rem; }
+.projeto-texto h2 { font-size: 1.3rem; }
+.pergunta { margin: 0; padding: .9rem 1.2rem; border-left: 4px solid var(--ouro); background: var(--superficie); border-radius: 0 10px 10px 0; font-size: 1.05rem; font-style: italic; }
+.hipoteses, .metodo { padding-left: 1.2rem; }
+.hipoteses { list-style: none; padding: 0; }
+.hipoteses li { padding: .55rem .9rem; margin-bottom: .5rem; background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; }
+.hipoteses strong { color: var(--ouro-escuro); margin-right: .35rem; }
+.metodo li { margin-bottom: .45rem; }
+.projeto-figura { margin: 0; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: .8rem; box-shadow: var(--sombra); }
+.projeto-figura img { width: 100%; border-radius: 8px; display: block; cursor: zoom-in; }
+.projeto-figura figcaption { font-size: .9rem; color: var(--texto-2); margin-top: .6rem; }
+.projeto-figura figcaption small { display: block; margin-top: .3rem; font-size: .8rem; }

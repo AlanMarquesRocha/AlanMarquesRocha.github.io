@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="Segoe UI, Selawik, system-ui, sans-serif">
+<defs><marker id="ponta4b5870" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#4b5870"/></marker><marker id="pontae5b42e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e5b42e"/></marker><marker id="ponta2e8b57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2e8b57"/></marker></defs>
+<rect width="1200" height="620" fill="#f7f8fb"/>
+<rect x="40" y="50" width="300" height="130" rx="16" fill="#ffffff" stroke="#1e5a96" stroke-width="3"/>
+<text x="190.0" y="106.5" font-size="23" font-weight="700" fill="#0f2e57" text-anchor="middle">Vídeo de ecocardiografia</text>
+<text x="190.0" y="134.4" font-size="17" font-weight="400" fill="#4b5870" text-anchor="middle">clipe diástole → sístole, 16 quadros</text>
+<rect x="450" y="30" width="300" height="170" rx="16" fill="#ffffff" stroke="#0f2e57" stroke-width="3"/>
+<text x="600.0" y="88.1" font-size="26" font-weight="700" fill="#0f2e57" text-anchor="middle">U-Net 2D</text>
+<text x="600.0" y="120.6" font-size="16" font-weight="400" fill="#4b5870" text-anchor="middle">codificador ResNet-50 · blocos SE</text>
+<text x="600.0" y="146.6" font-size="16" font-weight="400" fill="#4b5870" text-anchor="middle">pontos anatômicos (soft-argmax)</text>
+<rect x="860" y="50" width="300" height="130" rx="16" fill="#ffffff" stroke="#1e5a96" stroke-width="3"/>
+<text x="1010.0" y="106.5" font-size="23" font-weight="700" fill="#0f2e57" text-anchor="middle">Segmentação do VE</text>
+<text x="1010.0" y="134.4" font-size="17" font-weight="400" fill="#4b5870" text-anchor="middle">em todos os quadros do clipe</text>
+<line x1="340" y1="115" x2="446" y2="115" stroke="#4b5870" stroke-width="3" marker-end="url(#ponta4b5870)"/>
+<line x1="750" y1="115" x2="856" y2="115" stroke="#4b5870" stroke-width="3" marker-end="url(#ponta4b5870)"/>
+<rect x="40" y="280" width="630" height="170" rx="18" fill="#fff8e1" stroke="#e5b42e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="62" y="310" font-size="16" font-weight="700" fill="#9a7414">Restrições biomecânicas diferenciáveis no treinamento</text>
+<rect x="58" y="330" width="290" height="96" rx="16" fill="#ffffff" stroke="#e5b42e" stroke-width="3"/>
+<text x="203.0" y="370.4" font-size="17" font-weight="700" fill="#0f2e57" text-anchor="middle">Incompressibilidade relaxada</text>
+<text x="203.0" y="395.8" font-size="15" font-weight="400" fill="#4b5870" text-anchor="middle">do miocárdio</text>
+<rect x="362" y="330" width="290" height="96" rx="16" fill="#ffffff" stroke="#e5b42e" stroke-width="3"/>
+<text x="507.0" y="370.4" font-size="17" font-weight="700" fill="#0f2e57" text-anchor="middle">Monotonicidade sistólica</text>
+<text x="507.0" y="395.8" font-size="15" font-weight="400" fill="#4b5870" text-anchor="middle">da área da cavidade</text>
+<rect x="860" y="290" width="300" height="120" rx="16" fill="#ffffff" stroke="#2e8b57" stroke-width="3"/>
+<text x="1010.0" y="342.4" font-size="17" font-weight="700" fill="#0f2e57" text-anchor="middle">Módulo volumétrico diferenciável</text>
+<text x="1010.0" y="367.8" font-size="15" font-weight="400" fill="#4b5870" text-anchor="middle">área-comprimento ou discos</text>
+<line x1="1010" y1="180" x2="1010" y2="286" stroke="#4b5870" stroke-width="3" marker-end="url(#ponta4b5870)"/>
+<line x1="880" y1="180" x2="660" y2="280" stroke="#e5b42e" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#pontae5b42e)"/>
+<line x1="500" y1="280" x2="520" y2="204" stroke="#e5b42e" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#pontae5b42e)"/>
+<text x="62" y="262" font-size="15" fill="#9a7414" font-style="italic">supervisionam os quadros sem rótulo</text>
+<rect x="860" y="480" width="300" height="110" rx="16" fill="#eef8f2" stroke="#2e8b57" stroke-width="3"/>
+<text x="1010.0" y="525.8" font-size="28" font-weight="700" fill="#2e8b57" text-anchor="middle">FEVE</text>
+<text x="1010.0" y="553.6" font-size="16" font-weight="400" fill="#4b5870" text-anchor="middle">otimizada de ponta a ponta</text>
+<line x1="1010" y1="410" x2="1010" y2="476" stroke="#4b5870" stroke-width="3" marker-end="url(#ponta4b5870)"/>
+<path d="M856 535 L720 535 L720 204" fill="none" stroke="#2e8b57" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ponta2e8b57)"/>
+</svg>

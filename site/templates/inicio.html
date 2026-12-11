@@ -74,14 +74,10 @@
     <h2>{{ _('projetos_titulo') }}</h2>
     <a class="ver-todos" href="{{ pag }}projetos/index.html">{{ _('ver_todos') }}</a>
   </div>
-  <div class="grade-codigos">
+  <div class="grade-cartoes grade-projetos-cartoes">
     {% for p in andamento[:3] %}
-    {% set desc = p['descricao_' ~ lang] if lang != 'pt' and p['descricao_' ~ lang] else t(p.descricao) %}
-    <a class="cartao-cod-proj" href="{{ pag }}projetos/index.html">
-      <span class="cartao-cod">{{ _('natureza_' ~ ((p.tipo or p.natureza or 'outra') | replace(' ', '_'))) }} · {{ m.periodo(p.inicio, p.fim, _) }}</span>
-      <strong>{{ p.nome }}</strong>
-      {% if desc %}<span class="cartao-resumo">{{ desc | truncate(170, end="…") }}</span>{% endif %}
-    </a>
+      {% if p.slug %}{{ m.cartao_projeto(p, pag, raiz, _, loc) }}
+      {% else %}{{ m.atividade(p, _, t, lang, _('natureza_' ~ ((p.tipo or p.natureza or 'outra') | replace(' ', '_')))) }}{% endif %}
     {% endfor %}
   </div>
 </section>

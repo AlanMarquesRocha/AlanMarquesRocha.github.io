@@ -61,6 +61,24 @@ TIPOS_PUB = ["artigo", "aceito", "evento", "livro", "capitulo", "software"]
 IDIOMAS = [("pt", "", "pt-BR"), ("en", "en/", "en-US"), ("es", "es/", "es")]
 
 
+def localizador(codigo: str, tr: "Tradutor"):
+    """Texto no idioma da página para os dados dos projetos.
+
+    loc(dados, "campo")  -> dados["campo_en"] (ou _es); se faltar, o português traduzido por tr
+    loc({"pt":..,"en":..}) -> item de lista com uma chave por idioma
+    loc("texto")         -> tr("texto")
+    """
+    def loc(dados, campo=None):
+        if isinstance(dados, str) or dados is None:
+            return tr(dados or "")
+        if campo is None:
+            return dados.get(codigo) or (dados.get("pt") if codigo == "pt" else tr(dados.get("pt", "")))
+        if codigo != "pt" and dados.get(f"{campo}_{codigo}"):
+            return dados[f"{campo}_{codigo}"]
+        return tr(dados.get(campo, "")) if codigo != "pt" else dados.get(campo, "")
+    return loc
+
+
 class Tradutor:
     """Textos da interface (chaves) e do conteúdo (frases em português) para um idioma.
 
@@ -93,6 +111,8 @@ class Tradutor:
         s = bruto.strip()
         if not s:
             return bruto
+        if re.fullmatch(r"[\w.-]+\.(jpe?g|png|svg|webp|pdf)", s, re.I):
+            return bruto  # nome de arquivo
         if s in self.conteudo:
             return bruto.replace(s, str(self.conteudo[s]))
         for rx, rep in self.padroes:
@@ -761,6 +781,12 @@ class Construtor:
         do_lattes = [p for p in (self.lattes or {}).get("projetos", []) if ativo(p)]
         grupos = [p for p in do_lattes if eh_grupo(p)] + [p for p in (cfg.get("grupos_de_pesquisa") or []) if ativo(p)]
         andamento = [p for p in do_lattes if not eh_grupo(p)] + [p for p in (cfg.get("projetos") or []) if ativo(p)]
+        # projetos com página própria: site/projetos/<pasta>/projeto.yml (+ imagens)
+        for arq in sorted((SITE / "projetos").glob("*/projeto.yml")):
+            dados = yaml.safe_load(arq.read_text(encoding="utf-8")) or {}
+            dados["slug"] = arq.parent.name
+            if ativo(dados):
+                andamento.append(dados)
         grupos.sort(key=lambda p: -(p.get("inicio") or 0))
         andamento.sort(key=lambda p: -(p.get("inicio") or 0))
         totais = {
@@ -784,7 +810,8 @@ class Construtor:
                          tem_publicacoes=bool(pubs.get("total")), tem_grupos=bool(grupos),
                          hoje=date.today().isoformat(), ano=date.today().year,
                          t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
-                         md=lambda texto, base, tr=tr: self.inline(texto, base, tr))
+                         md=lambda texto, base, tr=tr: self.inline(texto, base, tr),
+                         loc=localizador(codigo, tr))
 
             def pagina(destino: str, template: str, prefixo=prefixo, comum=comum, **ctx):
                 caminho = prefixo + destino
@@ -812,6 +839,8 @@ class Construtor:
                 pagina(d.url + "index.html", "disciplina.html", secao="disciplinas", d=d,
                        ofertada_em=sorted(ofertada_em))
             pagina("projetos/index.html", "projetos.html", secao="projetos", andamento=andamento)
+            for proj in [p for p in andamento if p.get("slug")]:
+                pagina(f"projetos/{proj['slug']}/index.html", "projeto.html", secao="projetos", p=proj)
             if grupos:
                 pagina("grupos/index.html", "grupos.html", secao="grupos", grupos=grupos)
             pagina("codigos/index.html", "codigos.html", secao="codigos", codigos=self.codigos)
@@ -832,6 +861,12 @@ class Construtor:
                 alvo.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(RAIZ / p, alvo)
         shutil.copytree(SITE / "static", self.saida / "static")
+        # imagens dos projetos (nada além de imagens sai dessas pastas)
+        for img in (SITE / "projetos").glob("*/*"):
+            if img.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg"}:
+                alvo = self.saida / "projetos" / img.parent.name / img.name
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(img, alvo)
         for p in self.versionados:
             if p.startswith("assets/"):
                 shutil.copy2(RAIZ / p, self.saida / "static" / PurePosixPath(p).name)

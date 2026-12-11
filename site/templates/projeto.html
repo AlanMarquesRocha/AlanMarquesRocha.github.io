@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}{{ loc(p, 'nome') }} · {{ _('nav_projetos') }} · {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ loc(p, 'resumo') }}{% endblock %}
+{% block conteudo %}
+<div class="pagina">
+  <nav class="trilha" aria-label="{{ _('voce_esta') }}">
+    <a href="{{ pag }}projetos/index.html">{{ _('nav_projetos') }}</a> <span>/</span>
+    <span aria-current="page">{{ loc(p, 'nome') | truncate(60, end="…") }}</span>
+  </nav>
+  <header class="pagina-cab">
+    <p class="projeto-cab">
+      <span class="pub-tipo">{{ _('natureza_' ~ (p.tipo or 'outra')) }}</span>
+      <span class="etiqueta etiqueta-atual">{{ _('em_andamento') }}</span>
+    </p>
+    <h1 class="projeto-titulo">{{ loc(p, 'nome') }}</h1>
+    {% if p.resumo %}<p class="pagina-sub">{{ loc(p, 'resumo') }}</p>{% endif %}
+  </header>
+
+  <div class="disc-grade">
+    <aside class="disc-lateral">
+      <dl class="ficha">
+        <div><dt>{{ _('tipo') }}</dt><dd>{{ _('natureza_' ~ (p.tipo or 'outra')) }}</dd></div>
+        {% if p.inicio %}<div><dt>{{ _('inicio') }}</dt><dd>{{ p.inicio }}</dd></div>{% endif %}
+        {% if p.status %}<div><dt>{{ _('situacao_atual') }}</dt><dd>{{ loc(p, 'status') }}</dd></div>{% endif %}
+      </dl>
+      {% if p.ferramentas %}
+      <section class="caixa">
+        <h2>{{ _('ferramentas') }}</h2>
+        <ul class="tags">{% for f in p.ferramentas %}<li>{{ f }}</li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+      {% if p.areas %}
+      <section class="caixa">
+        <h2>{{ _('areas_projeto') }}</h2>
+        <ul class="tags">{% for a in p.areas %}<li>{{ loc(a) }}</li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+      <p class="nota">{{ _('codigo_privado') }}</p>
+    </aside>
+
+    <div class="disc-principal texto projeto-texto">
+      {% if p.ideia %}<section><h2>{{ _('ideia') }}</h2><p>{{ loc(p, 'ideia') }}</p></section>{% endif %}
+      {% if p.pergunta %}<section><h2>{{ _('pergunta') }}</h2><blockquote class="pergunta">{{ loc(p, 'pergunta') }}</blockquote></section>{% endif %}
+      {% if p.hipoteses %}
+      <section><h2>{{ _('hipoteses') }}</h2>
+        <ol class="hipoteses">{% for h in p.hipoteses %}<li><strong>H{{ loop.index }}</strong> {{ loc(h) }}</li>{% endfor %}</ol>
+      </section>
+      {% endif %}
+      {% if p.metodo %}
+      <section><h2>{{ _('metodo') }}</h2>
+        <ul class="metodo">{% for item in p.metodo %}<li>{{ loc(item) }}</li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+      {% if p.imagens %}
+      <section><h2>{{ _('imagens') }}</h2>
+        {% for img in p.imagens %}
+        {% set arq = loc(img, 'arquivo') %}
+        <figure class="projeto-figura">
+          <a href="{{ raiz }}projetos/{{ p.slug }}/{{ arq }}" target="_blank" rel="noopener" title="{{ _('ampliar') }}">
+            <img src="{{ raiz }}projetos/{{ p.slug }}/{{ arq }}" alt="{{ loc(img, 'legenda') }}" loading="lazy">
+          </a>
+          <figcaption>{{ loc(img, 'legenda') }}{% if img.credito %}<small>{{ loc(img, 'credito') }}</small>{% endif %}</figcaption>
+        </figure>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

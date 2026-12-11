@@ -1,0 +1,94 @@
+# Projeto em desenvolvimento exibido na aba "Projetos".
+# Só a ideia, o método e as ferramentas: nenhum código, dado ou resultado do repositório (privado) é publicado.
+
+nome: "Origem da diferença entre a fração de ejeção armazenada e a calculada pelos contornos na base CAMUS, e sobreposição de pacientes com a TED"
+nome_en: "Origin of the offset between the stored and the contour-derived ejection fraction in the CAMUS dataset, and patient overlap with TED"
+nome_es: "Origen de la diferencia entre la fracción de eyección almacenada y la calculada a partir de los contornos en la base CAMUS, y superposición de pacientes con TED"
+
+tipo: artigo
+situacao: em andamento
+inicio: 2026
+status: "Manuscrito em preparação."
+status_en: "Manuscript in preparation."
+status_es: "Manuscrito en preparación."
+
+capa: capa.jpg
+
+resumo: "Investiga por que a fração de ejeção (FE) registrada nos arquivos da base CAMUS difere da FE recalculada a partir dos contornos de referência, identifica a convenção de cálculo usada e verifica a sobreposição de pacientes entre as bases CAMUS e TED."
+resumo_en: "Investigates why the ejection fraction (EF) stored in the files of the CAMUS dataset differs from the EF recomputed from the reference contours, identifies the computation convention behind it and checks the patient overlap between the CAMUS and TED datasets."
+resumo_es: "Investiga por qué la fracción de eyección (FE) registrada en los archivos de la base CAMUS difiere de la FE recalculada a partir de los contornos de referencia, identifica la convención de cálculo utilizada y verifica la superposición de pacientes entre las bases CAMUS y TED."
+
+ideia: >-
+  Bases públicas de ecocardiografia trazem os contornos de referência do ventrículo esquerdo e também
+  um valor de fração de ejeção já calculado, e os dois são usados como referência para treinar e avaliar
+  modelos. O projeto recalcula a FE pelo método dos discos a partir dos contornos de referência da base
+  CAMUS, compara o resultado com a FE armazenada nos arquivos e busca a convenção de cálculo que explica
+  a diferença, usando a EchoNet-Dynamic como controle. Também associa os pacientes da base TED aos
+  identificadores da CAMUS, para saber se as duas bases compartilham pacientes, e analisa o que essas
+  questões significam para quem treina e compara modelos.
+ideia_en: >-
+  Public echocardiography datasets provide reference contours of the left ventricle together with an
+  already computed ejection fraction, and both are used as references to train and evaluate models. The
+  project recomputes the EF by the method of discs from the reference contours of the CAMUS dataset,
+  compares it with the EF stored in the files and looks for the computation convention that explains the
+  difference, with EchoNet-Dynamic as a control. It also links the patients of the TED dataset to their
+  CAMUS identifiers, to find out whether the two datasets share patients, and analyzes what these issues
+  mean for those who train and compare models.
+ideia_es: >-
+  Las bases públicas de ecocardiografía incluyen los contornos de referencia del ventrículo izquierdo y
+  también un valor de fracción de eyección ya calculado, y ambos se usan como referencia para entrenar y
+  evaluar modelos. El proyecto recalcula la FE por el método de discos a partir de los contornos de
+  referencia de la base CAMUS, compara el resultado con la FE almacenada en los archivos y busca la
+  convención de cálculo que explica la diferencia, usando EchoNet-Dynamic como control. También asocia
+  los pacientes de la base TED a los identificadores de CAMUS, para saber si las dos bases comparten
+  pacientes, y analiza lo que estas cuestiones significan para quienes entrenan y comparan modelos.
+
+pergunta: "De onde vem a diferença entre a FE armazenada na base CAMUS e a FE calculada a partir dos contornos de referência, e quais são as consequências disso, e da sobreposição de pacientes com a TED, para o treinamento e a avaliação de modelos?"
+pergunta_en: "Where does the difference between the EF stored in CAMUS and the EF computed from the reference contours come from, and what are the consequences of it, and of the patient overlap with TED, for training and evaluating models?"
+pergunta_es: "¿De dónde proviene la diferencia entre la FE almacenada en la base CAMUS y la FE calculada a partir de los contornos de referencia, y cuáles son sus consecuencias, y las de la superposición de pacientes con TED, para el entrenamiento y la evaluación de modelos?"
+
+metodo:
+  - pt: "Cálculo da FE pelo método dos discos (biplano e monoplano) a partir dos mapas de rótulos de referência dos 500 pacientes da CAMUS, com convenções alternativas e uma segunda implementação independente."
+    en: "EF computed by the method of discs (biplane and single-plane) from the reference label maps of the 500 CAMUS patients, with alternative conventions and a second, independent implementation."
+    es: "Cálculo de la FE por el método de discos (biplano y monoplano) a partir de los mapas de etiquetas de referencia de los 500 pacientes de CAMUS, con convenciones alternativas y una segunda implementación independiente."
+  - pt: "Controles: elipsoides sintéticos de volume conhecido e os traçados da EchoNet-Dynamic, cuja FE armazenada vem dos próprios traçados."
+    en: "Controls: synthetic ellipsoids of known volume and the EchoNet-Dynamic tracings, whose stored EF comes from the tracings themselves."
+    es: "Controles: elipsoides sintéticos de volumen conocido y los trazados de EchoNet-Dynamic, cuya FE almacenada proviene de los propios trazados."
+  - pt: "Comparação com o código biplano público do laboratório VITAL e experimento fatorial com a altura dos discos e o arredondamento dos volumes."
+    en: "Comparison with the public biplane code of the VITAL laboratory and a factorial experiment on disc height and rounding of the volumes."
+    es: "Comparación con el código biplano público del laboratorio VITAL y experimento factorial con la altura de los discos y el redondeo de los volúmenes."
+  - pt: "Identificação do protocolo de cálculo a partir dos rótulos publicados (verossimilhança com componente de outliers e fatores de Bayes) na CAMUS, TED, EchoNet-Dynamic e EchoNet-Pediatric."
+    en: "Identification of the computation protocol from the released labels (likelihood with an outlier component and Bayes factors) in CAMUS, TED, EchoNet-Dynamic and EchoNet-Pediatric."
+    es: "Identificación del protocolo de cálculo a partir de las etiquetas publicadas (verosimilitud con componente de valores atípicos y factores de Bayes) en CAMUS, TED, EchoNet-Dynamic y EchoNet-Pediatric."
+  - pt: "Associação dos pacientes da TED aos da CAMUS por correlação das imagens diastólicas e avaliação do efeito dessa sobreposição em redes de segmentação (U-Net e DeepLabV3)."
+    en: "Matching of TED patients to CAMUS patients by correlation of the end-diastolic images, and evaluation of the effect of this overlap on segmentation networks (U-Net and DeepLabV3)."
+    es: "Asociación de los pacientes de TED con los de CAMUS por correlación de las imágenes diastólicas y evaluación del efecto de esta superposición en redes de segmentación (U-Net y DeepLabV3)."
+  - pt: "Estatística de concordância: Bland–Altman com intervalos por bootstrap, coeficiente de concordância de Lin e kappa ponderado."
+    en: "Agreement statistics: Bland–Altman with bootstrap intervals, Lin's concordance coefficient and weighted kappa."
+    es: "Estadística de concordancia: Bland–Altman con intervalos por bootstrap, coeficiente de concordancia de Lin y kappa ponderado."
+
+ferramentas: [Python, NumPy, SciPy, pandas, SimpleITK, scikit-image, PyTorch, torchvision, Matplotlib, pytest]
+
+areas:
+  - pt: "Ecocardiografia"
+    en: "Echocardiography"
+    es: "Ecocardiografía"
+  - pt: "Imagens médicas"
+    en: "Medical imaging"
+    es: "Imágenes médicas"
+  - pt: "Reprodutibilidade"
+    en: "Reproducibility"
+    es: "Reproducibilidad"
+  - pt: "Aprendizado profundo"
+    en: "Deep learning"
+    es: "Aprendizaje profundo"
+
+imagens:
+  - arquivo: desenho_estudo.jpg
+    legenda: "Desenho do estudo: as bases de dados (CAMUS, elipsoides sintéticos, EchoNet-Dynamic e TED), os cálculos feitos em cada uma e as análises."
+    legenda_en: "Study design: the datasets (CAMUS, synthetic ellipsoids, EchoNet-Dynamic and TED), the computations performed on each and the analyses."
+    legenda_es: "Diseño del estudio: las bases de datos (CAMUS, elipsoides sintéticos, EchoNet-Dynamic y TED), los cálculos realizados en cada una y los análisis."
+  - arquivo: metodo_discos.jpg
+    legenda: "Método dos discos em uma forma sintética do ventrículo esquerdo: o eixo longo (tracejado) vai do ponto médio do anel mitral ao ápice, e a cavidade é dividida em discos perpendiculares a ele."
+    legenda_en: "Method of discs on a synthetic left-ventricle shape: the long axis (dashed) runs from the midpoint of the mitral annulus to the apex, and the cavity is divided into discs perpendicular to it."
+    legenda_es: "Método de discos en una forma sintética del ventrículo izquierdo: el eje largo (discontinuo) va del punto medio del anillo mitral al ápice, y la cavidad se divide en discos perpendiculares a él."

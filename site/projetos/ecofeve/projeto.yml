@@ -1,0 +1,93 @@
+# Projeto em desenvolvimento exibido na aba "Projetos".
+# Só a ideia, o método e as ferramentas: nenhum código do repositório (privado) é publicado.
+# O diagrama foi desenhado a partir da descrição do pipeline no README do projeto.
+
+nome: "Aprendizado profundo com regularização biomecânica diferenciável para segmentação espaço-temporal do ventrículo esquerdo e estimativa da fração de ejeção em ecocardiografia"
+nome_en: "Deep learning with differentiable biomechanical regularization for spatio-temporal left ventricle segmentation and ejection fraction estimation in echocardiography"
+nome_es: "Aprendizaje profundo con regularización biomecánica diferenciable para la segmentación espaciotemporal del ventrículo izquierdo y la estimación de la fracción de eyección en ecocardiografía"
+
+tipo: tese
+situacao: em andamento
+inicio: 2024
+status: "Código completo e testado com dados sintéticos; os experimentos com as bases reais ainda não começaram."
+status_en: "Code complete and tested on synthetic data; experiments on the real datasets have not started yet."
+status_es: "Código completo y probado con datos sintéticos; los experimentos con las bases reales aún no han comenzado."
+
+capa: diagrama_pt.svg
+capa_en: diagrama_en.svg
+capa_es: diagrama_es.svg
+
+resumo: "Tese de doutorado (PPGETI/UFC) que propõe restrições biomecânicas diferenciáveis para segmentar o ventrículo esquerdo ao longo do ciclo cardíaco e estimar a fração de ejeção (FEVE) de ponta a ponta."
+resumo_en: "Doctoral thesis (PPGETI/UFC) proposing differentiable biomechanical constraints to segment the left ventricle along the cardiac cycle and estimate the ejection fraction (LVEF) end to end."
+resumo_es: "Tesis doctoral (PPGETI/UFC) que propone restricciones biomecánicas diferenciables para segmentar el ventrículo izquierdo a lo largo del ciclo cardíaco y estimar la fracción de eyección (FEVI) de extremo a extremo."
+
+ideia: >-
+  As bases de ecocardiografia costumam ter contornos apenas no fim da diástole e no fim da sístole; os
+  demais quadros dos vídeos ficam sem anotação. A tese treina uma U-Net 2D em que duas restrições
+  biomecânicas diferenciáveis supervisionam esses quadros: a incompressibilidade relaxada do miocárdio
+  e a monotonicidade sistólica da área da cavidade. As restrições se combinam a um módulo volumétrico
+  diferenciável (área-comprimento ou discos), que permite otimizar a fração de ejeção diretamente
+  durante o treinamento.
+ideia_en: >-
+  Echocardiography datasets usually provide contours only at end-diastole and end-systole; the other
+  frames of the videos are unlabeled. The thesis trains a 2D U-Net in which two differentiable
+  biomechanical constraints supervise those frames: relaxed incompressibility of the myocardium and
+  systolic monotonicity of the cavity area. The constraints are combined with a differentiable
+  volumetric module (area-length or discs), which makes it possible to optimize the ejection fraction
+  directly during training.
+ideia_es: >-
+  Las bases de ecocardiografía suelen tener contornos solo al final de la diástole y al final de la
+  sístole; los demás cuadros de los videos quedan sin anotación. La tesis entrena una U-Net 2D en la que
+  dos restricciones biomecánicas diferenciables supervisan esos cuadros: la incompresibilidad relajada
+  del miocardio y la monotonicidad sistólica del área de la cavidad. Las restricciones se combinan con
+  un módulo volumétrico diferenciable (área-longitud o discos), que permite optimizar la fracción de
+  eyección directamente durante el entrenamiento.
+
+hipoteses:
+  - pt: "As restrições aumentam a plausibilidade anatômica e temporal das segmentações."
+    en: "The constraints increase the anatomical and temporal plausibility of the segmentations."
+    es: "Las restricciones aumentan la plausibilidad anatómica y temporal de las segmentaciones."
+  - pt: "As restrições reduzem o erro na estimativa da fração de ejeção."
+    en: "The constraints reduce the error of the ejection fraction estimate."
+    es: "Las restricciones reducen el error en la estimación de la fracción de eyección."
+  - pt: "O ganho é maior em condições adversas, como imagens de qualidade ruim e a população pediátrica."
+    en: "The gain is larger in adverse conditions, such as poor-quality images and the pediatric population."
+    es: "La ganancia es mayor en condiciones adversas, como imágenes de mala calidad y la población pediátrica."
+
+metodo:
+  - pt: "U-Net 2D com codificador ResNet-50, decodificador com blocos squeeze-and-excitation e cabeça de pontos anatômicos por soft-argmax."
+    en: "2D U-Net with a ResNet-50 encoder, a decoder with squeeze-and-excitation blocks and an anatomical landmark head with soft-argmax."
+    es: "U-Net 2D con codificador ResNet-50, decodificador con bloques squeeze-and-excitation y cabeza de puntos anatómicos con soft-argmax."
+  - pt: "Clipes do fim da diástole ao fim da sístole, com 16 quadros de 256 × 256 pixels."
+    en: "Clips from end-diastole to end-systole, with 16 frames of 256 × 256 pixels."
+    es: "Clips del final de la diástole al final de la sístole, con 16 cuadros de 256 × 256 píxeles."
+  - pt: "Avaliação em EchoNet-Dynamic, CAMUS, TED e EchoNet-Pediatric (esta sem ajuste, zero-shot)."
+    en: "Evaluation on EchoNet-Dynamic, CAMUS, TED and EchoNet-Pediatric (the latter without fine-tuning, zero-shot)."
+    es: "Evaluación en EchoNet-Dynamic, CAMUS, TED y EchoNet-Pediatric (esta sin ajuste, zero-shot)."
+  - pt: "Estudo de ablação das restrições e comparação com baselines reproduzidos: o modelo oficial da EchoNet-Dynamic e o nnU-Net."
+    en: "Ablation study of the constraints and comparison with reproduced baselines: the official EchoNet-Dynamic model and nnU-Net."
+    es: "Estudio de ablación de las restricciones y comparación con baselines reproducidos: el modelo oficial de EchoNet-Dynamic y nnU-Net."
+  - pt: "Testes pareados com correção de Holm e análise de concordância clínica (Bland–Altman, ICC e kappa), com o plano de análise registrado antes da avaliação no conjunto de teste."
+    en: "Paired tests with Holm correction and clinical agreement analysis (Bland–Altman, ICC and kappa), with the analysis plan registered before the evaluation on the test set."
+    es: "Pruebas pareadas con corrección de Holm y análisis de concordancia clínica (Bland–Altman, ICC y kappa), con el plan de análisis registrado antes de la evaluación en el conjunto de prueba."
+
+ferramentas: [Python, PyTorch, MONAI, nnU-Net, NumPy, SciPy, pandas, scikit-learn, scikit-image, OpenCV, SimpleITK, nibabel, pydicom, statsmodels, pingouin, Matplotlib, TensorBoard]
+
+areas:
+  - pt: "Ecocardiografia"
+    en: "Echocardiography"
+    es: "Ecocardiografía"
+  - pt: "Segmentação de imagens médicas"
+    en: "Medical image segmentation"
+    es: "Segmentación de imágenes médicas"
+  - pt: "Aprendizado profundo informado por física"
+    en: "Physics-informed deep learning"
+    es: "Aprendizaje profundo informado por la física"
+
+imagens:
+  - arquivo: diagrama_pt.svg
+    arquivo_en: diagrama_en.svg
+    arquivo_es: diagrama_es.svg
+    legenda: "Visão geral do método: a U-Net segmenta o ventrículo esquerdo em todos os quadros do clipe; as restrições biomecânicas supervisionam os quadros sem rótulo, e o módulo volumétrico leva à FEVE, cuja perda também volta para a rede."
+    legenda_en: "Method overview: the U-Net segments the left ventricle in every frame of the clip; the biomechanical constraints supervise the unlabeled frames, and the volumetric module leads to the LVEF, whose loss also goes back to the network."
+    legenda_es: "Visión general del método: la U-Net segmenta el ventrículo izquierdo en todos los cuadros del clip; las restricciones biomecánicas supervisan los cuadros sin etiqueta, y el módulo volumétrico lleva a la FEVI, cuya pérdida también vuelve a la red."

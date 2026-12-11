@@ -1,0 +1,100 @@
+# Projeto em desenvolvimento exibido na aba "Projetos".
+# Só a ideia, os dados e as ferramentas: nenhum código ou resultado do repositório (privado) é publicado.
+# Campos com _en e _es são as versões em inglês e espanhol; sem eles, aparece o texto em português.
+
+nome: "Para além do PlantVillage: generalização do laboratório para o campo no reconhecimento de doenças em folhas de tomateiro"
+nome_en: "Beyond PlantVillage: lab-to-field generalization in tomato leaf disease recognition"
+nome_es: "Más allá de PlantVillage: generalización del laboratorio al campo en el reconocimiento de enfermedades en hojas de tomate"
+
+tipo: artigo
+situacao: em andamento
+inicio: 2026
+status: "Experimentos em andamento: a busca de taxa de aprendizado terminou e a grade principal de treinamentos está em execução."
+status_en: "Experiments in progress: the learning-rate search is finished and the main training grid is running."
+status_es: "Experimentos en curso: la búsqueda de la tasa de aprendizaje terminó y la grilla principal de entrenamientos está en ejecución."
+
+capa: capa.jpg
+
+resumo: "Estudo entre bases de dados que mede quanto do desempenho obtido no PlantVillage se mantém em imagens de folhas de tomateiro capturadas fora do laboratório, comparando CNNs, Vision Transformers e arquiteturas híbridas."
+resumo_en: "A cross-dataset study measuring how much of the performance obtained on PlantVillage is retained on tomato leaf images captured outside the laboratory, comparing CNNs, Vision Transformers and hybrid architectures."
+resumo_es: "Estudio entre bases de datos que mide cuánto del desempeño obtenido en PlantVillage se mantiene en imágenes de hojas de tomate capturadas fuera del laboratorio, comparando CNN, Vision Transformers y arquitecturas híbridas."
+
+ideia: >-
+  Modelos de aprendizado profundo treinados no PlantVillage costumam atingir acurácias muito altas,
+  mas essa base é formada por fotos de laboratório: folhas destacadas, sobre fundo uniforme. No campo,
+  as imagens têm fundos variados, várias folhas, iluminação natural e outras condições de captura.
+  O projeto treina os modelos apenas no PlantVillage e os avalia em bases públicas de imagens de
+  tomateiro obtidas fora do laboratório, para medir a lacuna de generalização e verificar qual família
+  de arquitetura generaliza melhor.
+ideia_en: >-
+  Deep learning models trained on PlantVillage usually reach very high accuracy, but the dataset is made
+  of laboratory photos: detached leaves on a uniform background. In the field, images have varied
+  backgrounds, several leaves, natural lighting and other capture conditions. The project trains the
+  models on PlantVillage only and evaluates them on public tomato image datasets acquired outside the
+  laboratory, to measure the generalization gap and find out which architecture family generalizes best.
+ideia_es: >-
+  Los modelos de aprendizaje profundo entrenados en PlantVillage suelen alcanzar exactitudes muy altas,
+  pero esta base está formada por fotos de laboratorio: hojas desprendidas sobre fondo uniforme. En el
+  campo, las imágenes tienen fondos variados, varias hojas, iluminación natural y otras condiciones de
+  captura. El proyecto entrena los modelos solo en PlantVillage y los evalúa en bases públicas de
+  imágenes de tomate obtenidas fuera del laboratorio, para medir la brecha de generalización y
+  verificar qué familia de arquitecturas generaliza mejor.
+
+pergunta: "Quanto do desempenho obtido no PlantVillage se mantém quando os modelos são avaliados em imagens de tomateiro capturadas fora do laboratório, e qual família de arquitetura (CNN, Transformer ou híbrida) generaliza melhor?"
+pergunta_en: "How much of the performance obtained on PlantVillage is retained when models are evaluated on tomato images acquired outside the laboratory, and which architecture family (CNN, Transformer or hybrid) generalizes best?"
+pergunta_es: "¿Cuánto del desempeño obtenido en PlantVillage se mantiene cuando los modelos se evalúan en imágenes de tomate capturadas fuera del laboratorio, y qué familia de arquitecturas (CNN, Transformer o híbrida) generaliza mejor?"
+
+hipoteses:
+  - pt: "Todos os modelos perdem desempenho nas bases de fora do domínio."
+    en: "All models lose performance on out-of-domain datasets."
+    es: "Todos los modelos pierden desempeño en las bases fuera del dominio."
+  - pt: "Transformers e arquiteturas híbridas apresentam lacuna de generalização menor que as CNNs."
+    en: "Transformers and hybrids show a smaller generalization gap than CNNs."
+    es: "Los Transformers y las arquitecturas híbridas presentan una brecha de generalización menor que las CNN."
+  - pt: "Treinar com imagens segmentadas (sem fundo) reduz a lacuna."
+    en: "Training on segmented (background-free) images reduces the gap."
+    es: "Entrenar con imágenes segmentadas (sin fondo) reduce la brecha."
+
+metodo:
+  - pt: "Treino apenas no PlantVillage (versões colorida e segmentada), com divisão 70/15/15 agrupada por folha física para evitar vazamento entre fotos da mesma folha."
+    en: "Training on PlantVillage only (color and segmented versions), with a 70/15/15 split grouped by physical leaf to avoid leakage between photos of the same leaf."
+    es: "Entrenamiento solo en PlantVillage (versiones en color y segmentada), con división 70/15/15 agrupada por hoja física para evitar fugas entre fotos de la misma hoja."
+  - pt: "Teste fora do domínio em PlantDoc, Paquistão, Taiwan, SLIF-Tomato e TLID, com as classes mapeadas para 10 classes canônicas."
+    en: "Out-of-domain testing on PlantDoc, Pakistan, Taiwan, SLIF-Tomato and TLID, with classes mapped to 10 canonical classes."
+    es: "Prueba fuera del dominio en PlantDoc, Pakistán, Taiwán, SLIF-Tomato y TLID, con las clases mapeadas a 10 clases canónicas."
+  - pt: "Remoção de quase duplicatas entre bases por hash perceptual, confirmada por um segundo hash e por diferença de pixels."
+    en: "Removal of near-duplicates across datasets by perceptual hashing, confirmed by a second hash and pixel difference."
+    es: "Eliminación de casi duplicados entre bases mediante hash perceptual, confirmada por un segundo hash y por diferencia de píxeles."
+  - pt: "Sete modelos pré-treinados no ImageNet-1k: ResNet-50, EfficientNet-B0, MobileNetV3-Large e Inception V3 (CNNs); ViT-S/16 e Swin-T (Transformers); MobileViT-S (híbrido). Taxa de aprendizado escolhida por busca na validação."
+    en: "Seven ImageNet-1k pretrained models: ResNet-50, EfficientNet-B0, MobileNetV3-Large and Inception V3 (CNNs); ViT-S/16 and Swin-T (Transformers); MobileViT-S (hybrid). Learning rate chosen by a validation search."
+    es: "Siete modelos preentrenados en ImageNet-1k: ResNet-50, EfficientNet-B0, MobileNetV3-Large e Inception V3 (CNN); ViT-S/16 y Swin-T (Transformers); MobileViT-S (híbrido). Tasa de aprendizaje elegida mediante búsqueda en validación."
+  - pt: "Comparação entre modelos com testes estatísticos e análise de diferença crítica."
+    en: "Model comparison with statistical tests and critical-difference analysis."
+    es: "Comparación entre modelos con pruebas estadísticas y análisis de diferencia crítica."
+
+ferramentas: [Python, PyTorch, timm, scikit-learn, pandas, NumPy, SciPy, statsmodels, scikit-posthocs, ImageHash, fvcore, Matplotlib, seaborn]
+
+areas:
+  - pt: "Visão computacional"
+    en: "Computer vision"
+    es: "Visión por computadora"
+  - pt: "Aprendizado profundo"
+    en: "Deep learning"
+    es: "Aprendizaje profundo"
+  - pt: "Generalização fora do domínio"
+    en: "Out-of-domain generalization"
+    es: "Generalización fuera del dominio"
+  - pt: "Agricultura"
+    en: "Agriculture"
+    es: "Agricultura"
+
+imagens:
+  - arquivo: mosaico_pt.jpg
+    arquivo_en: mosaico_en.jpg
+    arquivo_es: mosaico_en.jpg
+    legenda: "Exemplos de cada base usada no estudo, por classe: PlantVillage (original e segmentada), usada no treino, e as bases de teste fora do laboratório."
+    legenda_en: "Examples from each dataset used in the study, by class: PlantVillage (original and segmented), used for training, and the out-of-laboratory test datasets."
+    legenda_es: "Ejemplos de cada base usada en el estudio, por clase: PlantVillage (original y segmentada), usada en el entrenamiento, y las bases de prueba fuera del laboratorio."
+    credito: "Imagens: PlantVillage (CC BY-SA 3.0); PlantDoc, Tomato Leaf Disease Classification Dataset in Pakistan, Dataset of Tomato Leaves (Taiwan), SLIF-Tomato e TLID (CC BY 4.0). Créditos aos autores de cada base. O mosaico segue a licença CC BY-SA 3.0."
+    credito_en: "Images: PlantVillage (CC BY-SA 3.0); PlantDoc, Tomato Leaf Disease Classification Dataset in Pakistan, Dataset of Tomato Leaves (Taiwan), SLIF-Tomato and TLID (CC BY 4.0). Credit to the authors of each dataset. The mosaic is shared under CC BY-SA 3.0."
+    credito_es: "Imágenes: PlantVillage (CC BY-SA 3.0); PlantDoc, Tomato Leaf Disease Classification Dataset in Pakistan, Dataset of Tomato Leaves (Taiwan), SLIF-Tomato y TLID (CC BY 4.0). Créditos a los autores de cada base. El mosaico se comparte bajo CC BY-SA 3.0."

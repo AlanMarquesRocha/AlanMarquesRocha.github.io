@@ -53,3 +53,18 @@
   {% if desc %}<p class="projeto-desc"{% if lang != 'pt' and desc == p.descricao %} lang="pt-BR"{% endif %}>{{ desc }}</p>{% endif %}
 </article>
 {% endmacro %}
+
+{% macro cartao_projeto(p, pag, raiz, _, loc) %}
+<a class="cartao-projeto" href="{{ pag }}projetos/{{ p.slug }}/index.html">
+  {% if p.capa %}{% set capa = loc(p, 'capa') %}<span class="cartao-projeto-capa{{ ' capa-diagrama' if capa.endswith('.svg') else '' }}"><img src="{{ raiz }}projetos/{{ p.slug }}/{{ capa }}" alt="" loading="lazy"></span>{% endif %}
+  <span class="cartao-projeto-corpo">
+    <span class="projeto-cab">
+      <span class="pub-tipo">{{ _('natureza_' ~ (p.tipo or 'outra')) }}</span>
+      <span class="etiqueta etiqueta-atual">{{ _('em_andamento') }}</span>
+    </span>
+    <strong class="cartao-projeto-titulo">{{ loc(p, 'nome') }}</strong>
+    {% if p.resumo %}<span class="cartao-resumo">{{ loc(p, 'resumo') | truncate(190, end="…") }}</span>{% endif %}
+    {% if p.ferramentas %}<span class="cartao-rodape">{% for f in p.ferramentas[:4] %}<span class="pilula">{{ f }}</span>{% endfor %}{% if p.ferramentas | length > 4 %}<span class="pilula pilula-suave">+{{ p.ferramentas | length - 4 }}</span>{% endif %}</span>{% endif %}
+  </span>
+</a>
+{% endmacro %}

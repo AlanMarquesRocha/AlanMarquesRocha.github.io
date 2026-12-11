@@ -55,14 +55,59 @@ LINGUAGENS = {".py": "Python", ".ipynb": "Jupyter", ".js": "JavaScript", ".ts": 
               ".rkt": "Racket", ".jff": "JFLAP", ".kt": "Kotlin", ".cs": "C#"}
 SECOES_IGNORADAS = {"pastas", "conteudo"}
 
-TIPOS_PUB = OrderedDict([
-    ("artigo", "Artigos em periódicos"),
-    ("aceito", "Artigos aceitos para publicação"),
-    ("evento", "Trabalhos em eventos"),
-    ("livro", "Livros"),
-    ("capitulo", "Capítulos de livros"),
-    ("software", "Software"),
-])
+TIPOS_PUB = ["artigo", "aceito", "evento", "livro", "capitulo", "software"]
+
+# idiomas do site: código, prefixo da URL, atributo lang do HTML
+IDIOMAS = [("pt", "", "pt-BR"), ("en", "en/", "en-US"), ("es", "es/", "es")]
+
+
+class Tradutor:
+    """Textos da interface (chaves) e do conteúdo (frases em português) para um idioma.
+
+    Os arquivos ficam em site/i18n/<idioma>.yml. O que não estiver traduzido
+    aparece em português e é listado como aviso no build.
+    """
+
+    def __init__(self, codigo: str, lang_html: str):
+        self.codigo, self.lang_html = codigo, lang_html
+        base = yaml.safe_load((SITE / "i18n" / "pt.yml").read_text(encoding="utf-8")) or {}
+        dados = base if codigo == "pt" else (
+            yaml.safe_load((SITE / "i18n" / f"{codigo}.yml").read_text(encoding="utf-8")) or {})
+        self.textos = {**(base.get("ui") or {}), **(dados.get("ui") or {})}
+        self.conteudo = {k.strip(): v for k, v in (dados.get("conteudo") or {}).items()} if codigo != "pt" else {}
+        self.padroes = [(re.compile(p["de"]), p["para"]) for p in (dados.get("padroes") or [])] \
+            if codigo != "pt" else []
+        self.faltando: set[str] = set()
+
+    def ui(self, chave: str, **kw) -> str:
+        valor = self.textos.get(chave)
+        if valor is None:
+            self.faltando.add(f"[ui] {chave}")
+            valor = chave
+        return valor.format(**kw) if kw else valor
+
+    def __call__(self, texto) -> str:
+        if self.codigo == "pt" or not texto:
+            return texto
+        bruto = str(texto)
+        s = bruto.strip()
+        if not s:
+            return bruto
+        if s in self.conteudo:
+            return bruto.replace(s, str(self.conteudo[s]))
+        for rx, rep in self.padroes:
+            if rx.fullmatch(s):
+                return bruto.replace(s, rx.sub(rep, s))
+        if re.search(r"[a-záéíóúâêôãõç]{3,}", s):
+            self.faltando.add(s)
+        return bruto
+
+    def data(self, iso: str) -> str:
+        try:
+            d = datetime.strptime(iso, "%Y-%m-%d")
+        except ValueError:
+            return ""
+        return d.strftime("%m/%d/%Y" if self.codigo == "en" else "%d/%m/%Y")
 
 
 # --------------------------------------------------------------------------
@@ -217,8 +262,9 @@ class Arquivo:
 class Secao:
     titulo: str
     id: str
+    base: str = ""                                   # pasta da disciplina (para resolver links)
     cabecalho: list[str] = field(default_factory=list)
-    linhas: list[list[Markup]] = field(default_factory=list)
+    linhas: list[list[str]] = field(default_factory=list)   # células em Markdown, renderizadas por idioma
     automatica: bool = False
 
 
@@ -250,7 +296,7 @@ class Disciplina:
     curso: str = ""
     ch: str = ""
     carater: str = ""
-    info: "OrderedDict[str, Markup]" = field(default_factory=OrderedDict)
+    info: "OrderedDict[str, str]" = field(default_factory=OrderedDict)
     secoes: list[Secao] = field(default_factory=list)
     projetos_codigo: list[ProjetoCodigo] = field(default_factory=list)
     n_aulas: int = 0
@@ -326,9 +372,11 @@ class Construtor:
         self.avisos.append(f"link quebrado em {base}/README.md: {href}")
         return "", "quebrado"
 
-    def inline(self, texto: str, base: str) -> Markup:
+    def inline(self, texto: str, base: str, tr: "Tradutor | None" = None) -> Markup:
+        tr = tr or (lambda x: x)
+
         def fmt(t: str) -> str:
-            t = html.escape(t, quote=False)
+            t = html.escape(tr(t), quote=False)
             t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
             t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
             t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
@@ -339,15 +387,15 @@ class Construtor:
             partes.append(fmt(texto[pos:m.start()]))
             rotulo, href = m.group(1), m.group(2)
             destino, tipo = self.resolver(base, href)
-            rotulo_limpo = sem_emoji(rotulo) or rotulo
+            rotulo_limpo = tr(sem_emoji(rotulo) or rotulo)
             if tipo == "quebrado":
-                partes.append(f'<span class="arq arq-indisponivel">{fmt(rotulo_limpo)}</span>')
+                partes.append(f'<span class="arq arq-indisponivel">{html.escape(rotulo_limpo)}</span>')
                 continue
             externo = tipo in ("externo", "pasta")
-            url = destino if externo else "{{RAIZ}}" + destino
+            url = destino if externo else ("{{PAG}}" if tipo in ("codigo", "disciplina", "inicio") else "{{RAIZ}}") + destino
             alvo = ' target="_blank" rel="noopener"' if externo or tipo == "pdf" else ""
             partes.append(f'<a class="arq arq-{tipo}" href="{html.escape(url)}"{alvo}>'
-                          f'{fmt(rotulo_limpo)}</a>')
+                          f'{html.escape(rotulo_limpo)}</a>')
             pos = m.end()
         partes.append(fmt(texto[pos:]))
         # separador "·" entre links vira espaço (os links já são botões)
@@ -402,12 +450,12 @@ class Construtor:
         for tab in tabelas(readme):
             for linha in tab:
                 if len(linha) >= 2 and re.fullmatch(r"\*\*[^*]+\*\*", linha[0]):
-                    d.info[linha[0].strip("*")] = self.inline(linha[1], pasta)
+                    d.info[linha[0].strip("*")] = linha[1]
         if not d.curso:
             m = re.search(r"^\*\*([^*]+)\*\*\s*·", readme, re.M)
             d.curso = m.group(1) if m else ""
-        d.ch = d.ch or re.sub(r"<[^>]+>", "", str(d.info.get("Carga horária", "")))
-        d.carater = d.carater or re.sub(r"<[^>]+>", "", str(d.info.get("Caráter", "")))
+        d.ch = d.ch or re.sub(r"[`*]", "", d.info.get("Carga horária", ""))
+        d.carater = d.carater or re.sub(r"[`*]", "", d.info.get("Caráter", ""))
         d.atualizado = data_git(pasta)
         return d
 
@@ -425,10 +473,10 @@ class Construtor:
             if not tabs:
                 continue
             tab = tabs[0]
-            sec = Secao(titulo=titulo_limpo, id=slug(titulo_limpo),
+            sec = Secao(titulo=titulo_limpo, id=slug(titulo_limpo), base=d.pasta,
                         cabecalho=[sem_emoji(c) for c in tab[0]])
             for linha in tab[1:]:
-                sec.linhas.append([self.inline(c, d.pasta) for c in linha])
+                sec.linhas.append(list(linha))
                 for href in links_md(" ".join(linha)):
                     if re.match(r"^[a-z]+:", href):
                         continue
@@ -453,7 +501,7 @@ class Construtor:
                 titulo = f"{rotulo}: outros arquivos"
             else:
                 titulo = rotulo
-            d.secoes.append(self.secao_automatica(titulo, pasta, arquivos, projetos))
+            d.secoes.append(self.secao_automatica(titulo, d.pasta, arquivos, projetos))
 
         # ordem: segue a ordem das pastas padrão quando possível
         ordem = {slug(r): i for i, r in enumerate(PASTAS_PADRAO.values())}
@@ -468,8 +516,9 @@ class Construtor:
         d.n_listas = len(listas)
         d.n_arquivos = len(self.arquivos_em(d.pasta))
 
-    def secao_automatica(self, titulo: str, pasta: str, arquivos: list[str],
+    def secao_automatica(self, titulo: str, base: str, arquivos: list[str],
                          projetos: list[ProjetoCodigo]) -> Secao:
+        """Tabela gerada a partir dos nomes dos arquivos, em Markdown (traduzida como as do README)."""
         grupos: "OrderedDict[str, list[tuple[str, str]]]" = OrderedDict()
         for a in arquivos:
             nome = PurePosixPath(a).stem
@@ -489,22 +538,16 @@ class Construtor:
                 chave, rot = nome.replace("_", " ").replace("-", " "), PurePosixPath(a).suffix.lstrip(".").upper()
             grupos.setdefault(chave, []).append((a, rot))
 
-        sec = Secao(titulo=titulo, id=slug(titulo), cabecalho=["Item", "Arquivos"], automatica=True)
+        sec = Secao(titulo=titulo, id=slug(titulo), base=base, cabecalho=["Item", "Arquivos"], automatica=True)
         def ordem(kv):
             num = re.search(r"\d+", kv[0])
             return (int(num.group()) if num else 10**6, kv[0])
 
         for chave, itens in sorted(grupos.items(), key=ordem):
-            botoes = []
-            for caminho, rot in itens:
-                tipo = "pdf" if caminho.lower().endswith(".pdf") else "arquivo"
-                nova_aba = ' target="_blank" rel="noopener"' if tipo == "pdf" else ""
-                botoes.append(f'<a class="arq arq-{tipo}" href="{{{{RAIZ}}}}{html.escape(caminho)}"'
-                              f'{nova_aba}>{html.escape(rot)}</a>')
-            sec.linhas.append([Markup(html.escape(chave)), Markup(" ".join(botoes))])
+            botoes = " · ".join(f"[{rot}]({caminho[len(base) + 1:]})" for caminho, rot in itens)
+            sec.linhas.append([chave, botoes])
         for p in projetos:
-            sec.linhas.append([Markup(html.escape(p.titulo)),
-                               Markup(f'<a class="arq arq-codigo" href="{{{{RAIZ}}}}codigos/{p.slug}/">código</a>')])
+            sec.linhas.append([p.titulo, f"[código]({p.caminho[len(base) + 1:]})"])
         return sec
 
     # ---------- projetos de código ----------
@@ -552,7 +595,7 @@ class Construtor:
                     itens.append({"caminho": a, "nome": rel, "tamanho": tamanho((RAIZ / a).stat().st_size),
                                   "url": f"{self.url_github}/blob/{self.ramo}/{a}"})
             for sub, (n, t) in pastas.items():
-                itens.append({"caminho": f"{caminho}/{sub}", "nome": f"{sub}/ ({n} arquivos)", "tamanho": tamanho(t),
+                itens.append({"caminho": f"{caminho}/{sub}", "nome": f"{sub}/", "n": n, "tamanho": tamanho(t),
                               "url": f"{self.url_github}/tree/{self.ramo}/{caminho}/{sub}"})
             self.codigos.append(ProjetoCodigo(
                 slug=nome_slug, caminho=caminho, titulo=titulo, resumo=resumo,
@@ -596,13 +639,12 @@ class Construtor:
             for au in p.get("autores", []):
                 eu = (meu_id and au.get("id_cnpq") == meu_id) or self._nome_norm(au["nome"]) in nomes
                 autores.append({"nome": nome_legivel(au["nome"]), "eu": bool(eu)})
-            itens.append({**p, "autores": autores, "rotulo_tipo": TIPOS_PUB.get(p["tipo"], p["tipo"]),
-                          "bibkey": self._bibkey(p)})
+            itens.append({**p, "autores": autores, "bibkey": self._bibkey(p)})
         por_ano: "OrderedDict[str, list]" = OrderedDict()
         for p in itens:
-            por_ano.setdefault(str(p["ano"] or "Sem ano"), []).append(p)
+            por_ano.setdefault(str(p["ano"] or ""), []).append(p)
         contagem = Counter(p["tipo"] for p in itens)
-        tipos = [(k, v, contagem[k]) for k, v in TIPOS_PUB.items() if contagem[k]]
+        tipos = [(k, contagem[k]) for k in TIPOS_PUB if contagem[k]]
         return {"itens": itens, "por_ano": por_ano, "tipos": tipos, "total": len(itens)}
 
     @staticmethod
@@ -690,7 +732,6 @@ class Construtor:
         env = Environment(loader=FileSystemLoader(SITE / "templates"),
                           autoescape=select_autoescape(["html", "xml"]),
                           trim_blocks=True, lstrip_blocks=True)
-        env.filters["data_br"] = data_br
 
         pubs = self.publicacoes()
         cfg = self.config
@@ -714,39 +755,55 @@ class Construtor:
             "codigos": len(self.codigos),
             "publicacoes": pubs.get("total", 0),
         }
-        comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
-                     pubs=pubs, github=self.url_github, ramo=self.ramo,
-                     tem_publicacoes=bool(pubs.get("total")),
-                     hoje=date.today().isoformat(), ano=date.today().year)
-
-        def pagina(destino: str, template: str, **ctx):
-            profundidade = destino.count("/")
-            raiz = "../" * profundidade
-            html_ = env.get_template(template).render(**comum, **ctx, raiz=raiz, pagina_atual=destino)
-            html_ = html_.replace("{{RAIZ}}", raiz)
-            alvo = self.saida / destino
-            alvo.parent.mkdir(parents=True, exist_ok=True)
-            alvo.write_text(html_, encoding="utf-8")
-            self.paginas.append(destino)
-
-        pagina("index.html", "inicio.html", secao="inicio", ofertas=self.ofertas, semestres=semestres,
-               atual=atual, totais=totais, bio=paragrafos_bio,
-               codigos=self.codigos, recentes=pubs.get("itens", [])[:5])
-        pagina("sobre/index.html", "sobre.html", secao="sobre", bio=paragrafos_bio, totais=totais)
-        pagina("disciplinas/index.html", "disciplinas.html", secao="disciplinas",
-               ofertas=self.ofertas, semestres=semestres, atual=atual)
-        for d in self.disciplinas.values():
-            ofertada_em = [s for s, ofs in self.ofertas.items() for o in ofs if o.disciplina is d]
-            pagina(d.url + "index.html", "disciplina.html", secao="disciplinas", d=d,
-                   ofertada_em=sorted(ofertada_em))
-        pagina("codigos/index.html", "codigos.html", secao="codigos", codigos=self.codigos)
         for proj in self.codigos:
             self.zipar(proj)
-            pagina(f"codigos/{proj.slug}/index.html", "codigo.html", secao="codigos", p=proj)
+        self.tradutores = []
+
+        for codigo, prefixo, lang_html in IDIOMAS:
+            tr = Tradutor(codigo, lang_html)
+            self.tradutores.append(tr)
+            comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
+                         pubs=pubs, github=self.url_github, ramo=self.ramo,
+                         tem_publicacoes=bool(pubs.get("total")),
+                         hoje=date.today().isoformat(), ano=date.today().year,
+                         t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
+                         md=lambda texto, base, tr=tr: self.inline(texto, base, tr))
+
+            def pagina(destino: str, template: str, prefixo=prefixo, comum=comum, **ctx):
+                caminho = prefixo + destino
+                raiz = "../" * caminho.count("/")
+                pag = raiz + prefixo
+                alternativas = [{"codigo": c, "lang": lh, "url": raiz + px + destino, "atual": c == comum["lang"],
+                                 "absoluta": cfg["site"]["url"] + px + destino.removesuffix("index.html")}
+                                for c, px, lh in IDIOMAS]
+                html_ = env.get_template(template).render(**comum, **ctx, raiz=raiz, pag=pag,
+                                                          pagina_atual=destino, alternativas=alternativas)
+                html_ = html_.replace("{{RAIZ}}", raiz).replace("{{PAG}}", pag)
+                alvo = self.saida / caminho
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_text(html_, encoding="utf-8")
+                self.paginas.append(caminho)
+
+            pagina("index.html", "inicio.html", secao="inicio", ofertas=self.ofertas, semestres=semestres,
+                   atual=atual, totais=totais, bio=paragrafos_bio,
+                   codigos=self.codigos, recentes=pubs.get("itens", [])[:5])
+            pagina("sobre/index.html", "sobre.html", secao="sobre", bio=paragrafos_bio, totais=totais)
+            pagina("disciplinas/index.html", "disciplinas.html", secao="disciplinas",
+                   ofertas=self.ofertas, semestres=semestres, atual=atual)
+            for d in self.disciplinas.values():
+                ofertada_em = [s for s, ofs in self.ofertas.items() for o in ofs if o.disciplina is d]
+                pagina(d.url + "index.html", "disciplina.html", secao="disciplinas", d=d,
+                       ofertada_em=sorted(ofertada_em))
+            pagina("codigos/index.html", "codigos.html", secao="codigos", codigos=self.codigos)
+            for proj in self.codigos:
+                pagina(f"codigos/{proj.slug}/index.html", "codigo.html", secao="codigos", p=proj)
+            if pubs:
+                pagina("publicacoes/index.html", "publicacoes.html", secao="publicacoes")
+            if codigo == "pt":
+                pagina("404.html", "404.html", secao="")
+
         if pubs:
-            pagina("publicacoes/index.html", "publicacoes.html", secao="publicacoes")
             (self.saida / "publicacoes" / "publicacoes.bib").write_text(self.bibtex(pubs), encoding="utf-8")
-        pagina("404.html", "404.html", secao="")
 
         # arquivos das disciplinas (só os versionados) e estáticos
         for p in self.versionados:
@@ -759,11 +816,14 @@ class Construtor:
             if p.startswith("assets/"):
                 shutil.copy2(RAIZ / p, self.saida / "static" / PurePosixPath(p).name)
         self.sitemap()
+        for tr in self.tradutores:
+            for f in sorted(tr.faltando):
+                self.avisos.append(f"sem tradução ({tr.codigo}): {f[:90]}")
 
     def zipar(self, proj: ProjetoCodigo) -> None:
         nome = f"{proj.slug}.zip"
         destino = self.saida / "codigos" / nome
-        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.parent.mkdir(parents=True, exist_ok=True)  # o .zip fica só na raiz; os idiomas apontam para ele
         pasta_zip = PurePosixPath(proj.caminho).name
         with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
             for a in ([proj.caminho] if proj.caminho in self.versionados_set else self.arquivos_em(proj.caminho)):
@@ -774,7 +834,7 @@ class Construtor:
 
     def sitemap(self) -> None:
         base = self.config["site"]["url"].rstrip("/") + "/"
-        urls = [base + p.removesuffix("index.html") for p in self.paginas if p != "404.html"]
+        urls = [base + p.removesuffix("index.html") for p in self.paginas if not p.endswith("404.html")]
         corpo = "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in urls)
         (self.saida / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -1,39 +1,53 @@
 <!DOCTYPE html>
-<html lang="{{ site.idioma }}">
+<html lang="{{ lang_html }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}{{ site.titulo }}{% endblock %}</title>
-  <meta name="description" content="{% block descricao %}{{ site.descricao }}{% endblock %}">
+  <meta name="description" content="{% block descricao %}{{ _('descricao_site') }}{% endblock %}">
   <meta property="og:title" content="{{ self.titulo() }}">
   <meta property="og:description" content="{{ self.descricao() }}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{{ site.url }}static/logo-ufc-russas.png">
+  <meta property="og:image" content="{{ site.url }}static/foto.jpg">
   <meta name="theme-color" content="#0f2e57">
+  {% for a in alternativas %}
+  <link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.absoluta }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ alternativas[0].absoluta }}">
   <link rel="icon" href="{{ raiz }}static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{{ raiz }}static/fonts/selawik-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ raiz }}static/site.css">
   <script>document.documentElement.dataset.tema = localStorage.getItem("tema") || "";</script>
 </head>
 <body>
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular" href="#conteudo">{{ _('pular') }}</a>
   <header class="topo">
     <div class="topo-int">
-      <a class="marca" href="{{ raiz }}index.html">
+      <a class="marca" href="{{ pag }}index.html">
         <span class="marca-sigla" aria-hidden="true">AR</span>
-        <span class="marca-txt"><strong>{{ prof.nome_curto }}</strong><small>UFC · Campus de Russas</small></span>
+        <span class="marca-txt"><strong>{{ prof.nome_curto }}</strong><small>{{ _('marca_sub') }}</small></span>
       </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="{{ _('menu') }}">
         <span></span><span></span><span></span>
       </button>
-      <nav id="nav" class="nav" aria-label="Principal">
-        <a href="{{ raiz }}index.html" {% if secao == "inicio" %}aria-current="page"{% endif %}>Início</a>
-        <a href="{{ raiz }}sobre/index.html" {% if secao == "sobre" %}aria-current="page"{% endif %}>Sobre</a>
-        <a href="{{ raiz }}disciplinas/index.html" {% if secao == "disciplinas" %}aria-current="page"{% endif %}>Disciplinas</a>
-        <a href="{{ raiz }}codigos/index.html" {% if secao == "codigos" %}aria-current="page"{% endif %}>Códigos</a>
+      <nav id="nav" class="nav" aria-label="{{ _('nav_inicio') }}">
+        <a href="{{ pag }}index.html" {% if secao == "inicio" %}aria-current="page"{% endif %}>{{ _('nav_inicio') }}</a>
+        <a href="{{ pag }}sobre/index.html" {% if secao == "sobre" %}aria-current="page"{% endif %}>{{ _('nav_sobre') }}</a>
+        <a href="{{ pag }}disciplinas/index.html" {% if secao == "disciplinas" %}aria-current="page"{% endif %}>{{ _('nav_disciplinas') }}</a>
+        <a href="{{ pag }}codigos/index.html" {% if secao == "codigos" %}aria-current="page"{% endif %}>{{ _('nav_codigos') }}</a>
         {% if tem_publicacoes %}
-        <a href="{{ raiz }}publicacoes/index.html" {% if secao == "publicacoes" %}aria-current="page"{% endif %}>Publicações</a>
+        <a href="{{ pag }}publicacoes/index.html" {% if secao == "publicacoes" %}aria-current="page"{% endif %}>{{ _('nav_publicacoes') }}</a>
         {% endif %}
-        <button class="tema-btn" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <span class="idiomas" role="group" aria-label="{{ _('idioma') }}">
+          {% for a in alternativas %}
+          <a class="bandeira" href="{{ a.url }}" hreflang="{{ a.lang }}" lang="{{ a.lang }}"
+             title="{{ _('idioma_' ~ a.codigo) }}" aria-label="{{ _('idioma_' ~ a.codigo) }}"
+             {% if a.atual %}aria-current="true"{% endif %} data-idioma="{{ a.codigo }}">
+            {% include "bandeira_" ~ a.codigo ~ ".svg" %}
+          </a>
+          {% endfor %}
+        </span>
+        <button class="tema-btn" type="button" aria-label="{{ _('tema') }}" title="{{ _('tema') }}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
       </nav>
@@ -44,20 +58,24 @@
     {% block conteudo %}{% endblock %}
   </main>
 
+  <button class="topo-btn" type="button" aria-label="{{ _('topo') }}" title="{{ _('topo') }}" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 4.5 13l1.4 1.4L11 9.3V20h2V9.3l5.1 5.1 1.4-1.4z"/></svg>
+  </button>
+
   <footer class="rodape">
     <div class="rodape-int">
       <div>
         <img src="{{ raiz }}static/logo-ufc-russas.png" alt="Universidade Federal do Ceará – Campus de Russas" class="rodape-logo">
       </div>
       <div class="rodape-txt">
-        <p><strong>{{ prof.nome }}</strong><br>{{ prof.instituicao }}</p>
+        <p><strong>{{ prof.nome }}</strong><br>{{ t(prof.instituicao) }}</p>
         <p class="rodape-links">
-          {% if links.lattes %}<a href="{{ links.lattes }}" target="_blank" rel="noopener">Currículo Lattes</a>{% endif %}
+          {% if links.lattes %}<a href="{{ links.lattes }}" target="_blank" rel="noopener">{{ _('lattes') }}</a>{% endif %}
           {% if links.orcid %}<a href="{{ links.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
-          {% if links.scholar %}<a href="{{ links.scholar }}" target="_blank" rel="noopener">Google Acadêmico</a>{% endif %}
-          <a href="{{ github }}" target="_blank" rel="noopener">Repositório no GitHub</a>
+          {% if links.scholar %}<a href="{{ links.scholar }}" target="_blank" rel="noopener">{{ _('scholar') }}</a>{% endif %}
+          <a href="{{ github }}" target="_blank" rel="noopener">{{ _('repositorio') }}</a>
         </p>
-        <p class="rodape-nota">Materiais disponíveis sob a <a href="{{ github }}/blob/{{ ramo }}/LICENSE" target="_blank" rel="noopener">licença MIT</a>. Página atualizada em {{ hoje | data_br }}.</p>
+        <p class="rodape-nota">{{ _('licenca_antes') }} <a href="{{ github }}/blob/{{ ramo }}/LICENSE" target="_blank" rel="noopener">{{ _('licenca') }}</a>. {{ _('pagina_atualizada') }} {{ data(hoje) }}.</p>
       </div>
     </div>
   </footer>

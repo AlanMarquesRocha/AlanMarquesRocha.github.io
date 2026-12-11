@@ -1,22 +1,22 @@
 {% extends "base.html" %}
-{% block titulo %}{{ d.codigo }} · {{ d.nome }} · {{ site.titulo }}{% endblock %}
-{% block descricao %}{{ d.codigo }} — {{ d.nome }} ({{ d.curso }}, UFC Campus de Russas): materiais da disciplina.{% endblock %}
+{% block titulo %}{{ d.codigo }} · {{ t(d.nome) }} · {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ _('disciplina_descricao', codigo=d.codigo, nome=t(d.nome), curso=t(d.curso)) }}{% endblock %}
 {% block conteudo %}
 <div class="pagina">
-  <nav class="trilha" aria-label="Você está em">
-    <a href="{{ raiz }}disciplinas/index.html">Disciplinas</a> <span>/</span>
-    <a href="{{ raiz }}disciplinas/index.html#s-{{ d.semestre | replace('.', '-') }}">{{ d.semestre }}</a> <span>/</span>
+  <nav class="trilha" aria-label="{{ _('voce_esta') }}">
+    <a href="{{ pag }}disciplinas/index.html">{{ _('nav_disciplinas') }}</a> <span>/</span>
+    <a href="{{ pag }}disciplinas/index.html#s-{{ d.semestre | replace('.', '-') }}">{{ d.semestre }}</a> <span>/</span>
     <span aria-current="page">{{ d.codigo }}</span>
   </nav>
   <header class="pagina-cab disc-cab">
     <span class="disc-icone" aria-hidden="true">{{ d.icone }}</span>
     <div>
-      <p class="sobretitulo">{{ d.codigo }}{% if d.curso %} · {{ d.curso }}{% endif %}</p>
-      <h1>{{ d.nome }}</h1>
+      <p class="sobretitulo">{{ d.codigo }}{% if d.curso %} · {{ t(d.curso) }}{% endif %}</p>
+      <h1>{{ t(d.nome) }}</h1>
       <p class="pagina-sub">
         {% for s in ofertada_em %}<span class="pilula">{{ s }}</span>{% endfor %}
         {% if d.ch %}<span class="pilula">{{ d.ch }}</span>{% endif %}
-        {% if d.carater %}<span class="pilula">{{ d.carater }}</span>{% endif %}
+        {% if d.carater %}<span class="pilula">{{ t(d.carater) }}</span>{% endif %}
       </p>
     </div>
   </header>
@@ -25,18 +25,18 @@
     <aside class="disc-lateral">
       {% if d.info %}
       <dl class="ficha">
-        {% for k, v in d.info.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+        {% for k, v in d.info.items() %}<div><dt>{{ t(k) }}</dt><dd>{{ md(v, d.pasta) }}</dd></div>{% endfor %}
       </dl>
       {% endif %}
       {% if d.secoes %}
-      <nav class="indice" aria-label="Nesta página">
-        <p>Nesta página</p>
-        {% for s in d.secoes %}<a href="#{{ s.id }}">{{ s.titulo }}</a>{% endfor %}
+      <nav class="indice" aria-label="{{ _('nesta_pagina') }}">
+        <p>{{ _('nesta_pagina') }}</p>
+        {% for s in d.secoes %}<a href="#{{ s.id }}">{{ t(s.titulo) }}</a>{% endfor %}
       </nav>
       {% endif %}
       <p class="nota">
-        <a href="{{ github }}/tree/{{ ramo }}/{{ d.pasta }}" target="_blank" rel="noopener">Ver pasta no GitHub</a>
-        {% if d.atualizado %}<br>Última atualização: {{ d.atualizado | data_br }}{% endif %}
+        <a href="{{ github }}/tree/{{ ramo }}/{{ d.pasta }}" target="_blank" rel="noopener">{{ _('ver_pasta') }}</a>
+        {% if d.atualizado %}<br>{{ _('ultima_atualizacao', data=data(d.atualizado)) }}{% endif %}
       </p>
     </aside>
 
@@ -44,19 +44,19 @@
       {% if not d.secoes %}
         <div class="vazio">
           <p class="vazio-icone" aria-hidden="true">🛠️</p>
-          <h2>Materiais em preparação</h2>
-          <p>Slides, listas e códigos desta disciplina serão publicados aqui ao longo do semestre.</p>
+          <h2>{{ _('preparacao_titulo') }}</h2>
+          <p>{{ _('preparacao_texto') }}</p>
         </div>
       {% endif %}
       {% for s in d.secoes %}
       <section id="{{ s.id }}" class="secao-mat">
-        <h2>{{ s.titulo }}</h2>
+        <h2>{{ t(s.titulo) }}</h2>
         <div class="tabela-rolagem">
           <table class="tabela-mat">
-            <thead><tr>{% for c in s.cabecalho %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+            <thead><tr>{% for c in s.cabecalho %}<th scope="col">{{ t(c) }}</th>{% endfor %}</tr></thead>
             <tbody>
               {% for linha in s.linhas %}
-              <tr>{% for c in linha %}<td data-rotulo="{{ s.cabecalho[loop.index0] if loop.index0 < s.cabecalho | length else '' }}">{{ c }}</td>{% endfor %}</tr>
+              <tr>{% for c in linha %}<td data-rotulo="{{ t(s.cabecalho[loop.index0]) if loop.index0 < s.cabecalho | length else '' }}">{{ md(c, s.base) }}</td>{% endfor %}</tr>
               {% endfor %}
             </tbody>
           </table>

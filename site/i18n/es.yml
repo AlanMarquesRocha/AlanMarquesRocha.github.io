@@ -1,0 +1,246 @@
+# Español. "ui": textos de la interfaz (mismas claves que pt.yml).
+# "conteudo": traducciones de frases en portugués que vienen de los README y del Lattes.
+# "padroes": expresiones regulares para etiquetas repetitivas (Aula 01, lista-02...).
+# Lo que falte aparece en portugués y build.py lo lista como aviso.
+
+ui:
+  nav_inicio: "Inicio"
+  nav_sobre: "Acerca de"
+  nav_disciplinas: "Asignaturas"
+  nav_codigos: "Códigos"
+  nav_publicacoes: "Publicaciones"
+  pular: "Saltar al contenido"
+  menu: "Abrir menú"
+  tema: "Cambiar tema claro/oscuro"
+  idioma: "Idioma"
+  idioma_pt: "Português (Brasil)"
+  idioma_en: "English (US)"
+  idioma_es: "Español"
+  topo: "Volver arriba"
+  voce_esta: "Usted está en"
+  marca_sub: "UFC · Campus de Russas"
+  descricao_site: "Página del Prof. Alan Rocha: materiales de las asignaturas, códigos y publicaciones. Universidad Federal de Ceará, Campus de Russas."
+
+  lattes: "Currículo Lattes"
+  scholar: "Google Académico"
+  repositorio: "Repositorio en GitHub"
+  licenca_antes: "Materiales disponibles bajo la"
+  licenca: "licencia MIT"
+  pagina_atualizada: "Página actualizada el"
+
+  btn_materiais: "Materiales de las asignaturas"
+  btn_sobre: "Acerca del profesor"
+  num_disciplinas: "Asignaturas"
+  num_aulas: "Clases"
+  num_listas: "Listas"
+  num_codigos: "Códigos"
+  num_publicacoes: "Publicaciones"
+  semestre: "Semestre"
+  em_andamento: "en curso"
+  proximo_semestre: "próximo semestre"
+  atual_curto: "actual"
+  codigos_projetos: "Códigos y proyectos"
+  ver_todos: "ver todos →"
+  publicacoes_recentes: "Publicaciones recientes"
+  ver_todas: "ver todas →"
+  foto_de: "Foto de {nome}"
+
+  n_aula: "{n} clase"
+  n_aulas: "{n} clases"
+  n_lista: "{n} lista"
+  n_listas: "{n} listas"
+  n_codigo: "{n} código"
+  n_codigos: "{n} códigos"
+  em_preparacao: "Materiales en preparación"
+  material_de: "material de {semestre}"
+
+  sobre_professor: "Acerca del profesor"
+  apresentacao: "Presentación"
+  formacao: "Formación académica"
+  nivel_em: "{nivel} en {curso}"
+  orientacao: "Director(a)"
+  projetos_pesquisa: "Proyectos de investigación"
+  descricao: "Descripción (en portugués)"
+  areas: "Áreas de actuación"
+  atuacao: "Experiencia profesional"
+  no_site: "En el sitio"
+  x_disciplinas: "{n} asignaturas"
+  x_projetos_codigo: "{n} proyectos de código"
+  x_publicacoes: "{n} publicaciones"
+  dados_lattes: "Datos del Currículo Lattes, actualizado el {data}."
+  atual: "actual"
+  email: "Correo"
+
+  ensino: "Docencia"
+  disciplinas_sub: "Diapositivas, listas de ejercicios, proyectos prácticos y códigos, organizados por semestre académico."
+  semestres: "Semestres"
+  nesta_pagina: "En esta página"
+  ver_pasta: "Ver carpeta en GitHub"
+  ultima_atualizacao: "Última actualización: {data}"
+  preparacao_titulo: "Materiales en preparación"
+  preparacao_texto: "Las diapositivas, listas y códigos de esta asignatura se publicarán aquí a lo largo del semestre."
+  disciplina_descricao: "{codigo} — {nome} ({curso}, UFC Campus de Russas): materiales de la asignatura."
+
+  pratica: "Práctica"
+  codigos_titulo: "Códigos y proyectos"
+  codigos_sub: "Código base de proyectos prácticos y listas de programación. Cada proyecto se puede descargar en .zip o consultar en GitHub."
+  nenhum_codigo: "Aún no hay códigos publicados"
+  n_arquivos: "{n} archivos"
+  baixar_zip: "Descargar .zip"
+  detalhes: "Detalles"
+  ver_github: "Ver en GitHub"
+  linguagem: "Lenguaje"
+  dependencias: "Dependencias"
+  atualizado: "Actualizado"
+  arquivos: "Archivos"
+  sem_readme: "Este proyecto aún no tiene README."
+  codigo: "Código"
+  leiame_original: "La documentación del proyecto a continuación está en portugués."
+
+  pesquisa: "Investigación"
+  pubs_registradas: "{n} trabajos registrados en el"
+  atualizado_em: "actualizado el {data}"
+  baixar_bibtex: "Descargar todo en BibTeX"
+  buscar: "Buscar publicaciones"
+  buscar_dica: "Buscar por título, autor o revista…"
+  filtrar_tipo: "Filtrar por tipo"
+  todos: "Todos"
+  nenhuma_publicacao: "No se encontraron publicaciones."
+  sem_ano: "Sin año"
+  tipo_artigo: "Artículos en revistas"
+  tipo_aceito: "Artículos aceptados"
+  tipo_evento: "Trabajos en congresos"
+  tipo_livro: "Libros"
+  tipo_capitulo: "Capítulos de libros"
+  tipo_software: "Software"
+  abrev_volume: "v."
+  abrev_numero: "n."
+  abrev_paginas: "pp."
+
+  nao_encontrada: "Página no encontrada"
+  nao_encontrada_texto: "La dirección puede haber cambiado. Los materiales están organizados por semestre en"
+  voltar_inicio: "Volver al inicio"
+
+conteudo:
+  # profesor e institución
+  "Alan Marques da Rocha": "Alan Marques da Rocha"
+  "Professor": "Profesor"
+  "Professor Assistente": "Profesor Asistente"
+  "Universidade Federal do Ceará — Campus de Russas": "Universidad Federal de Ceará — Campus de Russas"
+  "Alan Marques da Rocha atualmente é doutorando na área de sinais e sistemas com linha de pesquisa em processamento de sinais e imagens pelo Programa de Pós-graduação em Engenharia de Teleinformática do Centro de Tecnologia da Universidade Federal do Ceará (PPGETI/UFC). Possui mestrado na linha de pesquisa de algoritmos e computação distribuída em Engenharia Elétrica e Computação (PPGEEC/UFC, 2024), MBA em Data Science e Analytics pela Escola Superior de Agricultura Luiz de Queiroz da Universidade de São Paulo (USP/ESALQ, 2024), Pós-graduação em Inteligência Artificial e Machine Learning pela (UNOPAR, 2023) e bacharelado em Engenharia Elétrica com ênfase em computação (UFC, 2021). Cursou o ensino médio integrado em Telecomunicações no Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE, 2012). Tem interesse nas seguintes áreas: Aprendizado de máquina, aprendizado profundo, reconhecimento de padrões e visão computacional.": >-
+    Alan Marques da Rocha es actualmente doctorando en el área de señales y sistemas, con línea de
+    investigación en procesamiento de señales e imágenes, en el Programa de Posgrado en Ingeniería de
+    Teleinformática del Centro de Tecnología de la Universidad Federal de Ceará (PPGETI/UFC). Tiene
+    maestría en Ingeniería Eléctrica y de Computación, en la línea de investigación de algoritmos y
+    computación distribuida (PPGEEC/UFC, 2024), MBA en Data Science y Analytics por la Escuela Superior
+    de Agricultura Luiz de Queiroz de la Universidad de São Paulo (USP/ESALQ, 2024), especialización en
+    Inteligencia Artificial y Machine Learning (UNOPAR, 2023) y grado en Ingeniería Eléctrica con
+    énfasis en computación (UFC, 2021). Cursó la enseñanza media integrada en Telecomunicaciones en el
+    Instituto Federal de Educación, Ciencia y Tecnología de Ceará (IFCE, 2012). Áreas de interés:
+    aprendizaje automático, aprendizaje profundo, reconocimiento de patrones y visión por computadora.
+
+  # formación y áreas (Lattes)
+  "Doutorado": "Doctorado"
+  "Mestrado": "Maestría"
+  "Especialização": "Especialización"
+  "Graduação": "Grado"
+  "Engenharia de Teleinformática": "Ingeniería de Teleinformática"
+  "Engenharia Elétrica e de Computação": "Ingeniería Eléctrica y de Computación"
+  "Data Science & Analytics": "Data Science & Analytics"
+  "Inteligência Artificial e Machine Learning": "Inteligencia Artificial y Machine Learning"
+  "Engenharia Elétrica": "Ingeniería Eléctrica"
+  "Ciência da Computação": "Ciencias de la Computación"
+  "Ciência da Computação › Sistemas de Computação › Teleinformática": "Ciencias de la Computación › Sistemas de Computación › Teleinformática"
+
+  # asignaturas
+  "Inteligência Artificial": "Inteligencia Artificial"
+  "Aprendizado de Máquina": "Aprendizaje Automático"
+  "Inglês Instrumental I": "Inglés Instrumental I"
+  "Linguagens de Programação": "Lenguajes de Programación"
+  "Linguagens Formais e Autômatos": "Lenguajes Formales y Autómatas"
+  "Engenharia de Software": "Ingeniería de Software"
+  "Obrigatória": "Obligatoria"
+  "Optativa": "Optativa"
+  "Código": "Código"
+  "Caráter": "Carácter"
+  "Carga horária": "Carga horaria"
+  "Pré-requisito": "Prerrequisito"
+  "RUS0008 — Probabilidade e Estatística": "RUS0008 — Probabilidad y Estadística"
+  "RUS0059 — Linguagens de Programação": "RUS0059 — Lenguajes de Programación"
+  "RUS0062 — Lógica para Computação": "RUS0062 — Lógica para Computación"
+  "RUS0297 — Fundamentos de Programação": "RUS0297 — Fundamentos de Programación"
+
+  # secciones y encabezados de las tablas
+  "Aulas": "Clases"
+  "Listas de exercícios": "Listas de ejercicios"
+  "Projetos práticos": "Proyectos prácticos"
+  "Atividades": "Actividades"
+  "Códigos": "Códigos"
+  "Unidade": "Unidad"
+  "Tema": "Tema"
+  "Slides": "Diapositivas"
+  "Lista": "Lista"
+  "Arquivo": "Archivo"
+  "Arquivos": "Archivos"
+  "Projeto": "Proyecto"
+  "Conteúdo": "Contenido"
+  "Item": "Ítem"
+
+  # clases de Aprendizaje Automático
+  "Apresentação da disciplina": "Presentación de la asignatura"
+  "Introdução ao Aprendizado de Máquina: conceitos, tipos, etapas e paradigmas": "Introducción al Aprendizaje Automático: conceptos, tipos, etapas y paradigmas"
+  "Extração de Características: preparação dos dados, extração e seleção de atributos": "Extracción de Características: preparación de los datos, extracción y selección de atributos"
+  "Árvores de Decisão: indução, critérios de divisão, poda e avaliação": "Árboles de Decisión: inducción, criterios de división, poda y evaluación"
+  "Aprendizagem Baseada em Instâncias: k-NN, medidas de distância e avaliação de desempenho": "Aprendizaje Basado en Instancias: k-NN, medidas de distancia y evaluación del desempeño"
+  "Aprendizagem Bayesiana: classificação probabilística e Naive Bayes": "Aprendizaje Bayesiano: clasificación probabilística y Naive Bayes"
+  "Redes Neurais Artificiais: Perceptron, MLP e retropropagação, redes convolucionais": "Redes Neuronales Artificiales: Perceptrón, MLP y retropropagación, redes convolucionales"
+  "Máquinas de Vetores de Suporte (SVM): margem, margem suave e kernels": "Máquinas de Vectores de Soporte (SVM): margen, margen suave y kernels"
+  "Tópicos Avançados em Aprendizado de Máquina": "Temas Avanzados en Aprendizaje Automático"
+  "Projeto de Sistemas Inteligentes": "Diseño de Sistemas Inteligentes"
+  "Desenvolvida nos projetos práticos PP01 e PP02": "Desarrollada en los proyectos prácticos PP01 y PP02"
+  "unidade-03 (v2, exercícios guiados)": "unidad-03 (v2, ejercicios guiados)"
+
+  # listas
+  "Revisão dos conceitos matemáticos essenciais": "Repaso de los conceptos matemáticos esenciales"
+  "Introdução ao Aprendizado de Máquina": "Introducción al Aprendizaje Automático"
+  "Extração de Características": "Extracción de Características"
+  "Redução de dimensionalidade: Análise de Componentes Principais (PCA)": "Reducción de dimensionalidad: Análisis de Componentes Principales (PCA)"
+  "k-NN, medidas de distância e avaliação": "k-NN, medidas de distancia y evaluación"
+  "Implementação do k-NN do zero com a base Iris": "Implementación de k-NN desde cero con la base Iris"
+  "Árvores de Decisão com a base Iris": "Árboles de Decisión con la base Iris"
+  "Aprendizagem Bayesiana: Naive Bayes gaussiano": "Aprendizaje Bayesiano: Naive Bayes gaussiano"
+  "versão completa": "versión completa"
+  "Introdução à Inteligência Artificial": "Introducción a la Inteligencia Artificial"
+  "Agentes Inteligentes: conceito, estrutura e racionalidade": "Agentes Inteligentes: concepto, estructura y racionalidad"
+  "Busca heurística: admissibilidade, busca gulosa e A*": "Búsqueda heurística: admisibilidad, búsqueda voraz y A*"
+  "Visualizador do algoritmo A* (Python + Pygame)": "Visualizador del algoritmo A* (Python + Pygame)"
+  "Aprendizado": "Aprendizaje"
+
+  # proyectos prácticos
+  "Predição de Evasão Estudantil no Ensino Superior": "Predicción de la Deserción Estudiantil en la Educación Superior"
+  "Diagnóstico de Doenças Foliares com Redes Convolucionais e Transferência de Aprendizado": "Diagnóstico de Enfermedades Foliares con Redes Convolucionales y Transferencia de Aprendizaje"
+  "Arena Bot: Sistema Competitivo de Coleta": "Arena Bot: Sistema Competitivo de Recolección"
+  "Reconhecimento de Dígitos Manuscritos em Tempo Real": "Reconocimiento de Dígitos Manuscritos en Tiempo Real"
+  "Unidades 1 a 4": "Unidades 1 a 4"
+  "Unidades 5 a 8": "Unidades 5 a 8"
+  "especificação": "especificación"
+  "código do Arena Bot": "código del Arena Bot"
+  "código": "código"
+
+  # códigos
+  "🤖 Arena Bot: Sistema Competitivo de Coleta": "🤖 Arena Bot: Sistema Competitivo de Recolección"
+  "Visualizador do Algoritmo A*": "Visualizador del Algoritmo A*"
+  "Código-base do Projeto Prático 01 (PP01) da disciplina RUS0086 · Inteligência Artificial (2026.2).": "Código base del Proyecto Práctico 01 (PP01) de la asignatura RUS0086 · Inteligencia Artificial (2026.2)."
+  "Projeto em Python + Pygame que mostra, passo a passo, como o A* encontra o menor caminho numa grade.": "Proyecto en Python + Pygame que muestra, paso a paso, cómo A* encuentra el camino más corto en una cuadrícula."
+
+padroes:
+  - { de: '^Aula (\d+)$', para: 'Clase \1' }
+  - { de: '^Aulas (\d+) e (\d+)$', para: 'Clases \1 y \2' }
+  - { de: '^Lista (\d+)$', para: 'Lista \1' }
+  - { de: '^Projeto prático (\d+)$', para: 'Proyecto práctico \1' }
+  - { de: '^aula-(\d+)$', para: 'clase-\1' }
+  - { de: '^unidade-(\d+)$', para: 'unidad-\1' }
+  - { de: '^lista-(\d+)$', para: 'lista-\1' }
+  - { de: '^parte (\d+)$', para: 'parte \1' }
+  - { de: '^Parte (\d+)$', para: 'Parte \1' }
+  - { de: '^(.+): outros arquivos$', para: '\1: otros archivos' }

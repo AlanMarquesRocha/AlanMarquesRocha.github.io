@@ -104,8 +104,30 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 .menu-btn { display: none; }
 .menu-btn span { display: block; width: 22px; height: 2px; background: currentColor; margin: 5px 0; transition: .2s; }
 
+/* seletor de idioma (bandeiras) */
+.idiomas { display: inline-flex; align-items: center; gap: .2rem; margin-left: .35rem; padding-left: .55rem; border-left: 1px solid rgba(255,255,255,.2); }
+.nav a.bandeira { padding: .3rem; border-radius: 6px; line-height: 0; opacity: .6; transition: opacity .15s, transform .15s; }
+.nav a.bandeira:hover { opacity: 1; background: rgba(255,255,255,.1); transform: translateY(-1px); }
+.nav a.bandeira[aria-current="true"] { opacity: 1; box-shadow: none; background: rgba(255,255,255,.14); }
+.bandeira-svg { width: 24px; height: 16px; display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+
+/* voltar ao topo */
+.topo-btn {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 6; width: 46px; height: 46px; border-radius: 50%;
+  border: 2px solid var(--ouro); background: var(--azul-800); color: #fff; cursor: pointer;
+  display: grid; place-items: center; box-shadow: var(--sombra-forte);
+  opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s, background .15s;
+}
+.topo-btn.visivel { opacity: 1; transform: none; }
+.topo-btn:hover { background: var(--azul-600); }
+.topo-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.topo-btn[hidden] { display: none; }
+.nota-idioma { font-size: .88rem; color: var(--texto-2); background: var(--superficie-2); border-radius: 8px; padding: .5rem .8rem; }
+
 @media (max-width: 760px) {
   .menu-btn { display: block; }
+  .idiomas { margin: .4rem 0 0; padding: .4rem 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .nav a.bandeira { padding: .45rem; }
   .nav {
     position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
     background: var(--azul-800); padding: .5rem 1rem 1rem; border-bottom: 3px solid var(--ouro);

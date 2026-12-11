@@ -1,0 +1,247 @@
+# English (US). "ui": interface texts (same keys as pt.yml).
+# "conteudo": translations of Portuguese phrases from the READMEs and Lattes.
+# "padroes": regular expressions for repetitive labels (Aula 01, lista-02...).
+# Anything missing is shown in Portuguese and listed as a warning by build.py.
+
+ui:
+  nav_inicio: "Home"
+  nav_sobre: "About"
+  nav_disciplinas: "Courses"
+  nav_codigos: "Code"
+  nav_publicacoes: "Publications"
+  pular: "Skip to content"
+  menu: "Open menu"
+  tema: "Toggle light/dark theme"
+  idioma: "Language"
+  idioma_pt: "Português (Brasil)"
+  idioma_en: "English (US)"
+  idioma_es: "Español"
+  topo: "Back to top"
+  voce_esta: "You are here"
+  marca_sub: "UFC · Russas Campus"
+  descricao_site: "Prof. Alan Rocha's page: course materials, code and publications. Federal University of Ceará, Russas Campus."
+
+  lattes: "Lattes CV"
+  scholar: "Google Scholar"
+  repositorio: "GitHub repository"
+  licenca_antes: "Materials available under the"
+  licenca: "MIT license"
+  pagina_atualizada: "Page updated on"
+
+  btn_materiais: "Course materials"
+  btn_sobre: "About the professor"
+  num_disciplinas: "Courses"
+  num_aulas: "Lectures"
+  num_listas: "Problem sets"
+  num_codigos: "Code"
+  num_publicacoes: "Publications"
+  semestre: "Semester"
+  em_andamento: "in progress"
+  proximo_semestre: "next semester"
+  atual_curto: "current"
+  codigos_projetos: "Code and projects"
+  ver_todos: "see all →"
+  publicacoes_recentes: "Recent publications"
+  ver_todas: "see all →"
+  foto_de: "Photo of {nome}"
+
+  n_aula: "{n} lecture"
+  n_aulas: "{n} lectures"
+  n_lista: "{n} problem set"
+  n_listas: "{n} problem sets"
+  n_codigo: "{n} code project"
+  n_codigos: "{n} code projects"
+  em_preparacao: "Materials in preparation"
+  material_de: "{semestre} materials"
+
+  sobre_professor: "About the professor"
+  apresentacao: "Biography"
+  formacao: "Education"
+  nivel_em: "{nivel} in {curso}"
+  orientacao: "Advisor"
+  projetos_pesquisa: "Research projects"
+  descricao: "Description (in Portuguese)"
+  areas: "Areas of expertise"
+  atuacao: "Professional experience"
+  no_site: "On this site"
+  x_disciplinas: "{n} courses"
+  x_projetos_codigo: "{n} code projects"
+  x_publicacoes: "{n} publications"
+  dados_lattes: "Data from the Lattes CV, updated on {data}."
+  atual: "present"
+  email: "Email"
+
+  ensino: "Teaching"
+  disciplinas_sub: "Slides, problem sets, hands-on projects and code, organized by academic semester."
+  semestres: "Semesters"
+  nesta_pagina: "On this page"
+  ver_pasta: "View folder on GitHub"
+  ultima_atualizacao: "Last updated: {data}"
+  preparacao_titulo: "Materials in preparation"
+  preparacao_texto: "Slides, problem sets and code for this course will be published here throughout the semester."
+  disciplina_descricao: "{codigo} — {nome} ({curso}, UFC Russas Campus): course materials."
+
+  pratica: "Practice"
+  codigos_titulo: "Code and projects"
+  codigos_sub: "Starter code for hands-on projects and programming assignments. Each project can be downloaded as a .zip or browsed on GitHub."
+  nenhum_codigo: "No code published yet"
+  n_arquivos: "{n} files"
+  baixar_zip: "Download .zip"
+  detalhes: "Details"
+  ver_github: "View on GitHub"
+  linguagem: "Language"
+  dependencias: "Dependencies"
+  atualizado: "Updated"
+  arquivos: "Files"
+  sem_readme: "This project does not have a README yet."
+  codigo: "Code"
+  leiame_original: "The project documentation below is in Portuguese."
+
+  pesquisa: "Research"
+  pubs_registradas: "{n} works recorded in the"
+  atualizado_em: "updated on {data}"
+  baixar_bibtex: "Download all as BibTeX"
+  buscar: "Search publications"
+  buscar_dica: "Search by title, author or venue…"
+  filtrar_tipo: "Filter by type"
+  todos: "All"
+  nenhuma_publicacao: "No publications found."
+  sem_ano: "No year"
+  tipo_artigo: "Journal articles"
+  tipo_aceito: "Accepted articles"
+  tipo_evento: "Conference papers"
+  tipo_livro: "Books"
+  tipo_capitulo: "Book chapters"
+  tipo_software: "Software"
+  abrev_volume: "vol."
+  abrev_numero: "no."
+  abrev_paginas: "pp."
+
+  nao_encontrada: "Page not found"
+  nao_encontrada_texto: "The address may have changed. Materials are organized by semester under"
+  voltar_inicio: "Back to home"
+
+conteudo:
+  # professor e instituição
+  "Alan Marques da Rocha": "Alan Marques da Rocha"
+  "Professor": "Professor"
+  "Professor Assistente": "Assistant Professor"
+  "Universidade Federal do Ceará — Campus de Russas": "Federal University of Ceará — Russas Campus"
+  "Alan Marques da Rocha atualmente é doutorando na área de sinais e sistemas com linha de pesquisa em processamento de sinais e imagens pelo Programa de Pós-graduação em Engenharia de Teleinformática do Centro de Tecnologia da Universidade Federal do Ceará (PPGETI/UFC). Possui mestrado na linha de pesquisa de algoritmos e computação distribuída em Engenharia Elétrica e Computação (PPGEEC/UFC, 2024), MBA em Data Science e Analytics pela Escola Superior de Agricultura Luiz de Queiroz da Universidade de São Paulo (USP/ESALQ, 2024), Pós-graduação em Inteligência Artificial e Machine Learning pela (UNOPAR, 2023) e bacharelado em Engenharia Elétrica com ênfase em computação (UFC, 2021). Cursou o ensino médio integrado em Telecomunicações no Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE, 2012). Tem interesse nas seguintes áreas: Aprendizado de máquina, aprendizado profundo, reconhecimento de padrões e visão computacional.": >-
+    Alan Marques da Rocha is currently a Ph.D. candidate in signals and systems, with research in
+    signal and image processing, at the Graduate Program in Teleinformatics Engineering of the
+    Technology Center of the Federal University of Ceará (PPGETI/UFC). Holds a master's degree in
+    Electrical and Computer Engineering, in the research line of algorithms and distributed computing
+    (PPGEEC/UFC, 2024), an MBA in Data Science and Analytics from the Luiz de Queiroz College of
+    Agriculture of the University of São Paulo (USP/ESALQ, 2024), a graduate specialization in
+    Artificial Intelligence and Machine Learning (UNOPAR, 2023) and a bachelor's degree in Electrical
+    Engineering with emphasis on computing (UFC, 2021). Completed a technical high school program in
+    Telecommunications at the Federal Institute of Education, Science and Technology of Ceará
+    (IFCE, 2012). Research interests: machine learning, deep learning, pattern recognition and
+    computer vision.
+
+  # formação e áreas (Lattes)
+  "Doutorado": "Ph.D."
+  "Mestrado": "M.Sc."
+  "Especialização": "Graduate specialization"
+  "Graduação": "B.Sc."
+  "Engenharia de Teleinformática": "Teleinformatics Engineering"
+  "Engenharia Elétrica e de Computação": "Electrical and Computer Engineering"
+  "Data Science & Analytics": "Data Science & Analytics"
+  "Inteligência Artificial e Machine Learning": "Artificial Intelligence and Machine Learning"
+  "Engenharia Elétrica": "Electrical Engineering"
+  "Ciência da Computação": "Computer Science"
+  "Ciência da Computação › Sistemas de Computação › Teleinformática": "Computer Science › Computer Systems › Teleinformatics"
+
+  # disciplinas
+  "Inteligência Artificial": "Artificial Intelligence"
+  "Aprendizado de Máquina": "Machine Learning"
+  "Inglês Instrumental I": "English for Specific Purposes I"
+  "Linguagens de Programação": "Programming Languages"
+  "Linguagens Formais e Autômatos": "Formal Languages and Automata"
+  "Engenharia de Software": "Software Engineering"
+  "Obrigatória": "Required"
+  "Optativa": "Elective"
+  "Código": "Code"
+  "Caráter": "Type"
+  "Carga horária": "Workload"
+  "Pré-requisito": "Prerequisite"
+  "RUS0008 — Probabilidade e Estatística": "RUS0008 — Probability and Statistics"
+  "RUS0059 — Linguagens de Programação": "RUS0059 — Programming Languages"
+  "RUS0062 — Lógica para Computação": "RUS0062 — Logic for Computer Science"
+  "RUS0297 — Fundamentos de Programação": "RUS0297 — Programming Fundamentals"
+
+  # seções e cabeçalhos das tabelas
+  "Aulas": "Lectures"
+  "Listas de exercícios": "Problem sets"
+  "Projetos práticos": "Hands-on projects"
+  "Atividades": "Activities"
+  "Códigos": "Code"
+  "Unidade": "Unit"
+  "Tema": "Topic"
+  "Slides": "Slides"
+  "Lista": "Set"
+  "Arquivo": "File"
+  "Arquivos": "Files"
+  "Projeto": "Project"
+  "Conteúdo": "Content"
+  "Item": "Item"
+
+  # aulas de Aprendizado de Máquina
+  "Apresentação da disciplina": "Course introduction"
+  "Introdução ao Aprendizado de Máquina: conceitos, tipos, etapas e paradigmas": "Introduction to Machine Learning: concepts, types, stages and paradigms"
+  "Extração de Características: preparação dos dados, extração e seleção de atributos": "Feature Extraction: data preparation, feature extraction and selection"
+  "Árvores de Decisão: indução, critérios de divisão, poda e avaliação": "Decision Trees: induction, splitting criteria, pruning and evaluation"
+  "Aprendizagem Baseada em Instâncias: k-NN, medidas de distância e avaliação de desempenho": "Instance-Based Learning: k-NN, distance measures and performance evaluation"
+  "Aprendizagem Bayesiana: classificação probabilística e Naive Bayes": "Bayesian Learning: probabilistic classification and Naive Bayes"
+  "Redes Neurais Artificiais: Perceptron, MLP e retropropagação, redes convolucionais": "Artificial Neural Networks: Perceptron, MLP and backpropagation, convolutional networks"
+  "Máquinas de Vetores de Suporte (SVM): margem, margem suave e kernels": "Support Vector Machines (SVM): margin, soft margin and kernels"
+  "Tópicos Avançados em Aprendizado de Máquina": "Advanced Topics in Machine Learning"
+  "Projeto de Sistemas Inteligentes": "Intelligent Systems Design"
+  "Desenvolvida nos projetos práticos PP01 e PP02": "Covered in hands-on projects PP01 and PP02"
+  "unidade-03 (v2, exercícios guiados)": "unit-03 (v2, guided exercises)"
+
+  # listas
+  "Revisão dos conceitos matemáticos essenciais": "Review of essential mathematical concepts"
+  "Introdução ao Aprendizado de Máquina": "Introduction to Machine Learning"
+  "Extração de Características": "Feature Extraction"
+  "Redução de dimensionalidade: Análise de Componentes Principais (PCA)": "Dimensionality reduction: Principal Component Analysis (PCA)"
+  "k-NN, medidas de distância e avaliação": "k-NN, distance measures and evaluation"
+  "Implementação do k-NN do zero com a base Iris": "Implementing k-NN from scratch with the Iris dataset"
+  "Árvores de Decisão com a base Iris": "Decision Trees with the Iris dataset"
+  "Aprendizagem Bayesiana: Naive Bayes gaussiano": "Bayesian Learning: Gaussian Naive Bayes"
+  "versão completa": "full version"
+  "Introdução à Inteligência Artificial": "Introduction to Artificial Intelligence"
+  "Agentes Inteligentes: conceito, estrutura e racionalidade": "Intelligent Agents: concept, structure and rationality"
+  "Busca heurística: admissibilidade, busca gulosa e A*": "Heuristic search: admissibility, greedy search and A*"
+  "Visualizador do algoritmo A* (Python + Pygame)": "A* algorithm visualizer (Python + Pygame)"
+  "Aprendizado": "Learning"
+
+  # projetos práticos
+  "Predição de Evasão Estudantil no Ensino Superior": "Predicting Student Dropout in Higher Education"
+  "Diagnóstico de Doenças Foliares com Redes Convolucionais e Transferência de Aprendizado": "Leaf Disease Diagnosis with Convolutional Networks and Transfer Learning"
+  "Arena Bot: Sistema Competitivo de Coleta": "Arena Bot: Competitive Collection System"
+  "Reconhecimento de Dígitos Manuscritos em Tempo Real": "Real-Time Handwritten Digit Recognition"
+  "Unidades 1 a 4": "Units 1 to 4"
+  "Unidades 5 a 8": "Units 5 to 8"
+  "especificação": "specification"
+  "código do Arena Bot": "Arena Bot code"
+  "código": "code"
+
+  # códigos
+  "🤖 Arena Bot: Sistema Competitivo de Coleta": "🤖 Arena Bot: Competitive Collection System"
+  "Visualizador do Algoritmo A*": "A* Algorithm Visualizer"
+  "Código-base do Projeto Prático 01 (PP01) da disciplina RUS0086 · Inteligência Artificial (2026.2).": "Starter code for Hands-on Project 01 (PP01) of RUS0086 · Artificial Intelligence (2026.2)."
+  "Projeto em Python + Pygame que mostra, passo a passo, como o A* encontra o menor caminho numa grade.": "Python + Pygame project that shows, step by step, how A* finds the shortest path on a grid."
+
+padroes:
+  - { de: '^Aula (\d+)$', para: 'Lecture \1' }
+  - { de: '^Aulas (\d+) e (\d+)$', para: 'Lectures \1 and \2' }
+  - { de: '^Lista (\d+)$', para: 'Problem set \1' }
+  - { de: '^Projeto prático (\d+)$', para: 'Hands-on project \1' }
+  - { de: '^aula-(\d+)$', para: 'lecture-\1' }
+  - { de: '^unidade-(\d+)$', para: 'unit-\1' }
+  - { de: '^lista-(\d+)$', para: 'set-\1' }
+  - { de: '^parte (\d+)$', para: 'part \1' }
+  - { de: '^Parte (\d+)$', para: 'Part \1' }
+  - { de: '^(.+): outros arquivos$', para: '\1: other files' }

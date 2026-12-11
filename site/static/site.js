@@ -25,6 +25,26 @@
     });
   }
 
+  // trocar de idioma mantém a seção da página (âncora)
+  document.querySelectorAll("a.bandeira").forEach((a) => {
+    a.addEventListener("click", () => {
+      if (location.hash) a.href = a.href.split("#")[0] + location.hash;
+    });
+  });
+
+  // botão "voltar ao topo"
+  const topo = document.querySelector(".topo-btn");
+  if (topo) {
+    topo.hidden = false;
+    const atualizar = () => topo.classList.toggle("visivel", window.scrollY > 400);
+    window.addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
+    topo.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      document.querySelector(".marca")?.focus({ preventScroll: true });
+    });
+  }
+
   // índice lateral: destaca a seção visível
   const links = document.querySelectorAll(".indice a");
   if (links.length && "IntersectionObserver" in window) {

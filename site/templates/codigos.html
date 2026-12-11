@@ -1,28 +1,28 @@
 {% extends "base.html" %}
-{% block titulo %}Códigos · {{ site.titulo }}{% endblock %}
+{% block titulo %}{{ _('nav_codigos') }} · {{ site.titulo }}{% endblock %}
 {% block conteudo %}
 <div class="pagina">
   <header class="pagina-cab">
-    <p class="sobretitulo">Prática</p>
-    <h1>Códigos e projetos</h1>
-    <p class="pagina-sub">Código-base de projetos práticos e listas de programação. Cada projeto pode ser baixado em .zip ou consultado no GitHub.</p>
+    <p class="sobretitulo">{{ _('pratica') }}</p>
+    <h1>{{ _('codigos_titulo') }}</h1>
+    <p class="pagina-sub">{{ _('codigos_sub') }}</p>
   </header>
   {% if not codigos %}
-    <div class="vazio"><h2>Nenhum código publicado ainda</h2></div>
+    <div class="vazio"><h2>{{ _('nenhum_codigo') }}</h2></div>
   {% endif %}
   <div class="grade-codigos">
     {% for p in codigos %}
     <article class="cartao-cod-proj">
-      <span class="cartao-cod">{% if p.disciplina %}{{ p.disciplina.codigo }} · {{ p.disciplina.nome }}{% endif %}</span>
-      <h2><a href="{{ raiz }}codigos/{{ p.slug }}/index.html">{{ p.titulo }}</a></h2>
-      {% if p.resumo %}<p class="cartao-resumo">{{ p.resumo }}</p>{% endif %}
+      <span class="cartao-cod">{% if p.disciplina %}{{ p.disciplina.codigo }} · {{ t(p.disciplina.nome) }}{% endif %}</span>
+      <h2><a href="{{ pag }}codigos/{{ p.slug }}/index.html">{{ t(p.titulo) }}</a></h2>
+      {% if p.resumo %}<p class="cartao-resumo">{{ t(p.resumo) }}</p>{% endif %}
       <span class="cartao-rodape">
         {% for l in p.linguagens %}<span class="pilula">{{ l }}</span>{% endfor %}
-        <span class="pilula pilula-suave">{{ p.n_arquivos }} arquivos</span>
+        <span class="pilula pilula-suave">{{ _('n_arquivos', n=p.n_arquivos) }}</span>
       </span>
       <p class="cartao-acoes">
-        <a class="botao botao-p botao-primario" href="{{ raiz }}codigos/{{ p.zip_nome }}" download>Baixar .zip</a>
-        <a class="botao botao-p" href="{{ raiz }}codigos/{{ p.slug }}/index.html">Detalhes</a>
+        <a class="botao botao-p botao-primario" href="{{ raiz }}codigos/{{ p.zip_nome }}" download>{{ _('baixar_zip') }}</a>
+        <a class="botao botao-p" href="{{ pag }}codigos/{{ p.slug }}/index.html">{{ _('detalhes') }}</a>
       </p>
     </article>
     {% endfor %}

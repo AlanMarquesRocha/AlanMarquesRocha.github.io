@@ -15,6 +15,7 @@ Actions verifica, gera e publica o site.
 | Códigos | pastas com código (`.py`, `.ipynb`, ...) dentro das disciplinas, com o README de cada projeto e um `.zip` para download |
 | Sobre, Publicações | `site/dados/lattes.json`, gerado do Currículo Lattes |
 | Textos e links fixos | `site/config.yml` |
+| Traduções (inglês e espanhol) | `site/i18n/` |
 
 Só os arquivos **versionados no git** entram no site.
 
@@ -45,6 +46,21 @@ Em pull requests o pipeline roda os passos 1 a 3, sem publicar.
 
 O XML tem dados pessoais (CPF, endereço, nascimento): ele **não** vai para o repositório.
 O script copia para o JSON apenas resumo, formação, áreas, atuação, projetos e publicações.
+
+## Idiomas (português, inglês e espanhol)
+
+O site sai em três versões: português na raiz, inglês em `/en/` e espanhol em `/es/`.
+As bandeiras no topo levam à mesma página no outro idioma.
+
+- `site/i18n/pt.yml`: textos da interface (menus, botões, rótulos).
+- `site/i18n/en.yml` e `site/i18n/es.yml`: os mesmos textos traduzidos (`ui`), as traduções
+  das frases que vêm dos READMEs e do Lattes (`conteudo`) e regras para rótulos repetitivos
+  como "Aula 01" e "lista-02" (`padroes`).
+
+Ao acrescentar uma aula, lista ou disciplina nova, o que ainda não tiver tradução aparece
+em português nas versões em inglês e espanhol, e o build avisa (`sem tradução (en): ...`).
+Basta acrescentar a frase em `conteudo` nos dois arquivos. Títulos de publicações e de
+teses ficam no idioma original.
 
 ## Ver o site no computador
 

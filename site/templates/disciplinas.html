@@ -1,26 +1,26 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
-{% block titulo %}Disciplinas · {{ site.titulo }}{% endblock %}
+{% block titulo %}{{ _('nav_disciplinas') }} · {{ site.titulo }}{% endblock %}
 {% block conteudo %}
 <div class="pagina">
   <header class="pagina-cab">
-    <p class="sobretitulo">Ensino</p>
-    <h1>Disciplinas</h1>
-    <p class="pagina-sub">Slides, listas de exercícios, projetos práticos e códigos, organizados por semestre letivo.</p>
+    <p class="sobretitulo">{{ _('ensino') }}</p>
+    <h1>{{ _('nav_disciplinas') }}</h1>
+    <p class="pagina-sub">{{ _('disciplinas_sub') }}</p>
   </header>
-  <div class="abas" role="tablist" aria-label="Semestres">
+  <div class="abas" aria-label="{{ _('semestres') }}">
     {% for s in semestres %}
-    <a role="tab" href="#s-{{ s | replace('.', '-') }}" class="aba">{{ s }}{% if s == atual %} <small>atual</small>{% endif %}</a>
+    <a href="#s-{{ s | replace('.', '-') }}" class="aba">{{ s }}{% if s == atual %} <small>{{ _('atual_curto') }}</small>{% endif %}</a>
     {% endfor %}
   </div>
   {% for s in semestres %}
   <section class="bloco" id="s-{{ s | replace('.', '-') }}">
     <div class="bloco-cab">
-      <h2>Semestre {{ s }}</h2>
-      {% if s == atual %}<span class="etiqueta etiqueta-atual">em andamento</span>{% endif %}
+      <h2>{{ _('semestre') }} {{ s }}</h2>
+      {% if s == atual %}<span class="etiqueta etiqueta-atual">{{ _('em_andamento') }}</span>{% endif %}
     </div>
     <div class="grade-cartoes">
-      {% for o in ofertas[s] %}{{ m.cartao_disciplina(o, raiz) }}{% endfor %}
+      {% for o in ofertas[s] %}{{ m.cartao_disciplina(o, pag, _, t) }}{% endfor %}
     </div>
   </section>
   {% endfor %}

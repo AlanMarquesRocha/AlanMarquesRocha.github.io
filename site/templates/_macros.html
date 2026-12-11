@@ -1,27 +1,28 @@
-{% macro cartao_disciplina(o, raiz) %}
+{% macro cartao_disciplina(o, pag, _, t) %}
 {% set d = o.disciplina %}
-<a class="cartao-disc" href="{{ raiz }}{{ d.url }}index.html">
+<a class="cartao-disc" href="{{ pag }}{{ d.url }}index.html">
   <span class="cartao-icone" aria-hidden="true">{{ d.icone }}</span>
   <span class="cartao-cod">{{ d.codigo }}</span>
-  <strong class="cartao-nome">{{ d.nome }}</strong>
-  <span class="cartao-meta">{{ d.curso }}{% if d.ch %} · {{ d.ch }}{% endif %}{% if d.carater %} · {{ d.carater }}{% endif %}</span>
+  <strong class="cartao-nome">{{ t(d.nome) }}</strong>
+  <span class="cartao-meta">{{ t(d.curso) }}{% if d.ch %} · {{ d.ch }}{% endif %}{% if d.carater %} · {{ t(d.carater) }}{% endif %}</span>
   <span class="cartao-rodape">
     {% if d.n_arquivos %}
-      {% if d.n_aulas %}<span class="pilula">{{ d.n_aulas }} aula{{ "s" if d.n_aulas != 1 }}</span>{% endif %}
-      {% if d.n_listas %}<span class="pilula">{{ d.n_listas }} lista{{ "s" if d.n_listas != 1 }}</span>{% endif %}
-      {% if d.projetos_codigo %}<span class="pilula">{{ d.projetos_codigo | length }} código{{ "s" if d.projetos_codigo | length != 1 }}</span>{% endif %}
+      {% if d.n_aulas %}<span class="pilula">{{ _('n_aula' if d.n_aulas == 1 else 'n_aulas', n=d.n_aulas) }}</span>{% endif %}
+      {% if d.n_listas %}<span class="pilula">{{ _('n_lista' if d.n_listas == 1 else 'n_listas', n=d.n_listas) }}</span>{% endif %}
+      {% set nc = d.projetos_codigo | length %}
+      {% if nc %}<span class="pilula">{{ _('n_codigo' if nc == 1 else 'n_codigos', n=nc) }}</span>{% endif %}
     {% else %}
-      <span class="pilula pilula-suave">Materiais em preparação</span>
+      <span class="pilula pilula-suave">{{ _('em_preparacao') }}</span>
     {% endif %}
-    {% if o.compartilhada %}<span class="pilula pilula-aviso">material de {{ d.semestre }}</span>{% endif %}
+    {% if o.compartilhada %}<span class="pilula pilula-aviso">{{ _('material_de', semestre=d.semestre) }}</span>{% endif %}
   </span>
 </a>
 {% endmacro %}
 
-{% macro publicacao(p) %}
+{% macro publicacao(p, _) %}
 <li class="pub" data-tipo="{{ p.tipo }}" data-busca="{{ (p.titulo ~ ' ' ~ (p.veiculo or '') ~ ' ' ~ (p.autores | map(attribute='nome') | join(' '))) | lower }}">
-  <span class="pub-tipo pub-tipo-{{ p.tipo }}">{{ p.rotulo_tipo }}</span>
-  <p class="pub-titulo">
+  <span class="pub-tipo pub-tipo-{{ p.tipo }}">{{ _('tipo_' ~ p.tipo) }}</span>
+  <p class="pub-titulo" lang="{{ 'en' if p.idioma == 'Inglês' else 'pt-BR' }}">
     {% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
     {% elif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
     {% else %}{{ p.titulo }}{% endif %}
@@ -31,9 +32,11 @@
   </p>
   <p class="pub-veiculo">
     {% if p.veiculo %}<em>{{ p.veiculo }}</em>{% endif %}
-    {% if p.volume %}, v. {{ p.volume }}{% endif %}{% if p.numero %}, n. {{ p.numero }}{% endif %}
-    {% if p.paginas %}, p. {{ p.paginas }}{% endif %}{% if p.ano %}, {{ p.ano }}{% endif %}.
+    {% if p.volume %}, {{ _('abrev_volume') }} {{ p.volume }}{% endif %}{% if p.numero %}, {{ _('abrev_numero') }} {{ p.numero }}{% endif %}
+    {% if p.paginas %}, {{ _('abrev_paginas') }} {{ p.paginas }}{% endif %}{% if p.ano %}, {{ p.ano }}{% endif %}.
     {% if p.doi %}<a class="pub-doi" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
   </p>
 </li>
 {% endmacro %}
+
+{% macro periodo(inicio, fim, _) %}{% if inicio and fim and inicio == fim %}{{ inicio }}{% elif inicio %}{{ inicio }}–{{ fim or _('atual') }}{% elif fim %}{{ fim }}{% endif %}{% endmacro %}

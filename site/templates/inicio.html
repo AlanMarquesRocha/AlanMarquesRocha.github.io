@@ -4,33 +4,33 @@
 <section class="heroi">
   <div class="heroi-int">
     <div class="heroi-txt">
-      <p class="sobretitulo">{{ prof.cargo }} · {{ prof.instituicao }}</p>
+      <p class="sobretitulo">{{ t(prof.cargo) }} · {{ t(prof.instituicao) }}</p>
       <h1>{{ prof.nome }}</h1>
       {% if bio %}
-        <p class="heroi-lead">{{ bio[0] | truncate(320, killwords=False, end="…") }}</p>
+        <p class="heroi-lead">{{ t(bio[0]) | truncate(320, killwords=False, end="…") }}</p>
       {% else %}
-        <p class="heroi-lead">{{ site.descricao }}</p>
+        <p class="heroi-lead">{{ _('descricao_site') }}</p>
       {% endif %}
       <div class="heroi-acoes">
-        <a class="botao botao-primario" href="{{ raiz }}disciplinas/index.html">Materiais das disciplinas</a>
-        <a class="botao" href="{{ raiz }}sobre/index.html">Sobre o professor</a>
-        {% if tem_publicacoes %}<a class="botao" href="{{ raiz }}publicacoes/index.html">Publicações</a>{% endif %}
+        <a class="botao botao-primario" href="{{ pag }}disciplinas/index.html">{{ _('btn_materiais') }}</a>
+        <a class="botao" href="{{ pag }}sobre/index.html">{{ _('btn_sobre') }}</a>
+        {% if tem_publicacoes %}<a class="botao" href="{{ pag }}publicacoes/index.html">{{ _('nav_publicacoes') }}</a>{% endif %}
       </div>
     </div>
     <div class="heroi-foto">
       {% if prof.foto %}
-        <img src="{{ raiz }}static/{{ prof.foto }}" alt="Foto de {{ prof.nome }}">
+        <img src="{{ raiz }}static/{{ prof.foto }}" alt="{{ _('foto_de', nome=prof.nome) }}">
       {% else %}
         <span class="avatar" aria-hidden="true">AR</span>
       {% endif %}
     </div>
   </div>
   <dl class="numeros">
-    <div><dt>Disciplinas</dt><dd>{{ totais.disciplinas }}</dd></div>
-    <div><dt>Aulas</dt><dd>{{ totais.aulas }}</dd></div>
-    <div><dt>Listas</dt><dd>{{ totais.listas }}</dd></div>
-    <div><dt>Códigos</dt><dd>{{ totais.codigos }}</dd></div>
-    {% if tem_publicacoes %}<div><dt>Publicações</dt><dd>{{ totais.publicacoes }}</dd></div>{% endif %}
+    <div><dt>{{ _('num_disciplinas') }}</dt><dd>{{ totais.disciplinas }}</dd></div>
+    <div><dt>{{ _('num_aulas') }}</dt><dd>{{ totais.aulas }}</dd></div>
+    <div><dt>{{ _('num_listas') }}</dt><dd>{{ totais.listas }}</dd></div>
+    <div><dt>{{ _('num_codigos') }}</dt><dd>{{ totais.codigos }}</dd></div>
+    {% if tem_publicacoes %}<div><dt>{{ _('num_publicacoes') }}</dt><dd>{{ totais.publicacoes }}</dd></div>{% endif %}
   </dl>
 </section>
 
@@ -38,11 +38,11 @@
   {% if s >= atual %}
   <section class="bloco">
     <div class="bloco-cab">
-      <h2>Semestre {{ s }}</h2>
-      <span class="etiqueta {{ 'etiqueta-atual' if s == atual else '' }}">{{ "em andamento" if s == atual else "próximo semestre" }}</span>
+      <h2>{{ _('semestre') }} {{ s }}</h2>
+      <span class="etiqueta {{ 'etiqueta-atual' if s == atual else '' }}">{{ _('em_andamento') if s == atual else _('proximo_semestre') }}</span>
     </div>
     <div class="grade-cartoes">
-      {% for o in ofertas[s] %}{{ m.cartao_disciplina(o, raiz) }}{% endfor %}
+      {% for o in ofertas[s] %}{{ m.cartao_disciplina(o, pag, _, t) }}{% endfor %}
     </div>
   </section>
   {% endif %}
@@ -51,15 +51,15 @@
 {% if codigos %}
 <section class="bloco">
   <div class="bloco-cab">
-    <h2>Códigos e projetos</h2>
-    <a class="ver-todos" href="{{ raiz }}codigos/index.html">ver todos →</a>
+    <h2>{{ _('codigos_projetos') }}</h2>
+    <a class="ver-todos" href="{{ pag }}codigos/index.html">{{ _('ver_todos') }}</a>
   </div>
   <div class="grade-codigos">
     {% for p in codigos[:4] %}
-    <a class="cartao-cod-proj" href="{{ raiz }}codigos/{{ p.slug }}/index.html">
+    <a class="cartao-cod-proj" href="{{ pag }}codigos/{{ p.slug }}/index.html">
       <span class="cartao-cod">{{ p.disciplina.codigo if p.disciplina else "" }}</span>
-      <strong>{{ p.titulo }}</strong>
-      {% if p.resumo %}<span class="cartao-resumo">{{ p.resumo | truncate(140, end="…") }}</span>{% endif %}
+      <strong>{{ t(p.titulo) }}</strong>
+      {% if p.resumo %}<span class="cartao-resumo">{{ t(p.resumo) | truncate(140, end="…") }}</span>{% endif %}
       <span class="cartao-rodape">{% for l in p.linguagens %}<span class="pilula">{{ l }}</span>{% endfor %}</span>
     </a>
     {% endfor %}
@@ -70,11 +70,11 @@
 {% if recentes %}
 <section class="bloco">
   <div class="bloco-cab">
-    <h2>Publicações recentes</h2>
-    <a class="ver-todos" href="{{ raiz }}publicacoes/index.html">ver todas →</a>
+    <h2>{{ _('publicacoes_recentes') }}</h2>
+    <a class="ver-todos" href="{{ pag }}publicacoes/index.html">{{ _('ver_todas') }}</a>
   </div>
   <ol class="pubs">
-    {% for p in recentes %}{{ m.publicacao(p) }}{% endfor %}
+    {% for p in recentes %}{{ m.publicacao(p, _) }}{% endfor %}
   </ol>
 </section>
 {% endif %}

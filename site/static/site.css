@@ -151,7 +151,7 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 }
 /* rede de conexões animada (desenhada em site.js); só decorativa */
 .heroi-rede { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.heroi-int { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+.heroi-int { position: relative; z-index: 1; max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
 .heroi h1 { color: #fff; }
 .heroi .sobretitulo { color: var(--ouro); }
 .heroi-lead { font-size: 1.12rem; color: #d6e1f0; max-width: 62ch; }
@@ -571,3 +571,27 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 }
 .inst-logo img { height: 22px; width: auto; max-width: 96px; display: block; }
 .inst-sigla { font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--azul-800); }
+
+/* ---------- cubo mágico no topo da página inicial (montado e animado em site.js) ---------- */
+.cubo-cena {
+  --peca: 62px;                       /* tamanho de cada peça; o cubo tem 3 peças por lado */
+  position: absolute; z-index: 0; pointer-events: none;
+  width: calc(var(--peca) * 3); height: calc(var(--peca) * 3);
+  right: calc(var(--peca) * -1.5);    /* metade do cubo fica para fora da tela */
+  top: 38%; transform: translateY(-50%);
+  perspective: 1100px;
+}
+.cubo {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(35deg);   /* vista girada 35° */
+}
+.cubo .peca { position: absolute; left: var(--peca); top: var(--peca); width: var(--peca); height: var(--peca); transform-style: preserve-3d; }
+.cubo .face {
+  position: absolute; inset: 0; background: #0b1626; border-radius: 6px;
+  backface-visibility: hidden;
+}
+.cubo .face::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 7px; background: var(--cor, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -6px 10px rgba(0,0,0,.18);
+}
+@media (max-width: 900px) { .cubo-cena { display: none; } }

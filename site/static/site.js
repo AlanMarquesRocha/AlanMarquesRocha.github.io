@@ -191,6 +191,98 @@
     });
   }
 
+  // cubo mágico: começa embaralhado, gira as camadas até resolver, pausa e recomeça
+  const cena = document.querySelector(".cubo-cena .cubo");
+  if (cena && getComputedStyle(cena.parentElement).display !== "none") {
+    const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const P = parseFloat(getComputedStyle(cena.parentElement).getPropertyValue("--peca")) || 62;
+    const CORES = { x1: "#c62828", "x-1": "#f57c00", "y-1": "#f5f5f5", y1: "#fdd835", z1: "#2e7d32", "z-1": "#1565c0" };
+    // faces de cada peça: [normal, transformação da face]
+    const FACES = [
+      [[0, 0, 1], `translateZ(${P / 2}px)`], [[0, 0, -1], `rotateY(180deg) translateZ(${P / 2}px)`],
+      [[1, 0, 0], `rotateY(90deg) translateZ(${P / 2}px)`], [[-1, 0, 0], `rotateY(-90deg) translateZ(${P / 2}px)`],
+      [[0, -1, 0], `rotateX(90deg) translateZ(${P / 2}px)`], [[0, 1, 0], `rotateX(-90deg) translateZ(${P / 2}px)`],
+    ];
+    const ROT = {  // matrizes de 90° no mesmo sentido do rotate3d do CSS
+      x: (s) => [[1, 0, 0], [0, 0, -s], [0, s, 0]],
+      y: (s) => [[0, 0, s], [0, 1, 0], [-s, 0, 0]],
+      z: (s) => [[0, -s, 0], [s, 0, 0], [0, 0, 1]],
+    };
+    const mul = (A, B) => A.map((l, i) => B[0].map((_, j) => l.reduce((t, _, k) => t + A[i][k] * B[k][j], 0)));
+    const aplica = (M, v) => M.map((l) => Math.round(l[0] * v[0] + l[1] * v[1] + l[2] * v[2]));
+    const m3d = (M) => `matrix3d(${M[0][0]},${M[1][0]},${M[2][0]},0,${M[0][1]},${M[1][1]},${M[2][1]},0,${M[0][2]},${M[1][2]},${M[2][2]},0,0,0,0,1)`;
+    const EIXO = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+    const IDX = { x: 0, y: 1, z: 2 };
+
+    const pecas = [];
+    for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+      if (!x && !y && !z) continue;
+      const el = document.createElement("div");
+      el.className = "peca";
+      FACES.forEach(([n, t]) => {
+        const f = document.createElement("div");
+        f.className = "face";
+        f.style.transform = t;
+        const fora = (n[0] && n[0] === x) || (n[1] && n[1] === y) || (n[2] && n[2] === z);
+        if (fora) f.style.setProperty("--cor", CORES[(n[0] ? "x" + n[0] : n[1] ? "y" + n[1] : "z" + n[2])]);
+        el.appendChild(f);
+      });
+      cena.appendChild(el);
+      pecas.push({ el, pos: [x, y, z], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] });
+    }
+    const desenhar = (p, extra = "") =>
+      (p.el.style.transform = `${extra} translate3d(${p.pos[0] * P}px,${p.pos[1] * P}px,${p.pos[2] * P}px) ${m3d(p.R)}`);
+    pecas.forEach((p) => desenhar(p));
+
+    const fixa = (mov) => {  // aplica o giro de 90° ao estado das peças da camada
+      const M = ROT[mov.eixo](mov.sentido);
+      pecas.filter((p) => p.pos[IDX[mov.eixo]] === mov.camada).forEach((p) => {
+        p.pos = aplica(M, p.pos); p.R = mul(M, p.R); desenhar(p);
+      });
+    };
+    const anima = (mov, ms) => new Promise((fim) => {
+      const camada = pecas.filter((p) => p.pos[IDX[mov.eixo]] === mov.camada);
+      const [ax, ay, az] = EIXO[mov.eixo];
+      const t0 = performance.now();
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / ms);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;  // suaviza início e fim
+        const ang = 90 * mov.sentido * e;
+        camada.forEach((p) => desenhar(p, `rotate3d(${ax},${ay},${az},${ang}deg)`));
+        if (k < 1) requestAnimationFrame(passo); else { fixa(mov); fim(); }
+      };
+      requestAnimationFrame(passo);
+    });
+    const embaralhar = (n) => {
+      const movs = [];
+      let anterior = "";
+      while (movs.length < n) {
+        const eixo = "xyz"[Math.floor(Math.random() * 3)];
+        if (eixo === anterior) continue;
+        anterior = eixo;
+        movs.push({ eixo, camada: [-1, 0, 1][Math.floor(Math.random() * 3)], sentido: Math.random() < 0.5 ? 1 : -1 });
+      }
+      return movs;
+    };
+    const inverso = (movs) => movs.slice().reverse().map((m) => ({ ...m, sentido: -m.sentido }));
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    const visivel = () => !document.hidden;
+
+    let movs = embaralhar(20);
+    movs.forEach(fixa);  // começa embaralhado
+    if (!parado) {
+      (async () => {
+        for (;;) {
+          await espera(900);
+          for (const m of inverso(movs)) { while (!visivel()) await espera(500); await anima(m, 520); await espera(90); }
+          await espera(2600);   // resolvido: pausa
+          movs = embaralhar(20);
+          for (const m of movs) { while (!visivel()) await espera(500); await anima(m, 170); }
+        }
+      })();
+    }
+  }
+
   // índice lateral: destaca a seção visível
   const links = document.querySelectorAll(".indice a");
   if (links.length && "IntersectionObserver" in window) {

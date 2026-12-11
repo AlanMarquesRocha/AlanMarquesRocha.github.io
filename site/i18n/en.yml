@@ -135,6 +135,8 @@ ui:
   plano_fonte: "According to the course plan ({semestre})."
 
   # contato
+  privacidade: "Privacy policy"
+  privacidade_atualizada: "Last updated: {data}"
   contato_obrigatorios: "* All fields are required."
   erro_obrigatorio: "Please fill in this field."
   erro_email: "Enter a valid email, such as name@example.com."

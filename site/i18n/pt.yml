@@ -143,6 +143,8 @@ ui:
   plano_fonte: "Conforme o plano de ensino da disciplina ({semestre})."
 
   # contato
+  privacidade: "Política de privacidade"
+  privacidade_atualizada: "Última atualização: {data}"
   contato_obrigatorios: "* Todos os campos são obrigatórios."
   erro_obrigatorio: "Preencha este campo."
   erro_email: "Informe um e-mail válido, como nome@exemplo.com."

@@ -930,6 +930,7 @@ class Construtor:
                 pagina(f"codigos/{proj.slug}/index.html", "codigo.html", secao="codigos", p=proj)
             if pubs:
                 pagina("publicacoes/index.html", "publicacoes.html", secao="publicacoes")
+            pagina("privacidade/index.html", "privacidade.html", secao="privacidade")
             if codigo == "pt":
                 pagina("404.html", "404.html", secao="")
 

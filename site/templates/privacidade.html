@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('privacidade') }} · {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ _('privacidade') }} — {{ prof.nome_curto }}{% endblock %}
+{% set gh = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" %}
+{% set ghp = "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" %}
+{% set w3f = "https://web3forms.com/privacy" %}
+{% set anpd = "https://www.gov.br/anpd/pt-br" %}
+{% set lgpd = "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" %}
+{% block conteudo %}
+<div class="pagina">
+  <header class="pagina-cab">
+    <p class="sobretitulo">LGPD</p>
+    <h1>{{ _('privacidade') }}</h1>
+    <p class="pagina-sub">{{ _('privacidade_atualizada', data=data('2026-12-11')) }}</p>
+  </header>
+
+  <div class="texto privacidade">
+{% if lang == 'en' %}
+    <div class="ementa"><span class="pub-tipo">Summary</span>
+      <p>This site uses no cookies, no audience analytics and does not track visitors. Personal data is only processed if you send a message through the contact form.</p></div>
+
+    <h2>1. Who is responsible</h2>
+    <p>This site is the personal academic page of Prof. Alan Rocha (Alan Marques da Rocha), professor at the Federal University of Ceará (UFC) – Russas Campus, who is responsible for the processing described here. It is not an official UFC system: formal academic matters (grades, attendance, enrollment, documents) must go through the institutional channels, such as SIGAA.</p>
+
+    <h2>2. Browsing the site</h2>
+    <ul>
+      <li>The site is hosted on GitHub Pages (GitHub, Inc., United States). According to GitHub, <a href="{{ ghp }}" target="_blank" rel="noopener noreferrer">visitors' IP addresses are logged and stored for security purposes</a>. The professor has no access to these records. See the <a href="{{ gh }}" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</li>
+      <li>The site uses no cookies, analytics, advertising or tracking pixels. Fonts, icons and images are served by the site itself; no third party is contacted while you browse.</li>
+      <li>Your light/dark theme choice is saved only in your browser (<code>localStorage</code>) and is never sent anywhere. You can remove it by clearing this site's data in your browser.</li>
+      <li>External links (Lattes, ORCID, GitHub, DOI and publishers) lead to sites with their own privacy policies.</li>
+    </ul>
+
+    <h2>3. Contact form</h2>
+    <ul>
+      <li><strong>Data collected:</strong> name, email address, subject and message — only what you type.</li>
+      <li><strong>Purpose:</strong> to read and reply to your message. Your email is not used for any other purpose, shared or added to mailing lists.</li>
+      <li><strong>Legal basis:</strong> your consent, given when you send the message (LGPD, art. 7, I).</li>
+      <li><strong>Who receives it:</strong> the message is delivered by <a href="{{ w3f }}" target="_blank" rel="noopener noreferrer">Web3Forms</a>, which forwards it to the professor's institutional email. According to its policy, Web3Forms operates from India on Amazon Web Services infrastructure, keeps submissions for up to three years and shares the sender's IP address and email with anti-spam services.</li>
+      <li><strong>Retention:</strong> in the professor's mailbox, messages are kept for as long as needed to reply and follow up on the matter.</li>
+      <li><strong>Please do not send</strong> passwords, ID numbers (CPF, RG), grades, health data or confidential documents through the form.</li>
+    </ul>
+
+    <h2>4. International transfer</h2>
+    <p>GitHub (United States) and Web3Forms (India, with AWS infrastructure) may process data outside Brazil, under the safeguards described in their own policies.</p>
+
+    <h2>5. Your rights</h2>
+    <p>Under the Brazilian General Data Protection Law (<a href="{{ lgpd }}" target="_blank" rel="noopener noreferrer">LGPD</a>, art. 18), you may request confirmation of processing, access, correction, deletion of data, information about sharing, and withdraw your consent. To do so, use the <a href="#contato">contact form</a>. You may also file a complaint with the Brazilian Data Protection Authority (<a href="{{ anpd }}" target="_blank" rel="noopener noreferrer">ANPD</a>).</p>
+
+    <h2>6. Security</h2>
+    <p>The whole site is served over HTTPS and the form is encrypted in transit. Before each publication, automated checks prevent files containing personal data (such as ID numbers, student enrollment numbers or student emails) from being published.</p>
+
+    <h2>7. Changes</h2>
+    <p>This policy may be updated when the site changes. The date of the latest version is shown at the top.</p>
+{% elif lang == 'es' %}
+    <div class="ementa"><span class="pub-tipo">Resumen</span>
+      <p>Este sitio no usa cookies ni herramientas de análisis de audiencia y no rastrea a los visitantes. Los datos personales solo se tratan si usted envía un mensaje mediante el formulario de contacto.</p></div>
+
+    <h2>1. Responsable</h2>
+    <p>Este sitio es la página académica personal del Prof. Alan Rocha (Alan Marques da Rocha), profesor de la Universidad Federal de Ceará (UFC) – Campus de Russas, responsable del tratamiento descrito aquí. No es un sistema oficial de la UFC: los asuntos académicos formales (notas, asistencia, matrícula, documentos) deben tratarse por los canales institucionales, como el SIGAA.</p>
+
+    <h2>2. Navegación</h2>
+    <ul>
+      <li>El sitio está alojado en GitHub Pages (GitHub, Inc., Estados Unidos). Según GitHub, <a href="{{ ghp }}" target="_blank" rel="noopener noreferrer">la dirección IP de los visitantes se registra y almacena por motivos de seguridad</a>. El profesor no tiene acceso a esos registros. Vea la <a href="{{ gh }}" target="_blank" rel="noopener noreferrer">Declaración de Privacidad de GitHub</a>.</li>
+      <li>El sitio no usa cookies, analítica, publicidad ni píxeles de seguimiento. Las fuentes, íconos e imágenes se sirven desde el propio sitio; no se contacta a terceros durante la navegación.</li>
+      <li>Su preferencia de tema claro/oscuro se guarda solo en su navegador (<code>localStorage</code>) y nunca se envía a nadie. Puede eliminarla borrando los datos de este sitio en el navegador.</li>
+      <li>Los enlaces externos (Lattes, ORCID, GitHub, DOI y editoriales) llevan a sitios con sus propias políticas de privacidad.</li>
+    </ul>
+
+    <h2>3. Formulario de contacto</h2>
+    <ul>
+      <li><strong>Datos recogidos:</strong> nombre, correo electrónico, asunto y mensaje — solo lo que usted escribe.</li>
+      <li><strong>Finalidad:</strong> leer y responder su mensaje. Su correo no se usa para otro fin, no se comparte ni se agrega a listas.</li>
+      <li><strong>Base legal:</strong> su consentimiento, manifestado al enviar el mensaje (LGPD, art. 7, I).</li>
+      <li><strong>Quién lo recibe:</strong> el mensaje es entregado por <a href="{{ w3f }}" target="_blank" rel="noopener noreferrer">Web3Forms</a>, que lo reenvía al correo institucional del profesor. Según su política, Web3Forms opera desde la India con infraestructura de Amazon Web Services, conserva los envíos hasta por tres años y comparte la dirección IP y el correo del remitente con servicios antispam.</li>
+      <li><strong>Conservación:</strong> en el buzón del profesor, los mensajes se conservan durante el tiempo necesario para responder y dar seguimiento al asunto.</li>
+      <li><strong>No envíe</strong> contraseñas, números de identificación (CPF, RG), notas, datos de salud ni documentos confidenciales por el formulario.</li>
+    </ul>
+
+    <h2>4. Transferencia internacional</h2>
+    <p>GitHub (Estados Unidos) y Web3Forms (India, con infraestructura de AWS) pueden tratar datos fuera de Brasil, con las salvaguardas descritas en sus propias políticas.</p>
+
+    <h2>5. Sus derechos</h2>
+    <p>Según la Ley General de Protección de Datos de Brasil (<a href="{{ lgpd }}" target="_blank" rel="noopener noreferrer">LGPD</a>, art. 18), usted puede solicitar confirmación del tratamiento, acceso, corrección, eliminación de datos, información sobre el intercambio y revocar su consentimiento. Para ello, use el <a href="#contato">formulario de contacto</a>. También puede presentar un reclamo ante la Autoridad Nacional de Protección de Datos (<a href="{{ anpd }}" target="_blank" rel="noopener noreferrer">ANPD</a>).</p>
+
+    <h2>6. Seguridad</h2>
+    <p>Todo el sitio se sirve por HTTPS y el formulario está cifrado en tránsito. Antes de cada publicación, verificaciones automáticas impiden que se publiquen archivos con datos personales (como números de identificación, matrícula o correos de estudiantes).</p>
+
+    <h2>7. Cambios</h2>
+    <p>Esta política puede actualizarse cuando el sitio cambie. La fecha de la versión vigente aparece al inicio.</p>
+{% else %}
+    <div class="ementa"><span class="pub-tipo">Resumo</span>
+      <p>Este site não usa cookies nem ferramentas de análise de audiência e não rastreia visitantes. Dados pessoais só são tratados se você enviar uma mensagem pelo formulário de contato.</p></div>
+
+    <h2>1. Responsável</h2>
+    <p>Este site é a página acadêmica pessoal do Prof. Alan Rocha (Alan Marques da Rocha), professor da Universidade Federal do Ceará (UFC) – Campus de Russas, responsável pelo tratamento descrito aqui. Não é um sistema oficial da UFC: assuntos acadêmicos formais (notas, frequência, matrícula, documentos) devem ser tratados pelos canais institucionais, como o SIGAA.</p>
+
+    <h2>2. Navegação</h2>
+    <ul>
+      <li>O site é hospedado no GitHub Pages (GitHub, Inc., Estados Unidos). Segundo o GitHub, <a href="{{ ghp }}" target="_blank" rel="noopener noreferrer">o endereço IP dos visitantes é registrado e armazenado por motivos de segurança</a>. O professor não tem acesso a esses registros. Veja a <a href="{{ gh }}" target="_blank" rel="noopener noreferrer">Declaração de Privacidade do GitHub</a>.</li>
+      <li>O site não usa cookies, ferramentas de análise, publicidade nem pixels de rastreamento. Fontes, ícones e imagens são servidos pelo próprio site; nenhum terceiro é contatado enquanto você navega.</li>
+      <li>A sua escolha de tema claro/escuro fica salva apenas no seu navegador (<code>localStorage</code>) e nunca é enviada a ninguém. Você pode apagá-la limpando os dados deste site no navegador.</li>
+      <li>Os links externos (Lattes, ORCID, GitHub, DOI e editoras) levam a sites com políticas de privacidade próprias.</li>
+    </ul>
+
+    <h2>3. Formulário de contato</h2>
+    <ul>
+      <li><strong>Dados coletados:</strong> nome, e-mail, assunto e mensagem — apenas o que você digitar.</li>
+      <li><strong>Finalidade:</strong> ler e responder à sua mensagem. O seu e-mail não é usado para outra finalidade, compartilhado nem incluído em listas.</li>
+      <li><strong>Base legal:</strong> o seu consentimento, manifestado ao enviar a mensagem (LGPD, art. 7º, I).</li>
+      <li><strong>Quem recebe:</strong> a mensagem é entregue pelo serviço <a href="{{ w3f }}" target="_blank" rel="noopener noreferrer">Web3Forms</a>, que a encaminha ao e-mail institucional do professor. Segundo a política do serviço, o Web3Forms opera a partir da Índia, com infraestrutura da Amazon Web Services, guarda as mensagens por até três anos e compartilha o endereço IP e o e-mail do remetente com serviços antispam.</li>
+      <li><strong>Guarda:</strong> na caixa de e-mail do professor, as mensagens ficam pelo tempo necessário para responder e acompanhar o assunto.</li>
+      <li><strong>Não envie</strong> senhas, números de documentos (CPF, RG), notas, dados de saúde ou documentos sigilosos pelo formulário.</li>
+    </ul>
+
+    <h2>4. Transferência internacional</h2>
+    <p>O GitHub (Estados Unidos) e o Web3Forms (Índia, com infraestrutura da AWS) podem tratar dados fora do Brasil, com as salvaguardas descritas em suas próprias políticas.</p>
+
+    <h2>5. Seus direitos</h2>
+    <p>Pela Lei Geral de Proteção de Dados (<a href="{{ lgpd }}" target="_blank" rel="noopener noreferrer">LGPD</a>, art. 18), você pode pedir a confirmação do tratamento, o acesso, a correção e a eliminação dos dados, informações sobre o compartilhamento e revogar o seu consentimento. Para isso, use o <a href="#contato">formulário de contato</a>. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (<a href="{{ anpd }}" target="_blank" rel="noopener noreferrer">ANPD</a>).</p>
+
+    <h2>6. Segurança</h2>
+    <p>Todo o site é servido por HTTPS e o formulário é criptografado durante o envio. Antes de cada publicação, verificações automáticas impedem que arquivos com dados pessoais (como CPF, número de matrícula ou e-mails de estudantes) sejam publicados.</p>
+
+    <h2>7. Alterações</h2>
+    <p>Esta política pode ser atualizada quando o site mudar. A data da versão vigente aparece no topo.</p>
+{% endif %}
+  </div>
+</div>
+{% endblock %}

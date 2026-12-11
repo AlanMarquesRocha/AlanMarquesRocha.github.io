@@ -70,7 +70,7 @@
         <p class="sobretitulo">{{ _('contato_sobre') }}</p>
         <h2 id="contato-titulo">{{ _('contato_titulo') }}</h2>
         <p>{{ _('contato_sub') }}</p>
-        <p class="nota">{{ _('contato_privacidade') }}</p>
+        <p class="nota">{{ _('contato_privacidade') }} <a href="{{ pag }}privacidade/index.html">{{ _('privacidade') }}</a>.</p>
       </div>
       <form class="contato-form" data-contato action="{{ contato.servico }}" method="POST" novalidate>
         <input type="hidden" name="access_key" value="{{ contato.chave }}">
@@ -119,6 +119,7 @@
           {% if links.orcid %}<a href="{{ links.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
           {% if links.scholar %}<a href="{{ links.scholar }}" target="_blank" rel="noopener">{{ _('scholar') }}</a>{% endif %}
           <a href="{{ github }}" target="_blank" rel="noopener">{{ _('repositorio') }}</a>
+          <a href="{{ pag }}privacidade/index.html">{{ _('privacidade') }}</a>
         </p>
         <p class="rodape-nota">{{ _('licenca_antes') }} <a href="{{ github }}/blob/{{ ramo }}/LICENSE" target="_blank" rel="noopener">{{ _('licenca') }}</a>. {{ _('pagina_atualizada') }} {{ data(hoje) }}.</p>
       </div>

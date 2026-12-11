@@ -26,7 +26,7 @@
       {% if p.ferramentas %}
       <section class="caixa">
         <h2>{{ _('ferramentas') }}</h2>
-        <ul class="tags">{% for f in p.ferramentas %}<li>{{ f }}</li>{% endfor %}</ul>
+        <div class="ferramentas ferramentas-grandes">{% for f in ordenar_ferramentas(p.ferramentas) %}{{ ferramenta(f, true) }}{% endfor %}</div>
       </section>
       {% endif %}
       {% if p.areas %}

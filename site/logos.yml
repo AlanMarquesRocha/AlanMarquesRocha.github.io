@@ -1,0 +1,11 @@
+# Logos das ferramentas exibidas nos projetos (ícones do Simple Icons, licença CC0, versão 16.40.0).
+# nome da ferramenta (como aparece em "ferramentas:" do projeto) -> arquivo em site/static/logos/ e cor da marca.
+# Ferramentas que não estão aqui aparecem como texto.
+Python: {arquivo: python.svg, cor: "#3776AB"}
+PyTorch: {arquivo: pytorch.svg, cor: "#EE4C2C"}
+scikit-learn: {arquivo: scikitlearn.svg, cor: "#F7931E"}
+pandas: {arquivo: pandas.svg, cor: "#150458"}
+NumPy: {arquivo: numpy.svg, cor: "#013243"}
+SciPy: {arquivo: scipy.svg, cor: "#8CAAE6"}
+pytest: {arquivo: pytest.svg, cor: "#0A9EDC"}
+OpenCV: {arquivo: opencv.svg, cor: "#5C3EE8"}

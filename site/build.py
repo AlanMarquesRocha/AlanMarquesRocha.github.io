@@ -61,6 +61,37 @@ TIPOS_PUB = ["artigo", "aceito", "evento", "livro", "capitulo", "software"]
 IDIOMAS = [("pt", "", "pt-BR"), ("en", "en/", "en-US"), ("es", "es/", "es")]
 
 
+def carregar_logos() -> dict:
+    """Ícones das ferramentas (site/logos.yml), já prontos para entrar no HTML."""
+    arq = SITE / "logos.yml"
+    if not arq.exists():
+        return {}
+    logos = {}
+    for nome, dados in (yaml.safe_load(arq.read_text(encoding="utf-8")) or {}).items():
+        svg = (SITE / "static" / "logos" / dados["arquivo"]).read_text(encoding="utf-8")
+        svg = re.sub(r"<title>.*?</title>", "", svg)
+        svg = svg.replace("<svg ", f'<svg aria-hidden="true" focusable="false" fill="{dados["cor"]}" ', 1)
+        svg = re.sub(r'\s(role)="[^"]*"', "", svg)
+        logos[nome.lower()] = svg
+    return logos
+
+
+def ferramentas_html(logos: dict):
+    """ferramenta(nome, foco) -> logo com o nome ao passar o mouse, ou o nome em texto."""
+    def ferramenta(nome, foco=False):
+        svg = logos.get(str(nome).lower())
+        if not svg:
+            return Markup(f'<span class="pilula ferramenta-texto">{html.escape(str(nome))}</span>')
+        tab = ' tabindex="0"' if foco else ""
+        return Markup(f'<span class="ferramenta-logo" role="img" aria-label="{html.escape(str(nome))}" '
+                      f'data-nome="{html.escape(str(nome))}"{tab}>{svg}</span>')
+
+    def ordenar(nomes):
+        """Ferramentas com logo primeiro, mantendo a ordem original dentro de cada grupo."""
+        return sorted(nomes or [], key=lambda n: str(n).lower() not in logos)
+    return ferramenta, ordenar
+
+
 def localizador(codigo: str, tr: "Tradutor"):
     """Texto no idioma da página para os dados dos projetos.
 
@@ -807,6 +838,7 @@ class Construtor:
         for proj in self.codigos:
             self.zipar(proj)
         self.tradutores = []
+        ferramenta, ordenar_ferramentas = ferramentas_html(carregar_logos())
 
         for codigo, prefixo, lang_html in IDIOMAS:
             tr = Tradutor(codigo, lang_html)
@@ -824,7 +856,8 @@ class Construtor:
                          hoje=date.today().isoformat(), ano=date.today().year,
                          t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
                          md=lambda texto, base, tr=tr: self.inline(texto, base, tr),
-                         loc=localizador(codigo, tr))
+                         loc=localizador(codigo, tr),
+                         ferramenta=ferramenta, ordenar_ferramentas=ordenar_ferramentas)
 
             def pagina(destino: str, template: str, prefixo=prefixo, comum=comum, **ctx):
                 caminho = prefixo + destino

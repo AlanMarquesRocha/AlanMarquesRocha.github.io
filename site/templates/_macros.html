@@ -54,7 +54,7 @@
 </article>
 {% endmacro %}
 
-{% macro cartao_projeto(p, pag, raiz, _, loc) %}
+{% macro cartao_projeto(p, pag, raiz, _, loc, ferramenta, ordenar_ferramentas) %}
 <a class="cartao-projeto" href="{{ pag }}projetos/{{ p.slug }}/index.html">
   {% if p.capa %}{% set capa = loc(p, 'capa') %}<span class="cartao-projeto-capa{{ ' capa-diagrama' if capa.endswith('.svg') else '' }}"><img src="{{ raiz }}projetos/{{ p.slug }}/{{ capa }}" alt="" loading="lazy"></span>{% endif %}
   <span class="cartao-projeto-corpo">
@@ -64,7 +64,7 @@
     </span>
     <strong class="cartao-projeto-titulo">{{ loc(p, 'nome') }}</strong>
     {% if p.resumo %}<span class="cartao-resumo">{{ loc(p, 'resumo') | truncate(190, end="…") }}</span>{% endif %}
-    {% if p.ferramentas %}<span class="cartao-rodape">{% for f in p.ferramentas[:4] %}<span class="pilula">{{ f }}</span>{% endfor %}{% if p.ferramentas | length > 4 %}<span class="pilula pilula-suave">+{{ p.ferramentas | length - 4 }}</span>{% endif %}</span>{% endif %}
+    {% if p.ferramentas %}{% set fs = ordenar_ferramentas(p.ferramentas) %}<span class="cartao-rodape ferramentas">{% for f in fs[:6] %}{{ ferramenta(f) }}{% endfor %}{% if fs | length > 6 %}<span class="pilula pilula-suave">+{{ fs | length - 6 }}</span>{% endif %}</span>{% endif %}
   </span>
 </a>
 {% endmacro %}

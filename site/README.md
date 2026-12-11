@@ -55,6 +55,11 @@ Cada projeto da aba "Projetos" tem uma pasta em `site/projetos/<nome>/` com:
   com versões `_en` e `_es` dos textos;
 - as imagens (capa e figuras). Só imagens saem dessa pasta para o site; o `projeto.yml` não é publicado.
 
+As ferramentas listadas em `ferramentas:` aparecem como logos quando houver ícone em `site/logos.yml`
+(ícones do [Simple Icons](https://simpleicons.org), licença CC0, guardados em `site/static/logos/`);
+as demais aparecem como texto. Para incluir um logo, baixe o `.svg` do Simple Icons para essa pasta e
+acrescente o nome, o arquivo e a cor da marca em `site/logos.yml`.
+
 Os repositórios dos projetos são privados: nenhum código ou resultado deles vai para o site.
 Quando o projeto terminar, mude `situacao` para `concluido` e ele sai da aba.
 

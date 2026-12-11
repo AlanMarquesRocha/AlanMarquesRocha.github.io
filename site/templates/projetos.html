@@ -11,7 +11,7 @@
   {% if andamento %}
   <div class="grade-cartoes grade-projetos-cartoes">
     {% for p in andamento %}
-      {% if p.slug %}{{ m.cartao_projeto(p, pag, raiz, _, loc) }}
+      {% if p.slug %}{{ m.cartao_projeto(p, pag, raiz, _, loc, ferramenta, ordenar_ferramentas) }}
       {% else %}{{ m.atividade(p, _, t, lang, _('natureza_' ~ ((p.tipo or p.natureza or 'outra') | replace(' ', '_')))) }}{% endif %}
     {% endfor %}
   </div>

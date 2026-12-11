@@ -13,7 +13,7 @@ Actions verifica, gera e publica o site.
 | Início, Disciplinas | tabelas **Semestre AAAA.S** do `README.md` principal |
 | Página de cada disciplina | `README.md` da pasta da disciplina (ficha e tabelas de aulas, listas, projetos); pastas sem tabela são listadas pelos nomes dos arquivos |
 | Códigos | pastas com código (`.py`, `.ipynb`, ...) dentro das disciplinas, com o README de cada projeto e um `.zip` para download |
-| Sobre, Publicações | `site/dados/lattes.json`, gerado do Currículo Lattes |
+| Sobre, Projetos, Publicações | `site/dados/lattes.json`, gerado do Currículo Lattes (projetos extras podem ser cadastrados em `projetos:` no `site/config.yml`) |
 | Textos e links fixos | `site/config.yml` |
 | Traduções (inglês e espanhol) | `site/i18n/` |
 

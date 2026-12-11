@@ -748,12 +748,23 @@ class Construtor:
 
         semestres = sorted(self.ofertas, reverse=True)
         atual = cfg.get("semestre_atual") or (semestres[-1] if semestres else "")
+
+        # projetos: os do Lattes + os cadastrados em config.yml
+        projetos = [dict(p, origem="lattes") for p in (self.lattes or {}).get("projetos", [])]
+        projetos += [dict(p, origem="config") for p in (cfg.get("projetos") or [])]
+        for p in projetos:
+            p["em_andamento"] = "andamento" in str(p.get("situacao", "")).lower() or \
+                (not p.get("fim") and "conclu" not in str(p.get("situacao", "")).lower())
+        andamento = sorted([p for p in projetos if p["em_andamento"]], key=lambda p: -(p.get("inicio") or 0))
+        concluidos = sorted([p for p in projetos if not p["em_andamento"]],
+                            key=lambda p: (-(p.get("fim") or 0), -(p.get("inicio") or 0)))
         totais = {
             "disciplinas": len({d.codigo for d in self.disciplinas.values()}),
             "aulas": sum(d.n_aulas for d in self.disciplinas.values()),
             "listas": sum(d.n_listas for d in self.disciplinas.values()),
             "codigos": len(self.codigos),
             "publicacoes": pubs.get("total", 0),
+            "projetos": len(andamento),
         }
         for proj in self.codigos:
             self.zipar(proj)
@@ -764,7 +775,7 @@ class Construtor:
             self.tradutores.append(tr)
             comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
                          pubs=pubs, github=self.url_github, ramo=self.ramo,
-                         tem_publicacoes=bool(pubs.get("total")),
+                         tem_publicacoes=bool(pubs.get("total")), tem_projetos=bool(projetos),
                          hoje=date.today().isoformat(), ano=date.today().year,
                          t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
                          md=lambda texto, base, tr=tr: self.inline(texto, base, tr))
@@ -786,7 +797,7 @@ class Construtor:
 
             pagina("index.html", "inicio.html", secao="inicio", ofertas=self.ofertas, semestres=semestres,
                    atual=atual, totais=totais, bio=paragrafos_bio,
-                   codigos=self.codigos, recentes=pubs.get("itens", [])[:5])
+                   codigos=self.codigos, carrossel=pubs.get("itens", []), andamento=andamento)
             pagina("sobre/index.html", "sobre.html", secao="sobre", bio=paragrafos_bio, totais=totais)
             pagina("disciplinas/index.html", "disciplinas.html", secao="disciplinas",
                    ofertas=self.ofertas, semestres=semestres, atual=atual)
@@ -794,6 +805,9 @@ class Construtor:
                 ofertada_em = [s for s, ofs in self.ofertas.items() for o in ofs if o.disciplina is d]
                 pagina(d.url + "index.html", "disciplina.html", secao="disciplinas", d=d,
                        ofertada_em=sorted(ofertada_em))
+            if projetos:
+                pagina("projetos/index.html", "projetos.html", secao="projetos",
+                       andamento=andamento, concluidos=concluidos)
             pagina("codigos/index.html", "codigos.html", secao="codigos", codigos=self.codigos)
             for proj in self.codigos:
                 pagina(f"codigos/{proj.slug}/index.html", "codigo.html", secao="codigos", p=proj)

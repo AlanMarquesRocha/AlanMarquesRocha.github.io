@@ -11,8 +11,8 @@
     {% endif %}
     <div>
       <p class="sobretitulo">{{ _('sobre_professor') }}</p>
-      <h1>{{ prof.nome }}</h1>
-      <p class="pagina-sub">{{ t(prof.cargo) }} · {{ t(prof.instituicao) }}</p>
+      <h1>{{ prof.nome_curto }}</h1>
+      <p class="pagina-sub">{% if prof.cargo %}{{ t(prof.cargo) }} · {% endif %}{{ t(prof.instituicao) }}</p>
       <p class="sobre-links">
         {% if links.lattes %}<a class="botao botao-p" href="{{ links.lattes }}" target="_blank" rel="noopener">{{ _('lattes') }}</a>{% endif %}
         {% if links.orcid %}<a class="botao botao-p" href="{{ links.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
@@ -50,20 +50,6 @@
       </section>
       {% endif %}
 
-      {% if lattes and lattes.projetos %}
-      <section>
-        <h2>{{ _('projetos_pesquisa') }}</h2>
-        <ul class="lista-projetos">
-          {% for p in lattes.projetos[:8] %}
-          <li>
-            <strong>{{ p.nome }}</strong>
-            <span class="lt-obs">{{ m.periodo(p.inicio, p.fim, _) }}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</span>
-            {% if p.descricao %}<details><summary>{{ _('descricao') }}</summary><p lang="pt-BR">{{ p.descricao }}</p></details>{% endif %}
-          </li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endif %}
     </div>
 
     <aside class="sobre-lateral">
@@ -87,6 +73,7 @@
         <h2>{{ _('no_site') }}</h2>
         <ul class="lista-simples">
           <li><a href="{{ pag }}disciplinas/index.html">{{ _('x_disciplinas', n=totais.disciplinas) }}</a></li>
+          {% if tem_projetos %}<li><a href="{{ pag }}projetos/index.html">{{ _('x_projetos', n=totais.projetos) }}</a></li>{% endif %}
           <li><a href="{{ pag }}codigos/index.html">{{ _('x_projetos_codigo', n=totais.codigos) }}</a></li>
           {% if tem_publicacoes %}<li><a href="{{ pag }}publicacoes/index.html">{{ _('x_publicacoes', n=totais.publicacoes) }}</a></li>{% endif %}
         </ul>

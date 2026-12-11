@@ -2,10 +2,11 @@
 {% import "_macros.html" as m %}
 {% block conteudo %}
 <section class="heroi">
+  <canvas class="heroi-rede" aria-hidden="true"></canvas>
   <div class="heroi-int">
     <div class="heroi-txt">
-      <p class="sobretitulo">{{ t(prof.cargo) }} · {{ t(prof.instituicao) }}</p>
-      <h1>{{ prof.nome }}</h1>
+      <p class="sobretitulo">{% if prof.cargo %}{{ t(prof.cargo) }} · {% endif %}{{ t(prof.instituicao) }}</p>
+      <h1>{{ prof.nome_curto }}</h1>
       {% if bio %}
         <p class="heroi-lead">{{ t(bio[0]) | truncate(320, killwords=False, end="…") }}</p>
       {% else %}
@@ -67,15 +68,56 @@
 </section>
 {% endif %}
 
-{% if recentes %}
+{% if andamento %}
 <section class="bloco">
   <div class="bloco-cab">
-    <h2>{{ _('publicacoes_recentes') }}</h2>
+    <h2>{{ _('projetos_titulo') }}</h2>
+    <a class="ver-todos" href="{{ pag }}projetos/index.html">{{ _('ver_todos') }}</a>
+  </div>
+  <div class="grade-codigos">
+    {% for p in andamento[:3] %}
+    <a class="cartao-cod-proj" href="{{ pag }}projetos/index.html">
+      <span class="cartao-cod">{{ m.periodo(p.inicio, p.fim, _) }}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</span>
+      <strong>{{ p.nome }}</strong>
+      {% if p.descricao %}<span class="cartao-resumo">{{ t(p.descricao) | truncate(170, end="…") }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if carrossel %}
+<section class="bloco">
+  <div class="bloco-cab">
+    <h2>{{ _('nav_publicacoes') }}</h2>
     <a class="ver-todos" href="{{ pag }}publicacoes/index.html">{{ _('ver_todas') }}</a>
   </div>
-  <ol class="pubs">
-    {% for p in recentes %}{{ m.publicacao(p, _) }}{% endfor %}
-  </ol>
+  <div class="carrossel" data-carrossel data-contador="{{ _('contador') }}"
+       role="region" aria-roledescription="{{ _('carrossel') }}" aria-label="{{ _('nav_publicacoes') }}">
+    <div class="carrossel-trilho" tabindex="0">
+      {% for p in carrossel %}
+      <article class="slide" role="group" aria-roledescription="slide" aria-label="{{ _('contador', i=loop.index, n=carrossel | length) }}">
+        <span class="pub-tipo">{{ _('tipo_' ~ p.tipo) }}{% if p.ano %} · {{ p.ano }}{% endif %}</span>
+        <h3 class="slide-titulo">
+          {% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
+          {% elif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
+          {% else %}{{ p.titulo }}{% endif %}
+        </h3>
+        <p class="slide-autores">{% for a in p.autores %}{% if a.eu %}<strong>{{ a.nome }}</strong>{% else %}{{ a.nome }}{% endif %}{{ "; " if not loop.last }}{% endfor %}</p>
+        {% if p.veiculo %}<p class="slide-veiculo"><em>{{ p.veiculo }}</em></p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="carrossel-controles">
+      <button type="button" class="carrossel-btn" data-anterior aria-label="{{ _('anterior') }}" title="{{ _('anterior') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      </button>
+      <span class="carrossel-contador" aria-live="polite">{{ _('contador', i=1, n=carrossel | length) }}</span>
+      <button type="button" class="carrossel-btn" data-proximo aria-label="{{ _('proxima') }}" title="{{ _('proxima') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg>
+      </button>
+    </div>
+  </div>
 </section>
 {% endif %}
 {% endblock %}

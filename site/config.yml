@@ -14,7 +14,8 @@ site:
 professor:
   nome: "Alan Marques da Rocha"
   nome_curto: "Prof. Alan Rocha"
-  cargo: "Professor Assistente"
+  # Cargo exibido junto da instituição (vazio = não aparece).
+  cargo: ""
   instituicao: "Universidade Federal do Ceará — Campus de Russas"
   # Foto opcional: coloque o arquivo em site/static/ e informe o nome (ex.: foto.jpg).
   foto: "foto.jpg"
@@ -46,6 +47,17 @@ lattes_ajustes:
     - instituicao: "Universidade Federal do Ceará"
       de: "Professor Substituto"
       para: "Professor Assistente"
+
+# Projetos que não estão no Lattes (opcional). Aparecem na aba "Projetos" junto com os do Lattes.
+# Exemplo:
+#   - nome: "Nome do projeto"
+#     descricao: "O que o projeto faz."
+#     inicio: 2026
+#     situacao: "em andamento"     # ou "concluido"
+#     natureza: "pesquisa"         # pesquisa, extensao, ensino, desenvolvimento
+#     instituicao: "Universidade Federal do Ceará"
+#     link: "https://..."
+projetos: []
 
 # Endereços antigos do site: cada página ganha ali um redirecionamento para o endereço atual.
 redirecionar_de:

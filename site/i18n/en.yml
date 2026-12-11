@@ -121,6 +121,25 @@ ui:
   nao_encontrada_texto: "The address may have changed. Materials are organized by semester under"
   voltar_inicio: "Back to home"
 
+  # projetos e carrossel
+  nav_projetos: "Projects"
+  x_projetos: "{n} ongoing projects"
+  projetos_titulo: "Ongoing projects"
+  projetos_sub: "Research and outreach projects I currently take part in, based on the Lattes CV."
+  projetos_concluidos: "Completed projects"
+  sem_projetos: "No ongoing projects at the moment."
+  descricao_curta: "Description"
+  texto_original: "Descriptions in the original language."
+  natureza_pesquisa: "Research"
+  natureza_extensao: "Outreach"
+  natureza_ensino: "Teaching"
+  natureza_desenvolvimento: "Development"
+  natureza_outra: "Project"
+  carrossel: "carousel"
+  contador: "{i} of {n}"
+  anterior: "Previous publication"
+  proxima: "Next publication"
+
 conteudo:
   # professor e instituição
   "Alan Marques da Rocha": "Alan Marques da Rocha"
@@ -233,6 +252,9 @@ conteudo:
   "Visualizador do Algoritmo A*": "A* Algorithm Visualizer"
   "Código-base do Projeto Prático 01 (PP01) da disciplina RUS0086 · Inteligência Artificial (2026.2).": "Starter code for Hands-on Project 01 (PP01) of RUS0086 · Artificial Intelligence (2026.2)."
   "Projeto em Python + Pygame que mostra, passo a passo, como o A* encontra o menor caminho numa grade.": "Python + Pygame project that shows, step by step, how A* finds the shortest path on a grid."
+
+  # projetos (Lattes)
+  "O grupo realiza pesquisas na área de engenharia biomédica, bem como discute e desenvolve novas tecnologias e métodos computacionais utilizando processamento de sinais, visão computacional e ciência de dados. O grupo é aberto e mantém contínua conversa e negociação para a criação e fortalecimento de parcerias em PDI nacionais e internacionais, acadêmicas e empresariais. O grupo é composto por alunos de graduação, mestrado, doutorado, pesquisadores em pós-doutorado, além de pesquisadores e colaboradores externos. O grupo é liderado pelo Prof. Dr. Victor Hugo e Prof. Dr. Paulo Cortez": "The group conducts research in biomedical engineering and discusses and develops new technologies and computational methods using signal processing, computer vision and data science. The group is open and maintains ongoing dialogue and negotiation to create and strengthen national and international R&D&I partnerships, both academic and industrial. It is made up of undergraduate, master's and doctoral students, postdoctoral researchers, and external researchers and collaborators. The group is led by Prof. Dr. Victor Hugo and Prof. Dr. Paulo Cortez."
 
 padroes:
   - { de: '^Aula (\d+)$', para: 'Lecture \1' }

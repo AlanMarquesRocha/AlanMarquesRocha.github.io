@@ -121,6 +121,25 @@ ui:
   nao_encontrada_texto: "La dirección puede haber cambiado. Los materiales están organizados por semestre en"
   voltar_inicio: "Volver al inicio"
 
+  # projetos e carrossel
+  nav_projetos: "Proyectos"
+  x_projetos: "{n} proyectos en curso"
+  projetos_titulo: "Proyectos en curso"
+  projetos_sub: "Proyectos de investigación y extensión en los que participo actualmente, según el Currículo Lattes."
+  projetos_concluidos: "Proyectos concluidos"
+  sem_projetos: "No hay proyectos en curso en este momento."
+  descricao_curta: "Descripción"
+  texto_original: "Descripciones en el idioma original."
+  natureza_pesquisa: "Investigación"
+  natureza_extensao: "Extensión"
+  natureza_ensino: "Docencia"
+  natureza_desenvolvimento: "Desarrollo"
+  natureza_outra: "Proyecto"
+  carrossel: "carrusel"
+  contador: "{i} de {n}"
+  anterior: "Publicación anterior"
+  proxima: "Publicación siguiente"
+
 conteudo:
   # profesor e institución
   "Alan Marques da Rocha": "Alan Marques da Rocha"
@@ -232,6 +251,9 @@ conteudo:
   "Visualizador do Algoritmo A*": "Visualizador del Algoritmo A*"
   "Código-base do Projeto Prático 01 (PP01) da disciplina RUS0086 · Inteligência Artificial (2026.2).": "Código base del Proyecto Práctico 01 (PP01) de la asignatura RUS0086 · Inteligencia Artificial (2026.2)."
   "Projeto em Python + Pygame que mostra, passo a passo, como o A* encontra o menor caminho numa grade.": "Proyecto en Python + Pygame que muestra, paso a paso, cómo A* encuentra el camino más corto en una cuadrícula."
+
+  # projetos (Lattes)
+  "O grupo realiza pesquisas na área de engenharia biomédica, bem como discute e desenvolve novas tecnologias e métodos computacionais utilizando processamento de sinais, visão computacional e ciência de dados. O grupo é aberto e mantém contínua conversa e negociação para a criação e fortalecimento de parcerias em PDI nacionais e internacionais, acadêmicas e empresariais. O grupo é composto por alunos de graduação, mestrado, doutorado, pesquisadores em pós-doutorado, além de pesquisadores e colaboradores externos. O grupo é liderado pelo Prof. Dr. Victor Hugo e Prof. Dr. Paulo Cortez": "El grupo realiza investigaciones en el área de ingeniería biomédica y discute y desarrolla nuevas tecnologías y métodos computacionales utilizando procesamiento de señales, visión por computadora y ciencia de datos. El grupo es abierto y mantiene un diálogo y una negociación continuos para crear y fortalecer alianzas de I+D+i nacionales e internacionales, académicas y empresariales. Está compuesto por estudiantes de grado, maestría y doctorado, investigadores posdoctorales, además de investigadores y colaboradores externos. El grupo está liderado por el Prof. Dr. Victor Hugo y el Prof. Dr. Paulo Cortez."
 
 padroes:
   - { de: '^Aula (\d+)$', para: 'Clase \1' }

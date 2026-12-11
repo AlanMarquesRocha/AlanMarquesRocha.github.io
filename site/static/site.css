@@ -629,6 +629,10 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .zoom-barra button:disabled { opacity: .35; cursor: default; }
 .zoom-barra svg { width: 18px; height: 18px; fill: currentColor; }
 .zoom-barra .zoom-valor { font-size: .68rem; font-weight: 700; letter-spacing: .01em; color: var(--ouro); height: 22px; }
-/* em celulares o zoom é feito com os dedos; a barra não aparece para não cobrir o conteúdo */
-@media (max-width: 700px) { .zoom-barra { display: none !important; } }
+/* em celulares e tablets a barra fica um pouco mais compacta para cobrir menos o conteúdo */
+@media (max-width: 700px) {
+  .zoom-barra { padding: 4px 3px; border-radius: 10px 0 0 10px; opacity: .92; }
+  .zoom-barra button { width: 30px; height: 30px; }
+  .zoom-barra .zoom-valor { height: 20px; font-size: .62rem; }
+}
 @media print { .zoom-barra { display: none !important; } }

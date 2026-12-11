@@ -85,6 +85,10 @@ class _Links(HTMLParser):
 
 
 def checar_links(pasta: Path, base: str = "") -> int:
+    host = ""
+    m = re.match(r"(https?://[^/]+)(/.*)?$", base)
+    if m:  # --base https://usuario.github.io/repositorio
+        host, base = m.group(1), (m.group(2) or "").rstrip("/")
     if not pasta.is_dir():
         print(f"ERRO: pasta {pasta} não existe (rode site/build.py antes)")
         return 1
@@ -98,6 +102,8 @@ def checar_links(pasta: Path, base: str = "") -> int:
     total = 0
     for origem, p in paginas.items():
         for link in p.links:
+            if host and link.startswith(host + "/"):
+                link = link[len(host):]  # link absoluto para o próprio site
             partes = urlsplit(link)
             if partes.scheme or link.startswith(("//", "mailto:")):
                 continue

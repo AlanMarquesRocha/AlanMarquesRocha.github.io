@@ -20,6 +20,8 @@ professor:
   foto: "foto.jpg"
   # Texto de apresentação. Vazio = usa o resumo do Lattes.
   bio: ""
+  # Caixa "Atuação profissional" (vínculos do Lattes) na página Sobre.
+  mostrar_atuacao: false
   # E-mail público (opcional). Vazio = não aparece no site.
   email: ""
 

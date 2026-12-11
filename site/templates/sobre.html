@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block titulo %}Sobre · {{ site.titulo }}{% endblock %}
+{% macro periodo(inicio, fim) %}{% if inicio and fim and inicio == fim %}{{ inicio }}{% elif inicio %}{{ inicio }}–{{ fim or "atual" }}{% elif fim %}{{ fim }}{% endif %}{% endmacro %}
 {% block conteudo %}
 <div class="pagina">
   <header class="pagina-cab sobre-cab">
@@ -36,12 +37,12 @@
         <ol class="linha-tempo">
           {% for f in lattes.formacao %}
           <li>
-            <span class="lt-ano">{% if f.inicio %}{{ f.inicio }}{% endif %}{% if f.fim %}–{{ f.fim }}{% elif f.inicio %}–atual{% endif %}</span>
+            <span class="lt-ano">{{ periodo(f.inicio, f.fim) }}</span>
             <div>
               <strong>{{ f.nivel }}{% if f.curso %} em {{ f.curso }}{% endif %}</strong>
               <span class="lt-inst">{{ f.instituicao }}</span>
               {% if f.titulo %}<span class="lt-titulo">{{ f.titulo }}</span>{% endif %}
-              {% if f.orientador %}<span class="lt-obs">Orientação: {{ f.orientador }}</span>{% endif %}
+              {% if f.orientador and f.orientador not in ["-", "—", "–"] %}<span class="lt-obs">Orientação: {{ f.orientador }}</span>{% endif %}
             </div>
           </li>
           {% endfor %}
@@ -56,7 +57,7 @@
           {% for p in lattes.projetos[:8] %}
           <li>
             <strong>{{ p.nome }}</strong>
-            <span class="lt-obs">{{ p.inicio or "" }}{% if p.fim %}–{{ p.fim }}{% else %}–atual{% endif %}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</span>
+            <span class="lt-obs">{{ periodo(p.inicio, p.fim) }}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</span>
             {% if p.descricao %}<details><summary>Descrição</summary><p>{{ p.descricao }}</p></details>{% endif %}
           </li>
           {% endfor %}
@@ -72,12 +73,12 @@
         <ul class="tags">{% for a in lattes.areas %}<li>{{ a }}</li>{% endfor %}</ul>
       </section>
       {% endif %}
-      {% if lattes and lattes.atuacao %}
+      {% if lattes and lattes.atuacao and prof.mostrar_atuacao %}
       <section class="caixa">
         <h2>Atuação profissional</h2>
         <ul class="lista-simples">
           {% for v in lattes.atuacao[:6] %}
-          <li><strong>{{ v.instituicao }}</strong><span>{{ v.cargo or v.vinculo }}{% if v.inicio %} · {{ v.inicio }}–{{ v.fim or "atual" }}{% endif %}</span></li>
+          <li><strong>{{ v.instituicao }}</strong><span>{{ v.cargo if v.cargo and v.cargo != "Livre" else v.vinculo }}{% if v.inicio %} · {{ periodo(v.inicio, v.fim) }}{% endif %}</span></li>
           {% endfor %}
         </ul>
       </section>

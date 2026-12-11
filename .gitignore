@@ -25,9 +25,7 @@ Thumbs.db
 
 # Site gerado (o GitHub Actions gera e publica)
 _site/
-_tema/
 
 # Currículo Lattes bruto (tem dados pessoais; só o lattes.json vai para o git)
 site/dados/*.xml
 site/dados/*.zip
-.previa/

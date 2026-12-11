@@ -25,8 +25,8 @@
 
   --raio: 14px;
   --largura: 1120px;
-  --fonte: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --fonte: "Texto", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: var(--fonte);
   --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -48,6 +48,15 @@
   color-scheme: dark;
 }
 
+/* Segoe UI quando instalada (Windows); nos demais sistemas, Selawik,
+   a versão livre da Microsoft com as mesmas medidas (licença OFL, ver fonts/OFL.txt). */
+@font-face { font-family: "Texto"; font-weight: 400; font-display: swap;
+  src: local("Segoe UI"), local("SegoeUI"), url("fonts/selawik-regular.woff2") format("woff2"); }
+@font-face { font-family: "Texto"; font-weight: 600; font-display: swap;
+  src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"), url("fonts/selawik-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Texto"; font-weight: 700; font-display: swap;
+  src: local("Segoe UI Bold"), local("SegoeUI-Bold"), url("fonts/selawik-bold.woff2") format("woff2"); }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
@@ -61,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; height: auto; }
 code { font-family: var(--mono); font-size: .88em; background: var(--superficie-2); padding: .1em .35em; border-radius: 5px; }
 h1, h2, h3 { line-height: 1.2; color: var(--destaque); }
-h1 { font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3rem); margin: .2em 0 .3em; letter-spacing: -.01em; }
+h1 { font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(2rem, 4.5vw, 2.9rem); margin: .2em 0 .3em; letter-spacing: -.015em; }
 h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 :focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; border-radius: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

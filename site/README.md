@@ -20,27 +20,17 @@ Só os arquivos **versionados no git** entram no site.
 
 ## Pipeline
 
-O visual vem do tema **[al-folio](https://github.com/alshedivat/al-folio)** (MIT), baixado
-numa versão fixa a cada execução: o tema **não** fica guardado neste repositório.
-
 ```
 push na main ──► GitHub Actions (.github/workflows/site.yml)
                   1. checar.py repo    regras de publicação (falha se houver resolução,
                                        protocolo, relação de equipes, notas, planilhas,
                                        ementas ou o XML do Lattes)
-                  2. baixa o al-folio  versão fixada em TEMA_VERSAO
-                  3. alfolio.py        troca o conteúdo de demonstração pelo nosso:
-                                       sobre, publicações (BibTeX), disciplinas, códigos
-                  4. jekyll build      gera _site/
-                  5. checar.py links   falha se houver link interno quebrado
-                  6. deploy            publica no GitHub Pages
+                  2. build.py          gera _site/ (Python + Jinja2, sem Ruby)
+                  3. checar.py links   falha se houver link interno quebrado
+                  4. deploy            publica no GitHub Pages
 ```
 
-Em pull requests o pipeline roda os passos 1 a 5, sem publicar.
-Para trocar a versão do tema, altere `TEMA_VERSAO` no workflow e no `Makefile`, e teste com `make ver`.
-
-`site/build.py` lê os READMEs e o Lattes (usado pelo al-folio) e também gera, sozinho,
-uma versão própria do site sem Ruby (`make simples`).
+Em pull requests o pipeline roda os passos 1 a 3, sem publicar.
 
 ## Atualizar as publicações (Lattes)
 
@@ -59,15 +49,15 @@ O script copia para o JSON apenas resumo, formação, áreas, atuação, projeto
 ## Ver o site no computador
 
 ```bash
-make dependencias   # uma vez (Python); o al-folio precisa também de Ruby 3.3 + bundler
-make ver            # gera e abre em http://localhost:8000/ufc-russas-disciplinas/
+make dependencias   # uma vez
+make ver            # gera e abre em http://localhost:8000
 make checar         # mesmas verificações do GitHub Actions
 ```
 
 ## Personalizar
 
 - **Foto:** coloque `site/static/foto.jpg` e preencha `professor.foto: foto.jpg` em `site/config.yml`.
-- **Cores e textos do tema:** `estilo()` e `TRADUCOES` em `site/alfolio.py`.
 - **Apresentação:** `professor.bio` em `site/config.yml` (vazio = resumo do Lattes).
 - **Semestre em destaque:** `semestre_atual` em `site/config.yml`.
-- **Visual da versão simples:** `site/static/site.css` e `site/templates/`.
+- **Visual:** `site/static/site.css` e `site/templates/`.
+- **Fonte:** Segoe UI quando instalada (Windows); nos demais sistemas, Selawik, a versão livre da Microsoft com as mesmas medidas (`site/static/fonts/`, licença OFL).

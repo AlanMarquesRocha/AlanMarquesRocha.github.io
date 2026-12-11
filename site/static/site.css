@@ -579,7 +579,7 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
   position: absolute; z-index: 0; pointer-events: none;
   width: calc(var(--peca) * 3); height: calc(var(--peca) * 3);
   left: calc(var(--peca) * -1.5);     /* metade do cubo fica para fora da tela, à esquerda */
-  top: 38%; transform: translateY(-50%);
+  top: calc(38% + 1cm); transform: translateY(-50%);   /* 1 cm abaixo da posição anterior */
   perspective: 1800px;
 }
 .cubo {

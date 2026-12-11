@@ -1,0 +1,39 @@
+# Configuração do site (GitHub Pages)
+# ------------------------------------------------------------------
+# O conteúdo das disciplinas vem dos READMEs do repositório e os dados
+# acadêmicos vêm de site/dados/lattes.json (gerado por site/lattes.py).
+# Este arquivo guarda só o que não está em nenhum desses lugares.
+
+site:
+  titulo: "Prof. Alan Rocha"
+  subtitulo: "Materiais de disciplinas · UFC Campus de Russas"
+  descricao: "Página do Prof. Alan Rocha: materiais das disciplinas, códigos e publicações. Universidade Federal do Ceará, Campus de Russas."
+  idioma: pt-BR
+  url: "https://alanmarquesrocha.github.io/ufc-russas-disciplinas/"
+
+professor:
+  nome: "Alan Marques da Rocha"
+  nome_curto: "Prof. Alan Rocha"
+  cargo: "Professor"
+  instituicao: "Universidade Federal do Ceará — Campus de Russas"
+  # Foto opcional: coloque o arquivo em site/static/ e informe o nome (ex.: foto.jpg).
+  foto: ""
+  # Texto de apresentação. Vazio = usa o resumo do Lattes.
+  bio: ""
+  # E-mail público (opcional). Vazio = não aparece no site.
+  email: ""
+
+links:
+  github: "https://github.com/AlanMarquesRocha/ufc-russas-disciplinas"
+  # Vazio = usa o identificador do Lattes / ORCID que vier do XML.
+  lattes: ""
+  orcid: ""
+  scholar: ""
+
+repositorio:
+  usuario: AlanMarquesRocha
+  nome: ufc-russas-disciplinas
+  ramo: main
+
+# Semestre em andamento: aparece em destaque na página inicial.
+semestre_atual: "2026.2"

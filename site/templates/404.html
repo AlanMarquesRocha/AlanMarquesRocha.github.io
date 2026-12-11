@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada · {{ site.titulo }}{% endblock %}
+{% block conteudo %}
+<div class="pagina vazio">
+  <p class="vazio-icone" aria-hidden="true">🧭</p>
+  <h1>Página não encontrada</h1>
+  <p>O endereço pode ter mudado. Os materiais estão organizados por semestre em <a href="{{ site.url }}disciplinas/">Disciplinas</a>.</p>
+  <p><a class="botao botao-primario" href="{{ site.url }}">Voltar ao início</a></p>
+</div>
+{% endblock %}

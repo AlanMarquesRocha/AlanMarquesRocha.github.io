@@ -1,0 +1,764 @@
+{
+  "gerado_em": "2026-12-11",
+  "atualizado_no_lattes": "2026-12-10",
+  "id_lattes": "6271570002464318",
+  "url_lattes": "http://lattes.cnpq.br/6271570002464318",
+  "orcid": "https://orcid.org/0000-0002-6446-0263",
+  "nome": "Alan Marques da Rocha",
+  "nomes_em_citacoes": [
+    "ROCHA, A. M.",
+    "MARQUES, A.R",
+    "ROCHA, ALAN M. DA",
+    "ALAN MARQUES DA ROCHA",
+    "ROCHA, ALAN MARQUES DA"
+  ],
+  "resumo": "Alan Marques da Rocha atualmente é doutorando na área de sinais e sistemas com linha de pesquisa em processamento de sinais e imagens pelo Programa de Pós-graduação em Engenharia de Teleinformática do Centro de Tecnologia da Universidade Federal do Ceará (PPGETI/UFC). Possui mestrado na linha de pesquisa de algoritmos e computação distribuída em Engenharia Elétrica e Computação (PPGEEC/UFC, 2024), MBA em Data Science e Analytics pela Escola Superior de Agricultura Luiz de Queiroz da Universidade de São Paulo (USP/ESALQ, 2024), Pós-graduação em Inteligência Artificial e Machine Learning pela (UNOPAR, 2023) e bacharelado em Engenharia Elétrica com ênfase em computação (UFC, 2021). Cursou o ensino médio integrado em Telecomunicações no Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE, 2012). Tem interesse nas seguintes áreas: Aprendizado de máquina, aprendizado profundo, reconhecimento de padrões e visão computacional.",
+  "resumo_en": "Has experience in",
+  "formacao": [
+    {
+      "nivel": "Doutorado",
+      "curso": "Engenharia de Teleinformática",
+      "instituicao": "Universidade Federal do Ceará",
+      "inicio": 2024,
+      "fim": null,
+      "situacao": "em andamento",
+      "titulo": "Aprendizado Profundo com Regularização Biomecânica Diferenciável para Segmentação Espaço-Temporal do Ventrículo Esquerdo e Estimativa da Fração de Ejeção em Ecocardiografia",
+      "orientador": "Victor Hugo Costa de Albuquerque"
+    },
+    {
+      "nivel": "Mestrado",
+      "curso": "Engenharia Elétrica e de Computação",
+      "instituicao": "Universidade Federal do Ceará",
+      "inicio": 2022,
+      "fim": 2024,
+      "situacao": "concluido",
+      "titulo": "Rede neural convolucional híbrida otimizada por algoritmos genéticos para classificação em imagens eletroluminescentes de células fotovoltaicas",
+      "orientador": "Carlos Alexandre Rolim Fernandes"
+    },
+    {
+      "nivel": "Especialização",
+      "curso": "Data Science & Analytics",
+      "instituicao": "Universidade de São Paulo",
+      "inicio": 2022,
+      "fim": 2024,
+      "situacao": "concluido",
+      "titulo": "",
+      "orientador": "Caroline Belisário Zorzal"
+    },
+    {
+      "nivel": "Especialização",
+      "curso": "Inteligência Artificial e Machine Learning",
+      "instituicao": "Universidade Norte do Paraná",
+      "inicio": 2023,
+      "fim": 2023,
+      "situacao": "concluido",
+      "titulo": "",
+      "orientador": "-"
+    },
+    {
+      "nivel": "Graduação",
+      "curso": "Engenharia Elétrica",
+      "instituicao": "Universidade Federal do Ceará",
+      "inicio": 2015,
+      "fim": 2020,
+      "situacao": "concluido",
+      "titulo": "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacoonal",
+      "orientador": "Marcelo Marques Simões de Souza"
+    }
+  ],
+  "areas": [
+    "Engenharia Elétrica",
+    "Ciência da Computação › Sistemas de Computação › Teleinformática",
+    "Ciência da Computação"
+  ],
+  "atuacao": [
+    {
+      "instituicao": "European Journal of Computer Sciences and Informatics",
+      "vinculo": "Revisor de periódico",
+      "cargo": "Livre",
+      "inicio": 2025,
+      "fim": null
+    },
+    {
+      "instituicao": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+      "vinculo": "Bolsista",
+      "cargo": "Bolsista de doutorado",
+      "inicio": 2024,
+      "fim": null
+    },
+    {
+      "instituicao": "Biomedical Data Analytics Research Group",
+      "vinculo": "Voluntário",
+      "cargo": "Pesquisador",
+      "inicio": 2024,
+      "fim": null
+    },
+    {
+      "instituicao": "Universidade Federal do Ceará",
+      "vinculo": "Servidor Publico",
+      "cargo": "Professor Substituto",
+      "inicio": 2025,
+      "fim": 2026
+    },
+    {
+      "instituicao": "Centro Universitário UNINTA",
+      "vinculo": "Colaborador",
+      "cargo": "Orientador Educacional",
+      "inicio": 2025,
+      "fim": 2026
+    },
+    {
+      "instituicao": "Instituto de Estudos, Pesquisas e Projetos da UECE",
+      "vinculo": "Bolsista",
+      "cargo": "Professor de Lógica de Programação",
+      "inicio": 2025,
+      "fim": 2025
+    },
+    {
+      "instituicao": "Liga Acadêmica de Imagens Médicas e Visão Computacional",
+      "vinculo": "Bolsista",
+      "cargo": "Ligante do Comitê Científico da LAIMCV",
+      "inicio": 2023,
+      "fim": 2024
+    },
+    {
+      "instituicao": "Coordenação de Aperfeiçoamento de Pessoal de Nível Superior",
+      "vinculo": "Bolsista",
+      "cargo": "Bolsista de mestrado",
+      "inicio": 2022,
+      "fim": 2024
+    },
+    {
+      "instituicao": "Prefeitura Municipal de Sobral",
+      "vinculo": "Comissionado",
+      "cargo": "Gerente de Nível Superior 3",
+      "inicio": 2021,
+      "fim": 2024
+    },
+    {
+      "instituicao": "Prefeitura Municipal de Sobral",
+      "vinculo": "Comissionado",
+      "cargo": "Assistente Técnico II - DAS 2",
+      "inicio": 2020,
+      "fim": 2021
+    },
+    {
+      "instituicao": "Prefeitura Municipal de Sobral",
+      "vinculo": "Estagiário",
+      "cargo": "Estagiário",
+      "inicio": 2018,
+      "fim": 2020
+    },
+    {
+      "instituicao": "Universidade Federal do Ceará",
+      "vinculo": "Bolsista",
+      "cargo": "Bolsista de Iniciação Acadêmica",
+      "inicio": 2019,
+      "fim": 2019
+    },
+    {
+      "instituicao": "Universidade Federal do Ceará",
+      "vinculo": "Bolsista",
+      "cargo": "Bolsista de iniciação acadêmica",
+      "inicio": 2014,
+      "fim": 2014
+    }
+  ],
+  "projetos": [
+    {
+      "nome": "Biomedical Data Analytics Research Group",
+      "natureza": "pesquisa",
+      "situacao": "em andamento",
+      "inicio": 2024,
+      "fim": null,
+      "instituicao": "Universidade Federal do Ceará",
+      "descricao": "O grupo realiza pesquisas na área de engenharia biomédica, bem como discute e desenvolve novas tecnologias e métodos computacionais utilizando processamento de sinais, visão computacional e ciência de dados. O grupo é aberto e mantém contínua conversa e negociação para a criação e fortalecimento de parcerias em PDI nacionais e internacionais, acadêmicas e empresariais. O grupo é composto por alunos de graduação, mestrado, doutorado, pesquisadores em pós-doutorado, além de pesquisadores e colaboradores externos. O grupo é liderado pelo Prof. Dr. Victor Hugo e Prof. Dr. Paulo Cortez"
+    },
+    {
+      "nome": "Grupo de Estudos e Pesquisas em Banco de Dados (GEBD)",
+      "natureza": "extensao",
+      "situacao": "concluido",
+      "inicio": 2026,
+      "fim": 2026,
+      "instituicao": "Centro Universitário UNINTA",
+      "descricao": "Promover pesquisas e ações que aprofundem o conhecimento técnico-científico sobre banco de dados (BD), contribuindo para o desenvolvimento de soluções inovadoras e eficientes no armazenamento, recuperação e gerenciamento de dados. O grupo busca complementar a formação dos discentes dos cursos de Análise e Desenvolvimento de Sistemas (ADS), Engenharia da Computação (Semipresencial) e Gestão de TI, incentivando à investigação e a inovação na área. Ademais, visa fortalecer a instituição de ensino superior (IES) como referência no campo, por meio da produção e disseminação de estudos que impactem positivamente a segurança, a performance e a escabilidade das bases de dados."
+    },
+    {
+      "nome": "Grupo de Estudos e Pesquisas em Engenharia de Software (GEPES)",
+      "natureza": "extensao",
+      "situacao": "concluido",
+      "inicio": 2026,
+      "fim": 2026,
+      "instituicao": "Centro Universitário UNINTA",
+      "descricao": "Promover pesquisas e ações voltadas para o avanço da Engenharia de Software, aprofundando o conhecimento técnico-científico sobre metodologias, processos e ferramentas que otimizam o desenvolvimento de software. O grupo busca contribuir para a formação acadêmica e profissional dos discentes do curso de Superior de Análise e Desenvolvimento de Sistemas, promovendo estudos de alto nível e incentivando a produção científica na área. Além disso, o GEPES visa consolidar a instituição como referência em pesquisa e inovação em Engenharia de Software, preparando profissionais aptos a enfrentar os desafios do setor."
+    },
+    {
+      "nome": "Grupo de Estudos e Pesquisas em Redes de Computadores (GEPERC)",
+      "natureza": "extensao",
+      "situacao": "concluido",
+      "inicio": 2026,
+      "fim": 2026,
+      "instituicao": "Centro Universitário UNINTA",
+      "descricao": "Promover pesquisas e ações que aprofundem o conhecimento técnico-científico sobre redes de computadores, contribuindo para o desenvolvimento de soluções inovadoras e eficientes na comunicação de dados, segurança e infraestrutura de redes. O grupo busca complementar a formação dos discentes dos cursos de Análise e Desenvolvimento de Sistemas (ADS), Engenharia da Computação (Semipresencial) e Gestão de TI, incentivando a investigação e a inovação na área. Ademais, visa fortalecer a instituição de ensino superior (IES) como referência no campo, por meio da produção e disseminação de estudos que impactem positivamente a conectividade, a segurança cibernética e a performance das redes computacionais."
+    },
+    {
+      "nome": "Texture attributes of electroluminescence images in the identification of defects in monocrystalline silicon photovoltaic cells",
+      "natureza": "pesquisa",
+      "situacao": "concluido",
+      "inicio": 2023,
+      "fim": 2023,
+      "instituicao": "Universidade Federal do Ceará",
+      "descricao": "Image-based analysis and classification relies on proper pre-processing and feature extraction for successful results. This work proposes a feature extraction method, from photovoltaic cells electroluminescent (EL) images, for defects identification in monocrystalline silicon photovoltaic cells (PVs). In addition, an algorithm based on Deep Learning was implemented to perform the classification of cells into functional and defective. The proposed algorithm proved to be effective in the classification process, obtaining an accuracy of 0.88."
+    },
+    {
+      "nome": "Análise de Defeitos em Células FVs Através da análise de textura utilizando GLCM",
+      "natureza": "pesquisa",
+      "situacao": "concluido",
+      "inicio": 2022,
+      "fim": 2023,
+      "instituicao": "Universidade Federal do Ceará",
+      "descricao": "A demanda global por energia elétrica vem aumentando gradualmente ao longo dos anos. Para supri-la, investimentos vêm sendo realizados na geração de energia através de fontes renováveis, dentre as quais a energia solar fotovoltaica. O crescimento da capacidade instalada de fontes de geração fotovoltaica criam demandas por métodos sofisticados e precisos para a detecção de falhas nas células que compõem tal sistema. O presente projeto propõe um método para detecção de falhas em células de módulos fotovoltaicos por técnicas de visão computacional. A proposta é sensível à detecção de falhas de sombreamento, pontos de calor, trincas e microfissuras, classificando as células como funcionais ou defeituosas. A detecção dos defeitos se dá por atributos de textura calculados a partir da matriz de coocorrência dos níveis de cinza das imagens das células fotovoltaicas."
+    },
+    {
+      "nome": "Hybrid Convolutional Neural Network for Detection and Classification of Defects in Electroluminescent Images of Photovoltaic Cells",
+      "natureza": "pesquisa",
+      "situacao": "concluido",
+      "inicio": 2022,
+      "fim": 2024,
+      "instituicao": "Universidade Federal do Ceará",
+      "descricao": "The global demand for electricity has been gradually increasing over the years. To supply it, investments have been made in the generation of energy through renewable sources, among which photovoltaic (PV) solar energy stands out. The growth in the installed capacity of these sources brings demands for technologies that contribute to improving the efficiency and reliability of these systems by automating the process of detecting defects in PV cells. In this scenario, this work presents a complete methodology for the automatic detection of defects in electroluminescent (EL) images of monocrystalline (Si-m) and polycrystalline (Si-p) silicon PV cells, through Deep Learning (AP) techniques. . The methodology combines a Hybrid Convolutional Neural Network (HCNN), using a CNN to extract features from images and the Support Vector Machine (SVM) classifier. A pre-processing step of the images is carried out through the bilateral Gaussian filter together with the Local Binary Pattern (LBP) method, in order to obtain the best attributes of the images. For the optimal adjustment of the hyperparameters of the model, two architectures of AP networks, with evolutionary genetic systems, are investigated."
+    }
+  ],
+  "publicacoes": [
+    {
+      "tipo": "capitulo",
+      "titulo": "Abordagem multimodal para auxílio à detecção de tumores cerebrais utilizando redes neurais totalmente convolucionais",
+      "ano": 2026,
+      "veiculo": "Engenharia, Gestão e Inovação - Volume 24",
+      "doi": "10.36229/978-65-5866-644-8.CAP.09",
+      "url": "https://livros.poisson.com.br/engenharia/gestao_inovacao/volume24/Eng_Gestao_Inovacao_Vol24.pdf",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, ALAN MARQUES DA",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, ANTONIA ALANA CLAUDINO",
+          "id_cnpq": ""
+        }
+      ],
+      "editora": "Editora Poisson",
+      "paginas": "154-175",
+      "isbn": "9786558666448"
+    },
+    {
+      "tipo": "artigo",
+      "titulo": "Brain Tumor Detection Using Integration of Computed Tomography and Magnetic Resonance Imaging via Fully Convolutional Neural Networks",
+      "ano": 2026,
+      "veiculo": "JOURNAL OF COMPUTER SCIENCES AND INFORMATICS",
+      "doi": "10.5455/EJCSI.20250919030734",
+      "url": "https://www.wisdomgale.com/ejcsi/fulltext/286-1758294454.pdf?1774126386][doi:10.5455/ejcsi.20250919030734",
+      "idioma": "Inglês",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SERAFIM, F. L.",
+          "id_cnpq": "0250246729801266"
+        },
+        {
+          "nome": "SOUSA, A. A. C.",
+          "id_cnpq": ""
+        }
+      ],
+      "volume": "3",
+      "numero": "",
+      "paginas": "50-66",
+      "issn": "30414849"
+    },
+    {
+      "tipo": "artigo",
+      "titulo": "CLASSIFICAÇÃO DO ALFABETO MANUAL DA LIBRAS COM CODIFICADOR TRANSFORMER SOBRE PONTOS-CHAVE DA MÃO",
+      "ano": 2026,
+      "veiculo": "CADERNOS CAJUÍNA",
+      "doi": "10.52641/cadcajv11i18.079",
+      "url": "https://v3.cadernoscajuina.pro.br/index.php/revista/article/view/4962/4148",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "DANTAS NETO, J. E.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "ARAUJO, R. R.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "OLIVEIRA, C. H. A.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "FIGUEIREDO, T. F.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        }
+      ],
+      "volume": "11",
+      "numero": "",
+      "paginas": "1-28",
+      "issn": "24480916"
+    },
+    {
+      "tipo": "capitulo",
+      "titulo": "Desafios da utilização de ferramentas de inteligência artificial no processo de aprendizagem de estudantes de engenharia: uma análise crítica à luz da facilitação do acesso ao conhecimento",
+      "ano": 2026,
+      "veiculo": "Engenharia, Gestão e Inovação – Volume 26",
+      "doi": "10.36229/978-65-5866-683-7.CAP.02",
+      "url": "https://livros.poisson.com.br/engenharia/gestao_inovacao/volume26/Eng_Gestao_Inovacao_Vol26.pdf",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, ALAN MARQUES DA",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "Farrapo, Ruann Campos de Castro",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "Marques, Thales Guimarães",
+          "id_cnpq": ""
+        }
+      ],
+      "editora": "Editora Poisson",
+      "paginas": "18-26",
+      "isbn": "9786558666837"
+    },
+    {
+      "tipo": "capitulo",
+      "titulo": "SISTEMA DIDÁTICO INTEGRADO PARA PRÁTICAS EM ELETRÔNICA COM MICROCONTROLADOR",
+      "ano": 2026,
+      "veiculo": "Computação Aplicada: Soluções Inovadoras para Problemas Reais - Vol. 2",
+      "doi": "10.37885/251220842",
+      "url": "http://www.editoracientifica.com.br/articles/code/251220842",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, ALAN MARQUES DA",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, ANTONIA ALANA CLAUDINO",
+          "id_cnpq": ""
+        }
+      ],
+      "editora": "Editora Científica Digital",
+      "paginas": "8-21",
+      "isbn": "9786561551113"
+    },
+    {
+      "tipo": "evento",
+      "titulo": "A IMPORTÂNCIA DO MATERIAL CONCRETO NO PROCESSO DE ENSINO-APRENDIZAGEM DA MATEMÁTICA",
+      "ano": 2025,
+      "veiculo": "IV Congresso Brasileiro de Pesquisa e Inovação em Educação",
+      "doi": "10.51189/iv-cinped/62839",
+      "url": "https://ime.events/iv-cinped/anais#trabalho/62839/a-importancia-do-material-concreto-no-processo-de-ensino-aprendizagem-da-matematica",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "SOUSA, ANTONIA ALANA CLAUDINO",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "ROCHA, ALAN MARQUES DA",
+          "id_cnpq": ""
+        }
+      ],
+      "natureza": "resumo expandido",
+      "local": "",
+      "paginas": ""
+    },
+    {
+      "tipo": "livro",
+      "titulo": "Como criar e lucrar com e-books usando o Chat GPT: Do zero às vendas com estratégias de marketing digital",
+      "ano": 2025,
+      "veiculo": "Novas Edições Acadêmicas",
+      "doi": "",
+      "url": "",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "MARQUES, A.R",
+          "id_cnpq": ""
+        }
+      ],
+      "isbn": "9786208891497"
+    },
+    {
+      "tipo": "evento",
+      "titulo": "EDUCGENIUS - EDUCAÇÃO E EMPREENDEDORISMO NA ERA DA INTELIGÊNCIA ARTIFICIAL: UM ESTUDO EXPERIMENTAL",
+      "ano": 2025,
+      "veiculo": "IV Congresso Brasileiro de Pesquisa e Inovação em Educação",
+      "doi": "10.51189/iv-cinped/62862",
+      "url": "https://ime.events/iv-cinped/anais#trabalho/62862/educgenius-educacao-e-empreendedorismo-na-era-da-inteligencia-artificial-um-estudo-experimental",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, ALAN MARQUES DA",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, ANTONIA ALANA CLAUDINO",
+          "id_cnpq": ""
+        }
+      ],
+      "natureza": "resumo expandido",
+      "local": "",
+      "paginas": ""
+    },
+    {
+      "tipo": "livro",
+      "titulo": "How to Develop and Monetize E-books Utilizing Chat-GPT: From Inception to Revenue through Digital Marketing Strategies (English version)",
+      "ano": 2025,
+      "veiculo": "LAP LAMBERT Academic Publishing",
+      "doi": "",
+      "url": "https://www.morebooks.shop/shop-ui/shop/book-launch-offer/ac89ead2014725f2d036428096c7cadb4b83fd08",
+      "idioma": "Inglês",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, A. A. C.",
+          "id_cnpq": ""
+        }
+      ],
+      "isbn": "9786208453930"
+    },
+    {
+      "tipo": "artigo",
+      "titulo": "Hybrid Convolutional Neural Network Architecture for Defect Detection in Photovoltaic Cells",
+      "ano": 2025,
+      "veiculo": "INTERNATIONAL JOURNAL OF COMPUTER APPLICATIONS",
+      "doi": "10.5120/ijca2025925683",
+      "url": "https://www.ijcaonline.org/archives/volume187/number39/hybrid-convolutional-neural-network-architecture-for-defect-detection-in-photovoltaic-cells/][doi:10.5120/ijca2025925683",
+      "idioma": "Inglês",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SERAFIM, F. L.",
+          "id_cnpq": "0250246729801266"
+        },
+        {
+          "nome": "SOUSA, A. A. C.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SILVA, W. S.",
+          "id_cnpq": ""
+        }
+      ],
+      "volume": "187",
+      "numero": "",
+      "paginas": "01-07",
+      "issn": "09758887"
+    },
+    {
+      "tipo": "artigo",
+      "titulo": "Hybrid Convolutional Neural Network on Fault Detection in Electroluminescence Images of Photovoltaic Cells",
+      "ano": 2025,
+      "veiculo": "REVISTA DE INFORMÁTICA TEÓRICA E APLICADA: RITA",
+      "doi": "10.22456/2175-2745.145838",
+      "url": "https://http://dx.doi.org/10.22456/2175-2745.145838",
+      "idioma": "Inglês",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "DE SOUZA, MARCELO M. S.",
+          "id_cnpq": "1617071773481762"
+        },
+        {
+          "nome": "FERNANDES, C. A. R.",
+          "id_cnpq": "4292868742453389"
+        }
+      ],
+      "volume": "32",
+      "numero": "",
+      "paginas": "89-101",
+      "issn": "21752745"
+    },
+    {
+      "tipo": "evento",
+      "titulo": "O PAPEL DA CIÊNCIA E DA TECNOLOGIA QUÂNTICA PARA A SUSTENTABILIDADE AMBIENTAL",
+      "ano": 2025,
+      "veiculo": "I Simpósio Norte e Nordeste de Ciência e Tecnologia Quântica Aplicada (Nordeste Quântica)",
+      "doi": "",
+      "url": "https://www.even3.com.br/participante/impressao/_impressaocartadeaceite?code=1320273",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, A. A. C.",
+          "id_cnpq": ""
+        }
+      ],
+      "natureza": "resumo",
+      "local": "Camocim",
+      "paginas": ""
+    },
+    {
+      "tipo": "capitulo",
+      "titulo": "Plataforma didática integrada baseada em microcontrolador para experimentos em eletrônica digital e analógica",
+      "ano": 2025,
+      "veiculo": "Engenharia, Gestão e Inovação - Volume 23",
+      "doi": "10.36229/978-65-5866-599-1.CAP.04",
+      "url": "http://poisson.com.br/livros/engenharia/gestao_inovacao/volume23/Engenharia_Gestao_vol23.pdf",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, ALAN MARQUES DA",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, ANTONIA ALANA CLAUDINO",
+          "id_cnpq": ""
+        }
+      ],
+      "editora": "Editora Poisson",
+      "paginas": "43-51",
+      "isbn": "9786558665991"
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Previsão do Desempenho Acadêmico no Ensino Superior: Um Estudo Comparativo de Algoritmos de Aprendizado de Máquina",
+      "ano": 2025,
+      "veiculo": "II Congresso Nacional de Educação e Produção Científica (II CONAPEC)",
+      "doi": "10.51189/ii-conapec/62172",
+      "url": "https://ime.events/conapec/anais#trabalhos",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUSA, A. A. C.",
+          "id_cnpq": ""
+        }
+      ],
+      "natureza": "resumo expandido",
+      "local": "",
+      "paginas": ""
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Rede neural convolucional híbrida para detecção de falhas em imagens eletroluminescentes de células fotovoltaicas",
+      "ano": 2025,
+      "veiculo": "XVII Simpósio Brasileiro de Automação Inteligente (SBAI)",
+      "doi": "",
+      "url": "",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "DE SOUZA, MARCELO M. S.",
+          "id_cnpq": "1617071773481762"
+        },
+        {
+          "nome": "MEDEIROS, J. V. M.",
+          "id_cnpq": "7611065039588676"
+        }
+      ],
+      "natureza": "completo",
+      "local": "São João del-Rei/MG",
+      "paginas": ""
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Relação entre Música e Matemática: Uma Proposta Metodológica para o Ensino Fundamental",
+      "ano": 2025,
+      "veiculo": "II Congresso Nacional de Educação e Produção Científica (II CONAPEC)",
+      "doi": "10.51189/ii-conapec/62187",
+      "url": "https://ime.events/conapec/anais#trabalhos",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "SOUSA, A. A. C.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "ROCHA, ALAN M. DA",
+          "id_cnpq": ""
+        }
+      ],
+      "natureza": "resumo expandido",
+      "local": "",
+      "paginas": ""
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Método computacional para automação na detecção de defeitos em células fotovoltaicas utilizando imagens em eletroluminescência",
+      "ano": 2024,
+      "veiculo": "XXV Congresso Brasileiro de Automática (CBA 2024)",
+      "doi": "10.20906/CBA2024/4181",
+      "url": "",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "DE SOUZA, MARCELO M. S.",
+          "id_cnpq": "1617071773481762"
+        },
+        {
+          "nome": "FERNANDES, C. A. R.",
+          "id_cnpq": "4292868742453389"
+        }
+      ],
+      "natureza": "completo",
+      "local": "Rio de Janeiro",
+      "paginas": ""
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Speech Audio Deepfake Detection via Convolutional Neural Networks",
+      "ano": 2024,
+      "veiculo": "2024 IEEE International Conference on Evolving and Adaptive Intelligent Systems (EAIS)",
+      "doi": "10.1109/eais58494.2024.10569111",
+      "url": "https://ieeexplore.ieee.org/document/10569111",
+      "idioma": "Inglês",
+      "autores": [
+        {
+          "nome": "VALENTE, LUCAS P.",
+          "id_cnpq": "8089277093145953"
+        },
+        {
+          "nome": "DE SOUZA, MARCELO M. S.",
+          "id_cnpq": "1617071773481762"
+        },
+        {
+          "nome": "ROCHA, ALAN M. DA",
+          "id_cnpq": ""
+        }
+      ],
+      "natureza": "completo",
+      "local": "Madrid",
+      "paginas": "1"
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Análise de Defeitos em Células Fotovoltaicas Através da Matriz de Coocorrência de Níves de Cinza",
+      "ano": 2023,
+      "veiculo": "XVI Simpósio Brasileiro de Automação Inteligente",
+      "doi": "10.20906/SBAI-SBSE-2023/4093",
+      "url": "",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUZA, M. M. S.",
+          "id_cnpq": "1617071773481762"
+        },
+        {
+          "nome": "SERAFIM, F. L.",
+          "id_cnpq": "0250246729801266"
+        },
+        {
+          "nome": "FERNANDES, C. A. R.",
+          "id_cnpq": "4292868742453389"
+        }
+      ],
+      "natureza": "completo",
+      "local": "Manaus, AM",
+      "paginas": ""
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Desacoplamento de Controle Longitudinal e Lateral em Veículos Autônomos Usando Controle Preditivo Baseado em Modelo",
+      "ano": 2023,
+      "veiculo": "XVI Simpósio Brasileiro de Automação Inteligente",
+      "doi": "10.20906/SBAI-SBSE-2023/3947",
+      "url": "",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "VIANA, I. B.",
+          "id_cnpq": "7480506496683150"
+        },
+        {
+          "nome": "RODRIGUES, J. P. S.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUZA, M. M. S.",
+          "id_cnpq": "1617071773481762"
+        }
+      ],
+      "natureza": "completo",
+      "local": "Manaus, AM",
+      "paginas": ""
+    },
+    {
+      "tipo": "evento",
+      "titulo": "Modelo computacional para discriminação de células fotovoltaicas defeituosas em imagens eletroluminescentes",
+      "ano": 2023,
+      "veiculo": "XVI Simpósio Brasileiro de Automação Inteligente",
+      "doi": "",
+      "url": "",
+      "idioma": "Português",
+      "autores": [
+        {
+          "nome": "ROCHA, A. M.",
+          "id_cnpq": ""
+        },
+        {
+          "nome": "SOUZA, M. M. S.",
+          "id_cnpq": "1617071773481762"
+        },
+        {
+          "nome": "SERAFIM, F. L.",
+          "id_cnpq": "0250246729801266"
+        },
+        {
+          "nome": "FERNANDES, C. A. R.",
+          "id_cnpq": "4292868742453389"
+        },
+        {
+          "nome": "VIANA, I. B.",
+          "id_cnpq": "7480506496683150"
+        }
+      ],
+      "natureza": "completo",
+      "local": "Manaus, AM",
+      "paginas": ""
+    }
+  ]
+}

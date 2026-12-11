@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}Publicações · {{ site.titulo }}{% endblock %}
+{% block conteudo %}
+<div class="pagina">
+  <header class="pagina-cab">
+    <p class="sobretitulo">Pesquisa</p>
+    <h1>Publicações</h1>
+    <p class="pagina-sub">
+      {{ pubs.total }} trabalhos registrados no
+      {% if links.lattes %}<a href="{{ links.lattes }}" target="_blank" rel="noopener">Currículo Lattes</a>{% else %}Currículo Lattes{% endif %}{% if lattes.atualizado_no_lattes %}, atualizado em {{ lattes.atualizado_no_lattes | data_br }}{% endif %}.
+      <a href="publicacoes.bib" download>Baixar tudo em BibTeX</a>.
+    </p>
+  </header>
+
+  <div class="filtros" data-filtros>
+    <label class="busca">
+      <span class="sr">Buscar publicações</span>
+      <input type="search" placeholder="Buscar por título, autor ou veículo…" data-busca>
+    </label>
+    <div class="chips" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="chip" aria-pressed="true" data-tipo="">Todos <small>{{ pubs.total }}</small></button>
+      {% for chave, rotulo, n in pubs.tipos %}
+      <button type="button" class="chip" aria-pressed="false" data-tipo="{{ chave }}">{{ rotulo }} <small>{{ n }}</small></button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% for ano, itens in pubs.por_ano.items() %}
+  <section class="ano-pubs" data-ano>
+    <h2 class="ano">{{ ano }}</h2>
+    <ol class="pubs">{% for p in itens %}{{ m.publicacao(p) }}{% endfor %}</ol>
+  </section>
+  {% endfor %}
+  <p class="vazio" data-sem-resultado hidden>Nenhuma publicação encontrada.</p>
+</div>
+{% endblock %}

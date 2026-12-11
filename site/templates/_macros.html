@@ -1,0 +1,39 @@
+{% macro cartao_disciplina(o, raiz) %}
+{% set d = o.disciplina %}
+<a class="cartao-disc" href="{{ raiz }}{{ d.url }}index.html">
+  <span class="cartao-icone" aria-hidden="true">{{ d.icone }}</span>
+  <span class="cartao-cod">{{ d.codigo }}</span>
+  <strong class="cartao-nome">{{ d.nome }}</strong>
+  <span class="cartao-meta">{{ d.curso }}{% if d.ch %} · {{ d.ch }}{% endif %}{% if d.carater %} · {{ d.carater }}{% endif %}</span>
+  <span class="cartao-rodape">
+    {% if d.n_arquivos %}
+      {% if d.n_aulas %}<span class="pilula">{{ d.n_aulas }} aula{{ "s" if d.n_aulas != 1 }}</span>{% endif %}
+      {% if d.n_listas %}<span class="pilula">{{ d.n_listas }} lista{{ "s" if d.n_listas != 1 }}</span>{% endif %}
+      {% if d.projetos_codigo %}<span class="pilula">{{ d.projetos_codigo | length }} código{{ "s" if d.projetos_codigo | length != 1 }}</span>{% endif %}
+    {% else %}
+      <span class="pilula pilula-suave">Materiais em preparação</span>
+    {% endif %}
+    {% if o.compartilhada %}<span class="pilula pilula-aviso">material de {{ d.semestre }}</span>{% endif %}
+  </span>
+</a>
+{% endmacro %}
+
+{% macro publicacao(p) %}
+<li class="pub" data-tipo="{{ p.tipo }}" data-busca="{{ (p.titulo ~ ' ' ~ (p.veiculo or '') ~ ' ' ~ (p.autores | map(attribute='nome') | join(' '))) | lower }}">
+  <span class="pub-tipo pub-tipo-{{ p.tipo }}">{{ p.rotulo_tipo }}</span>
+  <p class="pub-titulo">
+    {% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
+    {% elif p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
+    {% else %}{{ p.titulo }}{% endif %}
+  </p>
+  <p class="pub-autores">
+    {% for a in p.autores %}{% if a.eu %}<strong>{{ a.nome }}</strong>{% else %}{{ a.nome }}{% endif %}{{ "; " if not loop.last }}{% endfor %}
+  </p>
+  <p class="pub-veiculo">
+    {% if p.veiculo %}<em>{{ p.veiculo }}</em>{% endif %}
+    {% if p.volume %}, v. {{ p.volume }}{% endif %}{% if p.numero %}, n. {{ p.numero }}{% endif %}
+    {% if p.paginas %}, p. {{ p.paginas }}{% endif %}{% if p.ano %}, {{ p.ano }}{% endif %}.
+    {% if p.doi %}<a class="pub-doi" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
+  </p>
+</li>
+{% endmacro %}

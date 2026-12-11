@@ -1,0 +1,92 @@
+name: Site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # tema al-folio fixado numa versão: atualizar só depois de testar
+  TEMA_REPO: alshedivat/al-folio
+  TEMA_VERSAO: v1.2
+  BASE_URL: /ufc-russas-disciplinas
+
+jobs:
+  build:
+    name: Verificar e gerar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repositório
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # datas de "última atualização" vêm do histórico do git
+
+      - name: Tema al-folio (${{ env.TEMA_VERSAO }})
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.TEMA_REPO }}
+          ref: ${{ env.TEMA_VERSAO }}
+          path: _tema
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+
+      - name: Dependências Python
+        run: pip install -r site/requirements.txt
+
+      - name: Regras de publicação (resoluções, protocolos, dados de alunos...)
+        run: python site/checar.py repo
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: _tema
+
+      - name: ImageMagick (imagens responsivas do tema)
+        run: sudo apt-get update -q && sudo apt-get install -y -q imagemagick
+
+      - name: Conteúdo do repositório no tema
+        working-directory: _tema
+        run: python ../site/alfolio.py --tema .
+
+      - name: Gerar o site (Jekyll)
+        working-directory: _tema
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --config _config.yml,_config.site.yml -d ../_site
+
+      - name: Verificar links internos
+        run: python site/checar.py links _site --base "$BASE_URL"
+
+      - name: Empacotar para o Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Publicar
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

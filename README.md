@@ -13,6 +13,8 @@ Prof. Alan Rocha
   <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-2E8B57?style=for-the-badge" alt="Licença MIT"/>
 </p>
 
+🌐 **Site:** [alanmarquesrocha.github.io/ufc-russas-disciplinas](https://alanmarquesrocha.github.io/ufc-russas-disciplinas/)
+
 *Virtus unita fortior* — a virtude unida é mais forte.
 
 </div>
@@ -22,6 +24,8 @@ Prof. Alan Rocha
 ## 📚 Sobre o repositório
 
 Este repositório reúne os **materiais didáticos** das disciplinas que leciono na Universidade Federal do Ceará, Campus de Russas: slides de aula, listas de exercícios, códigos e projetos práticos.
+
+Os materiais também podem ser acessados pelo [site](https://alanmarquesrocha.github.io/ufc-russas-disciplinas/), que traz ainda a apresentação do professor e as publicações. O site é gerado automaticamente a partir deste repositório (veja [`site/README.md`](site/README.md)).
 
 Os materiais estão organizados **por semestre letivo** e, dentro de cada semestre, **por disciplina**, sempre identificada pelo seu código oficial.
 

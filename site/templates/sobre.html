@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block titulo %}Sobre · {{ site.titulo }}{% endblock %}
+{% block conteudo %}
+<div class="pagina">
+  <header class="pagina-cab sobre-cab">
+    {% if prof.foto %}
+      <img class="sobre-foto" src="{{ raiz }}static/{{ prof.foto }}" alt="Foto de {{ prof.nome }}">
+    {% else %}
+      <span class="avatar avatar-p" aria-hidden="true">AR</span>
+    {% endif %}
+    <div>
+      <p class="sobretitulo">Sobre o professor</p>
+      <h1>{{ prof.nome }}</h1>
+      <p class="pagina-sub">{{ prof.cargo }} · {{ prof.instituicao }}</p>
+      <p class="sobre-links">
+        {% if links.lattes %}<a class="botao botao-p" href="{{ links.lattes }}" target="_blank" rel="noopener">Currículo Lattes</a>{% endif %}
+        {% if links.orcid %}<a class="botao botao-p" href="{{ links.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+        {% if links.scholar %}<a class="botao botao-p" href="{{ links.scholar }}" target="_blank" rel="noopener">Google Acadêmico</a>{% endif %}
+        {% if prof.email %}<a class="botao botao-p" href="mailto:{{ prof.email }}">E-mail</a>{% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="sobre-grade">
+    <div class="sobre-principal">
+      {% if bio %}
+      <section class="texto">
+        <h2>Apresentação</h2>
+        {% for p in bio %}<p>{{ p }}</p>{% endfor %}
+      </section>
+      {% endif %}
+
+      {% if lattes and lattes.formacao %}
+      <section>
+        <h2>Formação acadêmica</h2>
+        <ol class="linha-tempo">
+          {% for f in lattes.formacao %}
+          <li>
+            <span class="lt-ano">{% if f.inicio %}{{ f.inicio }}{% endif %}{% if f.fim %}–{{ f.fim }}{% elif f.inicio %}–atual{% endif %}</span>
+            <div>
+              <strong>{{ f.nivel }}{% if f.curso %} em {{ f.curso }}{% endif %}</strong>
+              <span class="lt-inst">{{ f.instituicao }}</span>
+              {% if f.titulo %}<span class="lt-titulo">{{ f.titulo }}</span>{% endif %}
+              {% if f.orientador %}<span class="lt-obs">Orientação: {{ f.orientador }}</span>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% if lattes and lattes.projetos %}
+      <section>
+        <h2>Projetos de pesquisa</h2>
+        <ul class="lista-projetos">
+          {% for p in lattes.projetos[:8] %}
+          <li>
+            <strong>{{ p.nome }}</strong>
+            <span class="lt-obs">{{ p.inicio or "" }}{% if p.fim %}–{{ p.fim }}{% else %}–atual{% endif %}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</span>
+            {% if p.descricao %}<details><summary>Descrição</summary><p>{{ p.descricao }}</p></details>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="sobre-lateral">
+      {% if lattes and lattes.areas %}
+      <section class="caixa">
+        <h2>Áreas de atuação</h2>
+        <ul class="tags">{% for a in lattes.areas %}<li>{{ a }}</li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+      {% if lattes and lattes.atuacao %}
+      <section class="caixa">
+        <h2>Atuação profissional</h2>
+        <ul class="lista-simples">
+          {% for v in lattes.atuacao[:6] %}
+          <li><strong>{{ v.instituicao }}</strong><span>{{ v.cargo or v.vinculo }}{% if v.inicio %} · {{ v.inicio }}–{{ v.fim or "atual" }}{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      <section class="caixa">
+        <h2>No site</h2>
+        <ul class="lista-simples">
+          <li><a href="{{ raiz }}disciplinas/index.html">{{ totais.disciplinas }} disciplinas</a></li>
+          <li><a href="{{ raiz }}codigos/index.html">{{ totais.codigos }} projetos de código</a></li>
+          {% if tem_publicacoes %}<li><a href="{{ raiz }}publicacoes/index.html">{{ totais.publicacoes }} publicações</a></li>{% endif %}
+        </ul>
+      </section>
+      {% if lattes and lattes.atualizado_no_lattes %}
+      <p class="nota">Dados do Currículo Lattes, atualizado em {{ lattes.atualizado_no_lattes | data_br }}.</p>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

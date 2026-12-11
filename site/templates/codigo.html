@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}{{ p.titulo }} · Códigos · {{ site.titulo }}{% endblock %}
+{% block descricao %}{{ p.resumo or p.titulo }}{% endblock %}
+{% block conteudo %}
+<div class="pagina">
+  <nav class="trilha" aria-label="Você está em">
+    <a href="{{ raiz }}codigos/index.html">Códigos</a> <span>/</span>
+    {% if p.disciplina %}<a href="{{ raiz }}{{ p.disciplina.url }}index.html">{{ p.disciplina.codigo }}</a> <span>/</span>{% endif %}
+    <span aria-current="page">{{ p.titulo }}</span>
+  </nav>
+  <header class="pagina-cab">
+    <p class="sobretitulo">{% if p.disciplina %}{{ p.disciplina.codigo }} · {{ p.disciplina.nome }}{% else %}Código{% endif %}</p>
+    <h1>{{ p.titulo }}</h1>
+    {% if p.resumo %}<p class="pagina-sub">{{ p.resumo }}</p>{% endif %}
+    <p class="cartao-acoes">
+      <a class="botao botao-primario" href="{{ raiz }}codigos/{{ p.zip_nome }}" download>Baixar .zip <small>({{ p.zip_tamanho }})</small></a>
+      <a class="botao" href="{{ github }}/tree/{{ ramo }}/{{ p.caminho }}" target="_blank" rel="noopener">Ver no GitHub</a>
+    </p>
+  </header>
+
+  <div class="disc-grade">
+    <aside class="disc-lateral">
+      <dl class="ficha">
+        {% if p.linguagens %}<div><dt>Linguagem</dt><dd>{{ p.linguagens | join(", ") }}</dd></div>{% endif %}
+        {% if p.dependencias %}<div><dt>Dependências</dt><dd>{% for dep in p.dependencias %}<code>{{ dep }}</code>{{ " " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+        {% if p.atualizado %}<div><dt>Atualizado</dt><dd>{{ p.atualizado | data_br }}</dd></div>{% endif %}
+      </dl>
+      <details class="arvore" open>
+        <summary>Arquivos ({{ p.n_arquivos }})</summary>
+        <ul>
+          {% for a in p.arquivos %}
+          <li><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.nome }}</a> <small>{{ a.tamanho }}</small></li>
+          {% endfor %}
+        </ul>
+      </details>
+    </aside>
+    <div class="disc-principal texto leiame">
+      {% if p.readme_html %}{{ p.readme_html }}{% else %}<p>Este projeto ainda não tem README.</p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

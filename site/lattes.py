@@ -36,6 +36,9 @@ def ler_xml(caminho: Path) -> ET.Element:
             dados = z.read(nomes[0])
     else:
         dados = caminho.read_bytes()
+    # o Lattes não usa DTD nem entidades; recusá-los evita expansão maliciosa de entidades (XML bomb)
+    if re.search(rb"<!(?:DOCTYPE|ENTITY)", dados[:4096], re.I) or b"<!ENTITY" in dados.upper():
+        sys.exit("XML recusado: contém DOCTYPE/ENTITY, o que um currículo Lattes não usa.")
     raiz = ET.fromstring(dados)  # o encoding declarado no XML (ISO-8859-1) é respeitado
     if raiz.tag != "CURRICULO-VITAE":
         sys.exit("O arquivo não parece ser um currículo Lattes (raiz CURRICULO-VITAE ausente).")

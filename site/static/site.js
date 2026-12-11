@@ -144,6 +144,36 @@
     }
   }
 
+  // formulário de contato: envio em segundo plano, sem sair da página
+  const form = document.querySelector("[data-contato]");
+  if (form) {
+    const status = form.querySelector(".contato-status");
+    const botao = form.querySelector("[data-enviar]");
+    const mostrar = (chave, classe) => { status.textContent = status.dataset[chave]; status.className = "contato-status " + (classe || ""); };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let valido = true;
+      form.querySelectorAll("[required]").forEach((c) => {
+        const ok = c.checkValidity() && c.value.trim() !== "";
+        c.setAttribute("aria-invalid", String(!ok));
+        if (!ok) valido = false;
+      });
+      if (!valido) { mostrar("invalido", "erro"); form.querySelector('[aria-invalid="true"]').focus(); return; }
+      if (form.botcheck.checked) return;  // robôs marcam o campo escondido
+      botao.disabled = true; mostrar("enviando");
+      try {
+        const r = await fetch(form.action, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const dados = await r.json().catch(() => ({}));
+        if (r.ok && dados.success !== false) { form.reset(); mostrar("ok", "ok"); }
+        else mostrar("erro", "erro");
+      } catch (_) { mostrar("erro", "erro"); }
+      botao.disabled = false;
+    });
+  }
+
   // índice lateral: destaca a seção visível
   const links = document.querySelectorAll(".indice a");
   if (links.length && "IntersectionObserver" in window) {

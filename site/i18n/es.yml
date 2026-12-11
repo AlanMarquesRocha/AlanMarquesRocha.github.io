@@ -121,6 +121,22 @@ ui:
   nao_encontrada_texto: "La dirección puede haber cambiado. Los materiales están organizados por semestre en"
   voltar_inicio: "Volver al inicio"
 
+  # contato
+  contato_sobre: "Contacto"
+  contato_titulo: "Escríbame"
+  contato_sub: "Dudas sobre las asignaturas, propuestas de investigación o colaboraciones: envíe un mensaje mediante el formulario."
+  contato_privacidade: "Los mensajes se envían a través del servicio Web3Forms; su correo se usa solo para la respuesta."
+  contato_nome: "Nombre"
+  contato_email: "Su correo"
+  contato_assunto: "Asunto"
+  contato_mensagem: "Mensaje"
+  contato_enviar: "Enviar mensaje"
+  contato_enviando: "Enviando…"
+  contato_ok: "Mensaje enviado. ¡Gracias por escribir!"
+  contato_erro: "No fue posible enviar el mensaje ahora. Inténtelo de nuevo más tarde."
+  contato_invalido: "Complete todos los campos con un correo válido."
+  contato_sem_js: "El formulario requiere JavaScript activado en el navegador."
+
   # projetos e carrossel
   natureza_tese: "Tesis doctoral"
   tipo: "Tipo"

@@ -808,6 +808,7 @@ class Construtor:
             comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
                          pubs=pubs, github=self.url_github, ramo=self.ramo,
                          tem_publicacoes=bool(pubs.get("total")), tem_grupos=bool(grupos),
+                         contato=cfg.get("contato") or {},
                          hoje=date.today().isoformat(), ano=date.today().year,
                          t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
                          md=lambda texto, base, tr=tr: self.inline(texto, base, tr),

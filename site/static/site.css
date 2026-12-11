@@ -64,7 +64,7 @@ body {
   color: var(--texto); background: var(--fundo);
   display: flex; flex-direction: column; min-height: 100vh;
 }
-main { flex: 1; }
+main { flex: 1; padding-bottom: 3rem; }
 a { color: var(--link); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; height: auto; }
@@ -382,7 +382,7 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .pub-tipo { color: var(--ouro); } }
 
 /* ---------- rodapé ---------- */
-.rodape { margin-top: 3rem; background: var(--azul-900); color: #c4d0e2; border-top: 3px solid var(--ouro); }
+.rodape { margin-top: 0; background: var(--azul-900); color: #c4d0e2; border-top: 3px solid var(--ouro); }
 .rodape-int { max-width: var(--largura); margin: 0 auto; padding: 2rem 1.25rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
 .rodape-logo { width: 150px; background: #fff; padding: .6rem; border-radius: 10px; }
 .rodape-txt p { margin: .3rem 0; }
@@ -460,3 +460,26 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .projeto-figura img { width: 100%; border-radius: 8px; display: block; cursor: zoom-in; }
 .projeto-figura figcaption { font-size: .9rem; color: var(--texto-2); margin-top: .6rem; }
 .projeto-figura figcaption small { display: block; margin-top: .3rem; font-size: .8rem; }
+
+/* ---------- contato ---------- */
+.contato { background: var(--superficie); border-top: 1px solid var(--borda); margin-top: 3rem; }
+.contato + .topo-btn + .rodape, .contato ~ .rodape { margin-top: 0; }
+.contato-int { max-width: var(--largura); margin: 0 auto; padding: 2.5rem 1.25rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 2.5rem; align-items: start; }
+.contato h2 { font-size: 1.6rem; margin: .2rem 0 .6rem; }
+.contato-txt p { color: var(--texto-2); }
+.contato-form { display: flex; flex-direction: column; gap: .9rem; }
+.contato-form label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 600; color: var(--destaque); }
+.contato-form input, .contato-form textarea {
+  font: inherit; font-weight: 400; padding: .65rem .85rem; border-radius: 10px; border: 1px solid var(--borda);
+  background: var(--fundo); color: var(--texto); resize: vertical;
+}
+.contato-form input:focus, .contato-form textarea:focus { outline: 3px solid var(--ouro); outline-offset: 1px; border-color: var(--azul-600); }
+.contato-form [aria-invalid="true"] { border-color: #c0392b; }
+.campos-duplos { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.contato-acoes { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.contato-acoes .botao { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.contato-acoes .botao:disabled { opacity: .6; cursor: wait; }
+.contato-status { margin: 0; font-size: .92rem; color: var(--texto-2); }
+.contato-status.ok { color: #17663a; font-weight: 600; }
+.contato-status.erro { color: #c0392b; font-weight: 600; }
+@media (max-width: 800px) { .contato-int, .campos-duplos { grid-template-columns: 1fr; } }

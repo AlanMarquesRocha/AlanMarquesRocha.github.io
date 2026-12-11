@@ -63,6 +63,12 @@ projetos: []
 # Aba "Grupos de pesquisa": os grupos ativos do Lattes entram sozinhos; aqui, grupos extras.
 grupos_de_pesquisa: []
 
+# Formulário de contato no fim das páginas. O e-mail de destino NÃO fica no site: ele é
+# cadastrado no serviço (Web3Forms), que devolve uma chave de acesso. Sem chave, o formulário não aparece.
+contato:
+  servico: "https://api.web3forms.com/submit"
+  chave: ""
+
 # Endereços antigos do site: cada página ganha ali um redirecionamento para o endereço atual.
 redirecionar_de:
   - ufc-russas-disciplinas

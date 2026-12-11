@@ -121,6 +121,22 @@ ui:
   nao_encontrada_texto: "The address may have changed. Materials are organized by semester under"
   voltar_inicio: "Back to home"
 
+  # contato
+  contato_sobre: "Contact"
+  contato_titulo: "Get in touch"
+  contato_sub: "Questions about the courses, research proposals or collaborations: send a message using the form."
+  contato_privacidade: "Messages are delivered by the Web3Forms service; your email is used only to reply."
+  contato_nome: "Name"
+  contato_email: "Your email"
+  contato_assunto: "Subject"
+  contato_mensagem: "Message"
+  contato_enviar: "Send message"
+  contato_enviando: "Sending…"
+  contato_ok: "Message sent. Thank you for getting in touch!"
+  contato_erro: "The message could not be sent right now. Please try again later."
+  contato_invalido: "Please fill in all fields with a valid email."
+  contato_sem_js: "The form requires JavaScript to be enabled in your browser."
+
   # projetos e carrossel
   natureza_tese: "Doctoral thesis"
   tipo: "Type"

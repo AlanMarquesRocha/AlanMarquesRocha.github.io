@@ -6,8 +6,11 @@
                                       links internos do site gerado
 
 "repo" falha se algum arquivo versionado não puder ser publicado:
-resoluções de listas, protocolos de avaliação, relação de equipes,
-notas/frequências, planilhas de dados, ementas e o XML bruto do Lattes.
+  - pelo NOME: resoluções de listas, protocolos de avaliação, relação de equipes,
+    notas/frequências, planilhas de dados, ementas e o XML bruto do Lattes;
+  - pelo CONTEÚDO (site/seguranca.py): segredos, CPF válido, matrícula com número,
+    e-mail de estudante, tipo de arquivo não permitido, arquivo grande demais,
+    link simbólico e SVG com conteúdo ativo.
 Também confere se o lattes.json só tem os campos públicos esperados.
 """
 
@@ -22,6 +25,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seguranca  # noqa: E402
 
 # padrão (regex, sem diferenciar maiúsculas) -> motivo
 PROIBIDOS = {
@@ -42,9 +47,20 @@ PERMITIDOS: set[str] = set()
 
 
 def checar_repo() -> int:
-    arquivos = subprocess.run(["git", "-C", str(RAIZ), "ls-files", "-z"], check=True,
-                              capture_output=True, text=True).stdout.split("\0")
+    saida = subprocess.run(["git", "-C", str(RAIZ), "ls-files", "-s", "-z"], check=True,
+                           capture_output=True, text=True).stdout.split("\0")
+    modos = {}
+    for linha in filter(None, saida):
+        meta, caminho = linha.split("\t", 1)
+        modos[caminho] = meta.split()[0]
+    arquivos = list(modos) + [""]
     erros = []
+    # conteúdo de todos os arquivos versionados (inclusive site/ e .github/)
+    for a, modo in modos.items():
+        alvo = RAIZ / a
+        dados = b"" if modo == "120000" or not alvo.is_file() else alvo.read_bytes()
+        for problema in seguranca.verificar_arquivo(a, dados, modo):
+            erros.append(f"{a}: {problema}")
     for a in filter(None, arquivos):
         if a in PERMITIDOS or a.startswith((".github/", "site/")) and not a.startswith("site/dados/"):
             continue

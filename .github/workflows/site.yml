@@ -13,26 +13,37 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+# As Actions estão fixadas pelo SHA completo do commit (a versão correspondente fica no comentário).
+# O Dependabot (.github/dependabot.yml) propõe as atualizações para revisão.
 jobs:
   build:
     name: Verificar e gerar
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0   # datas de "última atualização" vêm do histórico do git
+          fetch-depth: 0              # datas de "última atualização" vêm do histórico do git
+          persist-credentials: false  # o build não precisa escrever no repositório
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: site/requirements.txt
+          python-version: "3.13"   # a mesma versão usada para gerar os arquivos .lock
 
-      - name: Instalar dependências
-        run: pip install -r site/requirements.txt
+      - name: Instalar dependências (somente versões travadas com hash)
+        run: pip install --require-hashes -r site/requirements.lock
 
-      - name: Regras de publicação (resoluções, protocolos, dados de alunos...)
+      - name: Auditar dependências (vulnerabilidades conhecidas)
+        run: |
+          python -m venv /tmp/auditoria
+          /tmp/auditoria/bin/pip install --require-hashes -r site/requirements-audit.lock
+          /tmp/auditoria/bin/pip-audit -r site/requirements.lock --require-hashes --disable-pip
+
+      - name: Regras de publicação (arquivos e conteúdo)
         run: python site/checar.py repo
+
+      - name: Testes de segurança do gerador
+        run: python -m unittest discover -s site/tests -v
 
       - name: Gerar o site
         run: python site/build.py --saida _site
@@ -42,7 +53,7 @@ jobs:
 
       - name: Empacotar para o Pages
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
@@ -50,7 +61,8 @@ jobs:
     name: Publicar
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
@@ -59,4 +71,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,23 +1,35 @@
 # Atalhos do site. Rode na raiz do repositório.
+#   make dependencias                     cria .venv/ com as versões travadas (com hash) — uma vez
 #   make site                             gera o site em _site/
 #   make ver                              gera e abre em http://localhost:8000
-#   make checar                           regras de publicação + links (o mesmo do GitHub Actions)
+#   make checar                           regras de publicação + testes + links (o mesmo do GitHub Actions)
+#   make seguranca                        checar + auditoria de vulnerabilidades das dependências
 #   make lattes XML=~/Downloads/cv.zip   atualiza site/dados/lattes.json a partir do Lattes
 
-PY ?= python3
+VENV ?= .venv
+PY ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python3)
 PORTA ?= 8000
 
-.PHONY: site ver checar lattes limpar dependencias
+.PHONY: site ver checar seguranca testes lattes limpar dependencias
 
 dependencias:
-	$(PY) -m pip install -r site/requirements.txt
+	python3 -m venv $(VENV)
+	$(VENV)/bin/pip install --require-hashes -r site/requirements.lock
 
 site:
 	$(PY) site/build.py --saida _site
 
-checar: site
+testes:
+	$(PY) -m unittest discover -s site/tests
+
+checar: testes site
 	$(PY) site/checar.py repo
 	$(PY) site/checar.py links _site
+
+seguranca: checar
+	python3 -m venv $(VENV)-auditoria
+	$(VENV)-auditoria/bin/pip install -q --require-hashes -r site/requirements-audit.lock
+	$(VENV)-auditoria/bin/pip-audit -r site/requirements.lock --require-hashes --disable-pip
 
 ver: site
 	@echo "Abrindo em http://localhost:$(PORTA) (Ctrl+C para parar)"

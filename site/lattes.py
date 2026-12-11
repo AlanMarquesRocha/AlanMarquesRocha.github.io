@@ -245,7 +245,7 @@ def converter(raiz: ET.Element) -> dict:
         "gerado_em": date.today().isoformat(),
         "atualizado_no_lattes": data_lattes(a(raiz, "DATA-ATUALIZACAO")),
         "id_lattes": id_lattes,
-        "url_lattes": f"http://lattes.cnpq.br/{id_lattes}" if id_lattes else "",
+        "url_lattes": f"https://lattes.cnpq.br/{id_lattes}" if id_lattes else "",
         "orcid": a(dg, "ORCID-ID"),
         "nome": a(dg, "NOME-COMPLETO"),
         "nomes_em_citacoes": [n.strip() for n in a(dg, "NOME-EM-CITACOES-BIBLIOGRAFICAS").split(";") if n.strip()],

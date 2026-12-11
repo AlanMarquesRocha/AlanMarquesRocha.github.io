@@ -33,6 +33,30 @@ push na main ──► GitHub Actions (.github/workflows/site.yml)
 
 Em pull requests o pipeline roda os passos 1 a 3, sem publicar.
 
+## Segurança
+
+O workflow só publica se todas as etapas passarem:
+
+| Etapa | O que verifica |
+|:--|:--|
+| Dependências | instala só as versões travadas com hash (`site/requirements.lock`) e audita vulnerabilidades conhecidas (`pip-audit`) |
+| Regras de publicação (`site/checar.py`, `site/seguranca.py`) | nomes proibidos (resoluções, notas, protocolos...) e o **conteúdo** dos arquivos: segredos, CPF válido, matrícula com número, e-mail `@alu.ufc.br`, tipo de arquivo, tamanho, links simbólicos, SVG com script; PDFs são lidos por dentro |
+| Testes (`site/tests/`) | regras acima e filtragem de HTML, com dados sintéticos |
+| Links | nenhum link interno quebrado |
+
+Outras proteções:
+- O HTML dos READMEs de código passa por um filtro (`nh3`) que remove scripts, eventos, estilos e esquemas de URL perigosos.
+- As Actions são fixadas pelo SHA do commit; o Dependabot propõe atualizações mensais para revisão.
+- No GitHub estão ligados: Secret Scanning, Push Protection e alertas/correções do Dependabot.
+- O formulário só mostra sucesso com confirmação explícita do serviço e desiste após 15 s.
+
+A verificação de conteúdo é uma rede de segurança, não uma garantia: um arquivo com dados de alunos fica
+público no repositório no momento em que é enviado, mesmo que a publicação no site seja barrada.
+Resoluções, notas e listas de alunos devem continuar **fora** do repositório.
+
+Se um arquivo legítimo for barrado por engano, revise-o; sendo mesmo seguro, inclua o caminho exato em
+`PERMITIDOS` no `site/checar.py`.
+
 ## Atualizar as publicações (Lattes)
 
 1. Na Plataforma Lattes, entre no currículo e use **Exportar → XML**; o arquivo baixado é um `.zip`.
@@ -82,9 +106,10 @@ teses ficam no idioma original.
 ## Ver o site no computador
 
 ```bash
-make dependencias   # uma vez
+make dependencias   # uma vez: cria .venv/ com as versões travadas
 make ver            # gera e abre em http://localhost:8000
 make checar         # mesmas verificações do GitHub Actions
+make seguranca      # checar + auditoria de vulnerabilidades das dependências
 ```
 
 ## Personalizar

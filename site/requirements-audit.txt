@@ -1,0 +1,2 @@
+# Ferramentas de auditoria usadas só no CI (separadas das dependências do build).
+pip-audit==2.10.1

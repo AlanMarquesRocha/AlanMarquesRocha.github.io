@@ -12,6 +12,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
+.venv-auditoria/
 venv/
 
 # Sistema operacional
@@ -29,3 +30,15 @@ _site/
 # Currículo Lattes bruto (tem dados pessoais; só o lattes.json vai para o git)
 site/dados/*.xml
 site/dados/*.zip
+
+# Segredos e credenciais locais (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json

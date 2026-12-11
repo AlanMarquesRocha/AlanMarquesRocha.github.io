@@ -177,17 +177,36 @@
       campos.forEach((c) => { if (!conferir(c)) valido = false; });
       if (!valido) { mostrar("invalido", "erro"); form.querySelector('[aria-invalid="true"]').focus(); return; }
       if (form.botcheck.checked) return;  // robôs marcam o campo escondido
+      if (form.dataset.enviando === "1") return;  // evita envio duplicado
+      form.dataset.enviando = "1";
       botao.disabled = true; mostrar("enviando");
+      // só os campos esperados, sem espaços nas pontas
+      const corpo = {};
+      ["access_key", "from_name", "botcheck", "name", "email", "subject", "message"].forEach((k) => {
+        const c = form.elements[k];
+        if (c) corpo[k] = k === "botcheck" ? c.checked : String(c.value).trim();
+      });
+      const controle = new AbortController();
+      const limite = setTimeout(() => controle.abort(), 15000);  // 15 s sem resposta = falha
       try {
         const r = await fetch(form.action, {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          body: JSON.stringify(corpo), signal: controle.signal,
         });
-        const dados = await r.json().catch(() => ({}));
-        if (r.ok && dados.success !== false) { form.reset(); campos.forEach((c) => c.removeAttribute("aria-invalid")); mostrar("ok", "ok"); }
-        else mostrar("erro", "erro");
-      } catch (_) { mostrar("erro", "erro"); }
-      botao.disabled = false;
+        const dados = await r.json().catch(() => null);
+        // sucesso só com confirmação explícita do serviço; qualquer outra resposta mantém o texto para nova tentativa
+        if (r.ok && dados && dados.success === true) {
+          form.reset(); campos.forEach((c) => c.removeAttribute("aria-invalid")); mostrar("ok", "ok");
+        } else {
+          mostrar("erro", "erro");
+        }
+      } catch (_) {
+        mostrar("erro", "erro");  // falha de rede ou tempo esgotado
+      } finally {
+        clearTimeout(limite);
+        botao.disabled = false;
+        delete form.dataset.enviando;
+      }
     });
   }
 

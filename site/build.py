@@ -31,6 +31,9 @@ from pathlib import Path, PurePosixPath
 
 import markdown
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seguranca  # noqa: E402
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
@@ -428,8 +431,11 @@ class Construtor:
     # ---------- links dentro das tabelas ----------
     def resolver(self, base: str, href: str) -> tuple[str, str]:
         """(destino, tipo). destino relativo à raiz do site, ou URL absoluta."""
-        if re.match(r"^[a-z]+:", href) or href.startswith("#"):
+        if href.startswith("#") or seguranca.url_externa_permitida(href):
             return href, "externo"
+        if re.match(r"^[a-z][a-z0-9+.\-]*:", href, re.I):  # javascript:, data:, etc.
+            self.avisos.append(f"link com esquema não permitido em {base}/README.md: {href[:40]}")
+            return "", "quebrado"
         alvo = norm(f"{base}/{href}")
         if alvo in self.versionados_set:
             tipo = "pdf" if alvo.lower().endswith(".pdf") else "arquivo"
@@ -689,7 +695,8 @@ class Construtor:
             return
         texto = readme.read_text(encoding="utf-8")
         texto = re.sub(r"^#\s+.+$", "", texto, count=1, flags=re.M)  # o título já está no cabeçalho
-        corpo = markdown.markdown(texto, extensions=["tables", "fenced_code", "sane_lists"])
+        corpo = markdown.markdown(texto, extensions=["tables", "fenced_code", "sane_lists"],
+                                  extension_configs={"tables": {"use_align_attribute": True}})
 
         def ajustar(m: re.Match) -> str:
             attr, url = m.group(1), m.group(2)
@@ -703,7 +710,7 @@ class Construtor:
         corpo = re.sub(r'(href|src)="([^"]+)"', ajustar, corpo)
         corpo = re.sub(r"<h([1-5])>", lambda m: f"<h{min(int(m.group(1)) + 1, 6)}>", corpo)
         corpo = re.sub(r"</h([1-5])>", lambda m: f"</h{min(int(m.group(1)) + 1, 6)}>", corpo)
-        proj.readme_html = Markup(corpo)
+        proj.readme_html = Markup(seguranca.sanitizar_html(corpo))  # filtrado antes de ser marcado como seguro
 
     # ---------- publicações ----------
     def publicacoes(self) -> dict:

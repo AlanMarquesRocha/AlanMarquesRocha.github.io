@@ -258,25 +258,18 @@
     const caixa = cena.parentElement;
     const texto = document.querySelector(".heroi-txt");
     const FOLGA = 40;          // px livres entre o cubo e o texto
-    const MINIMA = 0.45;       // menor escala: abaixo disso o cubo é empurrado para fora da tela
-    const VISIVEL_MIN = 70;    // se sobrar menos que isso de cubo visível, ele não aparece
+    const MINIMA = 0.45;       // abaixo desta escala o cubo não encolhe mais: passa por trás do texto
     const ajustarTamanho = () => {
       caixa.style.setProperty("--escala", "1");
-      caixa.style.setProperty("--desloc", "0px");
       let direita = 0;
       cena.querySelectorAll(".face").forEach((f) => { direita = Math.max(direita, f.getBoundingClientRect().right); });
       direita *= 1.08;  // margem para as camadas girando
       const limite = texto.getBoundingClientRect().left - FOLGA;
       // o centro do cubo fica em x = 0, então a borda direita é proporcional à escala
-      let escala = direita > 0 ? Math.min(1, limite / direita) : 1;
-      let desloc = 0;
-      if (escala < MINIMA) {             // pouco espaço: mantém um tamanho mínimo e mostra menos da metade
-        escala = MINIMA;
-        desloc = limite - direita * escala;  // negativo: empurra para a esquerda
-      }
-      caixa.style.setProperty("--escala", String(escala));
-      caixa.style.setProperty("--desloc", `${Math.round(desloc)}px`);
-      caixa.classList.toggle("sem-espaco", limite < VISIVEL_MIN);
+      const escala = direita > 0 ? Math.min(1, limite / direita) : 1;
+      const atras = escala < MINIMA;   // não cabe ao lado do texto
+      caixa.style.setProperty("--escala", String(atras ? 1 : escala));
+      caixa.classList.toggle("atras-do-texto", atras);
     };
     ajustarTamanho();
     let tAjuste;

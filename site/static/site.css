@@ -581,12 +581,13 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
   left: calc(var(--peca) * -1.5);     /* metade do cubo fica para fora da tela, à esquerda */
   top: calc(38% + 1cm);               /* 1 cm abaixo da posição anterior */
   /* --escala é calculada em site.js para o cubo nunca alcançar o texto; o centro fica na borda da tela */
-  transform: translateY(-50%) translateX(var(--desloc, 0px)) scale(var(--escala, 1)); transform-origin: 50% 50%;
+  transform: translateY(-50%) scale(var(--escala, 1)); transform-origin: 50% 50%;
   perspective: 1800px;
   opacity: .5;                        /* translúcido em todas as telas */
   transition: opacity .3s;
 }
-.cubo-cena.sem-espaco { opacity: 0; visibility: hidden; }
+/* sem espaço ao lado do texto: o cubo volta ao tamanho cheio e passa por trás do texto, bem translúcido */
+.cubo-cena.atras-do-texto { opacity: .32; }
 .cubo {
   position: absolute; inset: 0; transform-style: preserve-3d;
   transform: rotateX(-24deg) rotateY(35deg);   /* vista girada 35° */

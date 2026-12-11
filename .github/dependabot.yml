@@ -12,5 +12,7 @@ updates:
     directory: "/site"
     schedule:
       interval: "monthly"
+    # atualiza só as versões travadas (requirements.lock), sem mexer nos mínimos do requirements.txt
+    versioning-strategy: lockfile-only
     commit-message:
       prefix: "Atualiza dependências"

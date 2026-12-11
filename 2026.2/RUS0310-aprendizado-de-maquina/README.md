@@ -37,14 +37,14 @@
 
 | Lista | Unidade | Tema | Arquivo |
 |:--:|:--:|:--|:--|
-| 00 | — | Revisão dos conceitos matemáticos essenciais | [📄 lista-00](listas-de-exercicio/RUS0310_ML_lista-00.pdf) |
-| 01 | 01 | Introdução ao Aprendizado de Máquina | [📄 lista-01](listas-de-exercicio/RUS0310_ML_lista-01.pdf) |
-| 02 | 02 | Extração de Características | [📄 lista-02](listas-de-exercicio/RUS0310_ML_lista-02.pdf) |
-| 03 | 02 | Redução de dimensionalidade: Análise de Componentes Principais (PCA) | [📄 lista-03](listas-de-exercicio/RUS0310_ML_lista-03.pdf) |
-| 04 | 04 | k-NN, medidas de distância e avaliação | [📄 lista-04](listas-de-exercicio/RUS0310_ML_lista-04.pdf) |
-| 05 | 04 | Implementação do k-NN do zero com a base Iris | [📄 lista-05](listas-de-exercicio/RUS0310_ML_lista-05.pdf) |
-| 06 | 03 | Árvores de Decisão com a base Iris | [📄 lista-06](listas-de-exercicio/RUS0310_ML_lista-06.pdf) · [📄 parte 2](listas-de-exercicio/RUS0310_ML_lista-06_parte-2.pdf) · [📄 versão completa](listas-de-exercicio/RUS0310_ML_lista-06_complexa.pdf) |
-| 07 | 05 | Aprendizagem Bayesiana: Naive Bayes gaussiano | [📄 lista-07](listas-de-exercicio/RUS0310_ML_lista-07.pdf) |
+| 00 | — | Revisão dos conceitos matemáticos essenciais | [📄 lista-00](listas-de-exercicio/RUS0310_ML_lista-00/RUS0310_ML_lista-00.pdf) |
+| 01 | 01 | Introdução ao Aprendizado de Máquina | [📄 lista-01](listas-de-exercicio/RUS0310_ML_lista-01/RUS0310_ML_lista-01.pdf) |
+| 02 | 02 | Extração de Características | [📄 lista-02](listas-de-exercicio/RUS0310_ML_lista-02/RUS0310_ML_lista-02.pdf) |
+| 03 | 02 | Redução de dimensionalidade: Análise de Componentes Principais (PCA) | [📄 lista-03](listas-de-exercicio/RUS0310_ML_lista-03/RUS0310_ML_lista-03.pdf) |
+| 04 | 04 | k-NN, medidas de distância e avaliação | [📄 lista-04](listas-de-exercicio/RUS0310_ML_lista-04/RUS0310_ML_lista-04.pdf) |
+| 05 | 04 | Implementação do k-NN do zero com a base Iris | [📄 lista-05](listas-de-exercicio/RUS0310_ML_lista-05/RUS0310_ML_lista-05.pdf) |
+| 06 | 03 | Árvores de Decisão com a base Iris | [📄 lista-06](listas-de-exercicio/RUS0310_ML_lista-06/RUS0310_ML_lista-06.pdf) · [📄 parte 2](listas-de-exercicio/RUS0310_ML_lista-06/RUS0310_ML_lista-06_parte-2.pdf) · [📄 versão completa](listas-de-exercicio/RUS0310_ML_lista-06/RUS0310_ML_lista-06_complexa.pdf) |
+| 07 | 05 | Aprendizagem Bayesiana: Naive Bayes gaussiano | [📄 lista-07](listas-de-exercicio/RUS0310_ML_lista-07/RUS0310_ML_lista-07.pdf) |
 
 ## 🛠️ Projetos práticos
 

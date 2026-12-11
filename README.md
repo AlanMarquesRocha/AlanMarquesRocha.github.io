@@ -79,6 +79,7 @@ Os materiais estão organizados **por semestre letivo** e, dentro de cada semest
 
 - Semestres: `AAAA.S` (ex.: `2026.2`)
 - Disciplinas: `CODIGO-nome-da-disciplina` (ex.: `RUS0310-aprendizado-de-maquina`)
+- Listas de exercícios: cada lista em sua própria pasta, `CODIGO_SIGLA_lista-NN/` (ex.: `RUS0310_ML_lista-06/`)
 - Arquivos: letras minúsculas, sem acentos e com hífens (ex.: `aula-01-introducao.pdf`)
 
 ---

@@ -14,10 +14,10 @@ site:
 professor:
   nome: "Alan Marques da Rocha"
   nome_curto: "Prof. Alan Rocha"
-  cargo: "Professor"
+  cargo: "Professor Assistente"
   instituicao: "Universidade Federal do Ceará — Campus de Russas"
   # Foto opcional: coloque o arquivo em site/static/ e informe o nome (ex.: foto.jpg).
-  foto: ""
+  foto: "foto.jpg"
   # Texto de apresentação. Vazio = usa o resumo do Lattes.
   bio: ""
   # E-mail público (opcional). Vazio = não aparece no site.

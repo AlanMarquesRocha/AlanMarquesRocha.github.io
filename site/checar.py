@@ -4,6 +4,7 @@
   python site/checar.py repo          regras de publicação do repositório
   python site/checar.py links _site [--base /subpasta]
                                       links internos do site gerado
+  python site/checar.py csp _site     política de segurança de conteúdo (CSP) em todas as páginas
 
 "repo" falha se algum arquivo versionado não puder ser publicado:
   - pelo NOME: resoluções de listas, protocolos de avaliação, relação de equipes,
@@ -155,6 +156,22 @@ def checar_links(pasta: Path, base: str = "") -> int:
     return 1 if erros else 0
 
 
+def checar_csp(pasta: Path) -> int:
+    """Toda página gerada precisa da CSP antes de qualquer recurso e não pode ter script/estilo embutido."""
+    if not pasta.is_dir():
+        print(f"ERRO: pasta {pasta} não existe (rode site/build.py antes)")
+        return 1
+    paginas = sorted(pasta.rglob("*.html"))
+    erros = []
+    for html_ in paginas:
+        for problema in seguranca.verificar_csp_html(html_.read_text(encoding="utf-8")):
+            erros.append(f"{html_.relative_to(pasta)}: {problema}")
+    for e in erros:
+        print(f"::error::CSP — {e}" if _actions() else f"ERRO: CSP — {e}")
+    print(f"CSP: {len(paginas)} páginas verificadas, {len(erros)} problema(s).")
+    return 1 if erros else 0
+
+
 def _actions() -> bool:
     import os
     return "GITHUB_ACTIONS" in os.environ
@@ -171,6 +188,8 @@ def main() -> int:
             base = args[i + 1]
             args = args[:i] + args[i + 2:]
         return checar_links(Path(args[0] if args else RAIZ / "_site"), base)
+    if len(sys.argv) >= 2 and sys.argv[1] == "csp":
+        return checar_csp(Path(sys.argv[2] if len(sys.argv) > 2 else RAIZ / "_site"))
     print(__doc__)
     return 2
 

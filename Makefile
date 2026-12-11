@@ -25,6 +25,7 @@ testes:
 checar: testes site
 	$(PY) site/checar.py repo
 	$(PY) site/checar.py links _site
+	$(PY) site/checar.py csp _site
 
 seguranca: checar
 	python3 -m venv $(VENV)-auditoria

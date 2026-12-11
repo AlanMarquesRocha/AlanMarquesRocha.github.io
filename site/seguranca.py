@@ -140,3 +140,86 @@ def sanitizar_html(html_texto: str) -> str:
 
 def url_externa_permitida(href: str) -> bool:
     return bool(re.match(r"^(https?:|mailto:)", href, re.I))
+
+
+# --------------------------------------------------------------------------------------------
+# CSP das páginas geradas
+# --------------------------------------------------------------------------------------------
+from html.parser import HTMLParser  # noqa: E402
+
+DIRETIVAS_OBRIGATORIAS = {"object-src": "'none'", "base-uri": "'none'"}
+FONTES_PROIBIDAS = ("'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", "*", "data:", "http:", "https:")
+
+
+class _PaginaCSP(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.csp: str | None = None
+        self.recurso_antes_da_csp = False
+        self.problemas: list[str] = []
+        self._script_inline = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "content-security-policy":
+            if self.csp is None:
+                self.csp = a.get("content") or ""
+            return
+        if self.csp is None and tag in ("script", "link", "style", "img", "iframe", "object", "embed", "base"):
+            self.recurso_antes_da_csp = True
+        for nome, valor in attrs:
+            if nome.startswith("on"):
+                self.problemas.append(f"evento embutido ({nome})")
+            elif nome == "style":
+                self.problemas.append("atributo style embutido")
+            elif nome in ("href", "src", "action", "formaction") and valor \
+                    and valor.strip().lower().replace("\t", "").replace("\n", "").startswith("javascript:"):
+                self.problemas.append(f"URL javascript: em {nome}")
+        if tag == "script":
+            src = a.get("src")
+            if not src:
+                self._script_inline = True
+            elif re.match(r"^(?:[a-z][a-z0-9+.-]*:)?//", src, re.I):
+                self.problemas.append("script de outra origem")
+        elif tag == "style":
+            self.problemas.append("bloco <style> embutido")
+        elif tag == "base":
+            self.problemas.append("elemento <base>")
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self._script_inline = False
+
+    def handle_data(self, data):
+        if self._script_inline and data.strip():
+            self.problemas.append("script embutido")
+
+
+def _diretivas(csp: str) -> dict[str, list[str]]:
+    d = {}
+    for parte in csp.split(";"):
+        itens = parte.split()
+        if itens:
+            d.setdefault(itens[0].lower(), itens[1:])
+    return d
+
+
+def verificar_csp_html(texto: str) -> list[str]:
+    """Problemas de CSP numa página HTML gerada (lista vazia = ok)."""
+    p = _PaginaCSP()
+    p.feed(texto)
+    problemas = list(dict.fromkeys(p.problemas))
+    if p.csp is None:
+        return problemas + ["sem meta Content-Security-Policy"]
+    if p.recurso_antes_da_csp:
+        problemas.append("recurso carregado antes da CSP")
+    d = _diretivas(p.csp)
+    scripts = d.get("script-src", d.get("default-src"))
+    if scripts is None:
+        problemas.append("CSP sem script-src nem default-src")
+    elif any(f in FONTES_PROIBIDAS for f in scripts):
+        problemas.append("script-src permissivo demais")
+    for diretiva, valor in DIRETIVAS_OBRIGATORIAS.items():
+        if valor not in d.get(diretiva, []) and not (diretiva == "object-src" and d.get("default-src") == ["'none'"]):
+            problemas.append(f"CSP sem {diretiva} {valor}")
+    return problemas

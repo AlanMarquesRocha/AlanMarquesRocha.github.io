@@ -76,10 +76,11 @@
   </div>
   <div class="grade-codigos">
     {% for p in andamento[:3] %}
+    {% set desc = p['descricao_' ~ lang] if lang != 'pt' and p['descricao_' ~ lang] else t(p.descricao) %}
     <a class="cartao-cod-proj" href="{{ pag }}projetos/index.html">
-      <span class="cartao-cod">{{ m.periodo(p.inicio, p.fim, _) }}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</span>
+      <span class="cartao-cod">{{ _('natureza_' ~ ((p.tipo or p.natureza or 'outra') | replace(' ', '_'))) }} · {{ m.periodo(p.inicio, p.fim, _) }}</span>
       <strong>{{ p.nome }}</strong>
-      {% if p.descricao %}<span class="cartao-resumo">{{ t(p.descricao) | truncate(170, end="…") }}</span>{% endif %}
+      {% if desc %}<span class="cartao-resumo">{{ desc | truncate(170, end="…") }}</span>{% endif %}
     </a>
     {% endfor %}
   </div>

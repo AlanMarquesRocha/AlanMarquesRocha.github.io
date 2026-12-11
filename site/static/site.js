@@ -77,83 +77,68 @@
     atualizar();
   });
 
-  // fundo do topo: rede neural discreta (camadas de nós, conexões e pulsos)
+  // fundo do topo: rede de conexões em movimento (partículas que se ligam quando se aproximam)
   const tela = document.querySelector(".heroi-rede");
   if (tela && tela.getContext) {
     const ctx = tela.getContext("2d");
     const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let L = [], arestas = [], pulsos = [], w = 0, h = 0, visivel = true, quadro;
+    const DIST = 150;
+    let nos = [], w = 0, h = 0, visivel = true;
 
     const montar = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = tela.clientWidth; h = tela.clientHeight;
       tela.width = w * dpr; tela.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const camadas = w < 700 ? 4 : 7;
-      L = [];
-      for (let c = 0; c < camadas; c++) {
-        const n = 3 + Math.floor(Math.random() * 4);
-        const x = w * (0.08 + 0.9 * (c / (camadas - 1)));
-        const col = [];
-        for (let k = 0; k < n; k++) {
-          col.push({ x, y: h * ((k + 1) / (n + 1)) + (Math.random() - 0.5) * 30, f: Math.random() * 6.28 });
-        }
-        L.push(col);
-      }
-      arestas = [];
-      for (let c = 0; c < L.length - 1; c++) {
-        L[c].forEach((a) => {
-          L[c + 1].forEach((b) => { if (Math.random() < 0.55) arestas.push([a, b]); });
-        });
-      }
-      pulsos = [];
+      const n = Math.max(35, Math.min(110, Math.round((w * h) / 9500)));
+      nos = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55,
+        r: 1.6 + Math.random() * 1.8, ouro: Math.random() < 0.12,
+      }));
     };
 
-    // mais apagado à esquerda (atrás do texto), mais visível à direita
-    const alfa = (x) => 0.25 + 0.75 * Math.min(1, Math.max(0, x / w));
+    // um pouco mais suave atrás do texto (à esquerda), sem sumir
+    const alfa = (x) => 0.55 + 0.45 * Math.min(1, Math.max(0, x / w));
 
-    const desenhar = (tempo) => {
+    const passo = () => {
+      nos.forEach((p) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
+      });
+    };
+
+    const desenhar = () => {
       ctx.clearRect(0, 0, w, h);
-      const os = parado ? 0 : tempo / 2600;
-      const pos = (n) => ({ x: n.x + Math.sin(os + n.f) * 4, y: n.y + Math.cos(os * 0.8 + n.f) * 5 });
       ctx.lineWidth = 1;
-      arestas.forEach(([a, b]) => {
-        const p = pos(a), q = pos(b);
-        ctx.strokeStyle = `rgba(150,185,230,${0.09 * alfa(p.x)})`;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-      });
-      L.flat().forEach((n) => {
-        const p = pos(n);
-        ctx.fillStyle = `rgba(190,210,240,${0.38 * alfa(p.x)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, 6.283); ctx.fill();
-      });
-      if (!parado) {
-        if (pulsos.length < 9 && Math.random() < 0.04 && arestas.length) {
-          pulsos.push({ e: arestas[Math.floor(Math.random() * arestas.length)], t: 0, v: 0.004 + Math.random() * 0.004 });
+      for (let i = 0; i < nos.length; i++) {
+        const a = nos[i];
+        for (let k = i + 1; k < nos.length; k++) {
+          const b = nos[k];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < DIST * DIST) {
+            const f = 1 - Math.sqrt(d2) / DIST;
+            ctx.strokeStyle = `rgba(170,205,245,${0.42 * f * alfa((a.x + b.x) / 2)})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
         }
-        pulsos = pulsos.filter((p) => p.t <= 1);
-        pulsos.forEach((p) => {
-          p.t += p.v;
-          const a = pos(p.e[0]), b = pos(p.e[1]);
-          const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, 7);
-          g.addColorStop(0, `rgba(229,180,46,${0.55 * alfa(x)})`);
-          g.addColorStop(1, "rgba(229,180,46,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.283); ctx.fill();
-        });
       }
+      nos.forEach((p) => {
+        ctx.fillStyle = p.ouro ? `rgba(229,180,46,${0.9 * alfa(p.x)})` : `rgba(215,230,250,${0.75 * alfa(p.x)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      });
     };
 
-    const laco = (tempo) => {
-      if (visivel && !document.hidden) desenhar(tempo);
-      quadro = requestAnimationFrame(laco);
+    const laco = () => {
+      if (visivel && !document.hidden) { passo(); desenhar(); }
+      requestAnimationFrame(laco);
     };
     montar();
-    if (parado) desenhar(0);
-    else quadro = requestAnimationFrame(laco);
+    if (parado) desenhar(); else requestAnimationFrame(laco);
     let r;
-    window.addEventListener("resize", () => { clearTimeout(r); r = setTimeout(() => { montar(); if (parado) desenhar(0); }, 150); });
+    window.addEventListener("resize", () => { clearTimeout(r); r = setTimeout(() => { montar(); desenhar(); }, 150); });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((es) => { visivel = es[0].isIntersecting; }).observe(tela);
     }

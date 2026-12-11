@@ -9,7 +9,6 @@
   --azul-700: #164a86;
   --azul-600: #1e5a96;
   --azul-100: #e7eef7;
-  --grafite: #0d121a;
   --ouro: #e5b42e;
   --ouro-escuro: #9a7414;
 
@@ -81,7 +80,7 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 /* ---------- topo ---------- */
 .topo {
   position: sticky; top: 0; z-index: 5;
-  background: color-mix(in srgb, var(--grafite) 94%, transparent);
+  background: color-mix(in srgb, var(--azul-800) 94%, transparent);
   backdrop-filter: saturate(1.4) blur(8px);
   border-bottom: 3px solid var(--ouro);
 }
@@ -95,8 +94,10 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 .marca-txt small { color: #b9c9e0; font-size: .78rem; }
 .nav { display: flex; align-items: center; gap: .25rem; }
 .nav a {
-  color: #dbe5f3; text-decoration: none; padding: .45rem .75rem; border-radius: 8px; font-size: .95rem; font-weight: 500;
+  color: #dbe5f3; text-decoration: none; padding: .45rem .65rem; border-radius: 8px; font-size: .95rem; font-weight: 500;
+  white-space: nowrap;
 }
+.marca-txt { white-space: nowrap; }
 .nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
 .nav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.14); box-shadow: inset 0 -2px 0 var(--ouro); }
 .tema-btn, .menu-btn { background: none; border: 0; cursor: pointer; color: #dbe5f3; padding: .45rem; border-radius: 8px; }
@@ -125,13 +126,13 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 .topo-btn[hidden] { display: none; }
 .nota-idioma { font-size: .88rem; color: var(--texto-2); background: var(--superficie-2); border-radius: 8px; padding: .5rem .8rem; }
 
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .menu-btn { display: block; }
   .idiomas { margin: .4rem 0 0; padding: .4rem 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
   .nav a.bandeira { padding: .45rem; }
   .nav {
     position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
-    background: var(--grafite); padding: .5rem 1rem 1rem; border-bottom: 3px solid var(--ouro);
+    background: var(--azul-800); padding: .5rem 1rem 1rem; border-bottom: 3px solid var(--ouro);
     display: none;
   }
   .nav.aberto { display: flex; }
@@ -143,14 +144,12 @@ h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
 .heroi {
   position: relative; overflow: hidden; isolation: isolate;
   background:
-    radial-gradient(900px 420px at 82% -5%, rgba(229,180,46,.09), transparent 62%),
-    radial-gradient(700px 500px at 8% 110%, rgba(90,140,200,.10), transparent 60%),
-    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px) 0 0 / 34px 34px,
-    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px) 0 0 / 34px 34px,
-    linear-gradient(165deg, #090d13 0%, #0f151f 55%, #151d2a 100%);
+    radial-gradient(1000px 420px at 85% -10%, rgba(229,180,46,.16), transparent 60%),
+    radial-gradient(800px 500px at 5% 110%, rgba(120,170,230,.16), transparent 60%),
+    linear-gradient(160deg, var(--azul-900), var(--azul-700));
   color: #fff; padding: 3.5rem 1.25rem 0;
 }
-/* rede neural animada (desenhada em site.js); discreta e só decorativa */
+/* rede de conexões animada (desenhada em site.js); só decorativa */
 .heroi-rede { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .heroi-int { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
 .heroi h1 { color: #fff; }
@@ -383,7 +382,7 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .pub-tipo { color: var(--ouro); } }
 
 /* ---------- rodapé ---------- */
-.rodape { margin-top: 3rem; background: var(--grafite); color: #c4d0e2; border-top: 3px solid var(--ouro); }
+.rodape { margin-top: 3rem; background: var(--azul-900); color: #c4d0e2; border-top: 3px solid var(--ouro); }
 .rodape-int { max-width: var(--largura); margin: 0 auto; padding: 2rem 1.25rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
 .rodape-logo { width: 150px; background: #fff; padding: .6rem; border-radius: 10px; }
 .rodape-txt p { margin: .3rem 0; }

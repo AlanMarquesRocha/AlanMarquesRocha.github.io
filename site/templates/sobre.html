@@ -73,7 +73,8 @@
         <h2>{{ _('no_site') }}</h2>
         <ul class="lista-simples">
           <li><a href="{{ pag }}disciplinas/index.html">{{ _('x_disciplinas', n=totais.disciplinas) }}</a></li>
-          {% if tem_projetos %}<li><a href="{{ pag }}projetos/index.html">{{ _('x_projetos', n=totais.projetos) }}</a></li>{% endif %}
+          {% if totais.projetos %}<li><a href="{{ pag }}projetos/index.html">{{ _('x_projetos', n=totais.projetos) }}</a></li>{% endif %}
+          {% if tem_grupos %}<li><a href="{{ pag }}grupos/index.html">{{ _('x_grupos', n=totais.grupos) }}</a></li>{% endif %}
           <li><a href="{{ pag }}codigos/index.html">{{ _('x_projetos_codigo', n=totais.codigos) }}</a></li>
           {% if tem_publicacoes %}<li><a href="{{ pag }}publicacoes/index.html">{{ _('x_publicacoes', n=totais.publicacoes) }}</a></li>{% endif %}
         </ul>

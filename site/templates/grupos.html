@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block titulo %}{{ _('nav_grupos') }} · {{ site.titulo }}{% endblock %}
+{% block conteudo %}
+<div class="pagina">
+  <header class="pagina-cab">
+    <p class="sobretitulo">{{ _('pesquisa') }}</p>
+    <h1>{{ _('grupos_titulo') }}</h1>
+    <p class="pagina-sub">{{ _('grupos_sub') }}</p>
+  </header>
+  <div class="grade-projetos">
+    {% for g in grupos %}{{ m.atividade(g, _, t, lang, _('grupo')) }}{% endfor %}
+  </div>
+  {% if lattes and lattes.atualizado_no_lattes %}
+  <p class="nota">{{ _('dados_lattes', data=data(lattes.atualizado_no_lattes)) }}</p>
+  {% endif %}
+</div>
+{% endblock %}

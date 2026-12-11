@@ -1,24 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
 {% block titulo %}{{ _('nav_projetos') }} · {{ site.titulo }}{% endblock %}
-{% macro cartao(p, aberto) %}
-<article class="projeto {{ 'projeto-ativo' if p.em_andamento else '' }}">
-  <div class="projeto-cab">
-    {% if p.natureza %}<span class="pub-tipo">{{ _('natureza_' ~ (p.natureza | replace(' ', '_'))) }}</span>{% endif %}
-    {% if p.em_andamento %}<span class="etiqueta etiqueta-atual">{{ _('em_andamento') }}</span>{% endif %}
-  </div>
-  <h3>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h3>
-  <p class="lt-obs">{{ m.periodo(p.inicio, p.fim, _) }}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</p>
-  {% if p.descricao %}
-    {% if aberto %}
-      {% set traduzida = t(p.descricao) %}
-      <p class="projeto-desc"{% if traduzida == p.descricao and lang != 'pt' %} lang="pt-BR"{% endif %}>{{ traduzida }}</p>
-    {% else %}
-      <details><summary>{{ _('descricao_curta') }}</summary><p class="projeto-desc">{{ p.descricao }}</p></details>
-    {% endif %}
-  {% endif %}
-</article>
-{% endmacro %}
 {% block conteudo %}
 <div class="pagina">
   <header class="pagina-cab">
@@ -26,26 +8,16 @@
     <h1>{{ _('projetos_titulo') }}</h1>
     <p class="pagina-sub">{{ _('projetos_sub') }}</p>
   </header>
-
   {% if andamento %}
   <div class="grade-projetos">
-    {% for p in andamento %}{{ cartao(p, true) }}{% endfor %}
+    {% for p in andamento %}{{ m.atividade(p, _, t, lang, _('natureza_' ~ ((p.tipo or p.natureza or 'outra') | replace(' ', '_')))) }}{% endfor %}
   </div>
   {% else %}
-  <div class="vazio"><p>{{ _('sem_projetos') }}</p></div>
-  {% endif %}
-
-  {% if concluidos %}
-  <section class="bloco">
-    <div class="bloco-cab"><h2>{{ _('projetos_concluidos') }}</h2></div>
-    {% if lang != 'pt' %}<p class="nota">{{ _('texto_original') }}</p>{% endif %}
-    <div class="lista-concluidos">
-      {% for p in concluidos %}{{ cartao(p, false) }}{% endfor %}
-    </div>
-  </section>
-  {% endif %}
-  {% if lattes and lattes.atualizado_no_lattes %}
-  <p class="nota">{{ _('dados_lattes', data=data(lattes.atualizado_no_lattes)) }}</p>
+  <div class="vazio">
+    <p class="vazio-icone" aria-hidden="true">🧪</p>
+    <h2>{{ _('sem_projetos_titulo') }}</h2>
+    <p>{{ _('sem_projetos') }}</p>
+  </div>
   {% endif %}
 </div>
 {% endblock %}

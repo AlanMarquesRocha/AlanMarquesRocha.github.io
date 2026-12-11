@@ -40,3 +40,16 @@
 {% endmacro %}
 
 {% macro periodo(inicio, fim, _) %}{% if inicio and fim and inicio == fim %}{{ inicio }}{% elif inicio %}{{ inicio }}–{{ fim or _('atual') }}{% elif fim %}{{ fim }}{% endif %}{% endmacro %}
+
+{% macro atividade(p, _, t, lang, rotulo) %}
+{% set desc = p['descricao_' ~ lang] if lang != 'pt' and p['descricao_' ~ lang] else t(p.descricao) %}
+<article class="projeto projeto-ativo">
+  <div class="projeto-cab">
+    <span class="pub-tipo">{{ rotulo }}</span>
+    <span class="etiqueta etiqueta-atual">{{ _('em_andamento') }}</span>
+  </div>
+  <h3>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.nome }}</a>{% else %}{{ p.nome }}{% endif %}</h3>
+  <p class="lt-obs">{{ periodo(p.inicio, p.fim, _) }}{% if p.instituicao %} · {{ p.instituicao }}{% endif %}</p>
+  {% if desc %}<p class="projeto-desc"{% if lang != 'pt' and desc == p.descricao %} lang="pt-BR"{% endif %}>{{ desc }}</p>{% endif %}
+</article>
+{% endmacro %}

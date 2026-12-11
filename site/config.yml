@@ -48,16 +48,20 @@ lattes_ajustes:
       de: "Professor Substituto"
       para: "Professor Assistente"
 
-# Projetos que não estão no Lattes (opcional). Aparecem na aba "Projetos" junto com os do Lattes.
-# Exemplo:
-#   - nome: "Nome do projeto"
-#     descricao: "O que o projeto faz."
+# Aba "Projetos": o que está sendo desenvolvido agora (artigos, software, materiais...).
+# Só aparecem os que estiverem em andamento. Exemplo:
+#   - nome: "Título do artigo ou projeto"
+#     descricao: "Do que se trata, em uma ou duas frases."
+#     tipo: "artigo"               # artigo, software, desenvolvimento, pesquisa, extensao, ensino
 #     inicio: 2026
-#     situacao: "em andamento"     # ou "concluido"
-#     natureza: "pesquisa"         # pesquisa, extensao, ensino, desenvolvimento
-#     instituicao: "Universidade Federal do Ceará"
-#     link: "https://..."
+#     situacao: "em andamento"
+#     link: "https://..."          # opcional
+#     descricao_en: "..."          # opcionais: textos para as versões em inglês e espanhol
+#     descricao_es: "..."
 projetos: []
+
+# Aba "Grupos de pesquisa": os grupos ativos do Lattes entram sozinhos; aqui, grupos extras.
+grupos_de_pesquisa: []
 
 # Endereços antigos do site: cada página ganha ali um redirecionamento para o endereço atual.
 redirecionar_de:

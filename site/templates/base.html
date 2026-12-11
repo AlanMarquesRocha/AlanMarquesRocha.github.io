@@ -9,7 +9,7 @@
   <meta property="og:description" content="{{ self.descricao() }}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="{{ site.url }}static/foto.jpg">
-  <meta name="theme-color" content="#0d121a">
+  <meta name="theme-color" content="#0f2e57">
   {% for a in alternativas %}
   <link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.absoluta }}">
   {% endfor %}
@@ -34,8 +34,9 @@
         <a href="{{ pag }}index.html" {% if secao == "inicio" %}aria-current="page"{% endif %}>{{ _('nav_inicio') }}</a>
         <a href="{{ pag }}sobre/index.html" {% if secao == "sobre" %}aria-current="page"{% endif %}>{{ _('nav_sobre') }}</a>
         <a href="{{ pag }}disciplinas/index.html" {% if secao == "disciplinas" %}aria-current="page"{% endif %}>{{ _('nav_disciplinas') }}</a>
-        {% if tem_projetos %}
         <a href="{{ pag }}projetos/index.html" {% if secao == "projetos" %}aria-current="page"{% endif %}>{{ _('nav_projetos') }}</a>
+        {% if tem_grupos %}
+        <a href="{{ pag }}grupos/index.html" {% if secao == "grupos" %}aria-current="page"{% endif %}>{{ _('nav_grupos') }}</a>
         {% endif %}
         <a href="{{ pag }}codigos/index.html" {% if secao == "codigos" %}aria-current="page"{% endif %}>{{ _('nav_codigos') }}</a>
         {% if tem_publicacoes %}

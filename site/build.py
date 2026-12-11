@@ -749,15 +749,20 @@ class Construtor:
         semestres = sorted(self.ofertas, reverse=True)
         atual = cfg.get("semestre_atual") or (semestres[-1] if semestres else "")
 
-        # projetos: os do Lattes + os cadastrados em config.yml
-        projetos = [dict(p, origem="lattes") for p in (self.lattes or {}).get("projetos", [])]
-        projetos += [dict(p, origem="config") for p in (cfg.get("projetos") or [])]
-        for p in projetos:
-            p["em_andamento"] = "andamento" in str(p.get("situacao", "")).lower() or \
-                (not p.get("fim") and "conclu" not in str(p.get("situacao", "")).lower())
-        andamento = sorted([p for p in projetos if p["em_andamento"]], key=lambda p: -(p.get("inicio") or 0))
-        concluidos = sorted([p for p in projetos if not p["em_andamento"]],
-                            key=lambda p: (-(p.get("fim") or 0), -(p.get("inicio") or 0)))
+        # Grupos de pesquisa e projetos: só o que está ativo aparece no site.
+        # Do Lattes, o que tiver "grupo"/"group"/"laboratório" no nome é grupo; o resto é projeto.
+        def ativo(p):
+            situacao = str(p.get("situacao", "")).lower()
+            return "andamento" in situacao or (not p.get("fim") and "conclu" not in situacao)
+
+        def eh_grupo(p):
+            return bool(re.search(r"\b(grupo|group|laborat|lab|n[uú]cleo)\b", p.get("nome", ""), re.I))
+
+        do_lattes = [p for p in (self.lattes or {}).get("projetos", []) if ativo(p)]
+        grupos = [p for p in do_lattes if eh_grupo(p)] + [p for p in (cfg.get("grupos_de_pesquisa") or []) if ativo(p)]
+        andamento = [p for p in do_lattes if not eh_grupo(p)] + [p for p in (cfg.get("projetos") or []) if ativo(p)]
+        grupos.sort(key=lambda p: -(p.get("inicio") or 0))
+        andamento.sort(key=lambda p: -(p.get("inicio") or 0))
         totais = {
             "disciplinas": len({d.codigo for d in self.disciplinas.values()}),
             "aulas": sum(d.n_aulas for d in self.disciplinas.values()),
@@ -765,6 +770,7 @@ class Construtor:
             "codigos": len(self.codigos),
             "publicacoes": pubs.get("total", 0),
             "projetos": len(andamento),
+            "grupos": len(grupos),
         }
         for proj in self.codigos:
             self.zipar(proj)
@@ -775,7 +781,7 @@ class Construtor:
             self.tradutores.append(tr)
             comum = dict(site=cfg["site"], prof=prof, links=links, lattes=self.lattes,
                          pubs=pubs, github=self.url_github, ramo=self.ramo,
-                         tem_publicacoes=bool(pubs.get("total")), tem_projetos=bool(projetos),
+                         tem_publicacoes=bool(pubs.get("total")), tem_grupos=bool(grupos),
                          hoje=date.today().isoformat(), ano=date.today().year,
                          t=tr, _=tr.ui, data=tr.data, lang=codigo, lang_html=lang_html,
                          md=lambda texto, base, tr=tr: self.inline(texto, base, tr))
@@ -805,9 +811,9 @@ class Construtor:
                 ofertada_em = [s for s, ofs in self.ofertas.items() for o in ofs if o.disciplina is d]
                 pagina(d.url + "index.html", "disciplina.html", secao="disciplinas", d=d,
                        ofertada_em=sorted(ofertada_em))
-            if projetos:
-                pagina("projetos/index.html", "projetos.html", secao="projetos",
-                       andamento=andamento, concluidos=concluidos)
+            pagina("projetos/index.html", "projetos.html", secao="projetos", andamento=andamento)
+            if grupos:
+                pagina("grupos/index.html", "grupos.html", secao="grupos", grupos=grupos)
             pagina("codigos/index.html", "codigos.html", secao="codigos", codigos=self.codigos)
             for proj in self.codigos:
                 pagina(f"codigos/{proj.slug}/index.html", "codigo.html", secao="codigos", p=proj)

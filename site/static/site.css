@@ -597,4 +597,6 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 }
 /* em telas em que o cubo passa por baixo do texto, ele fica translúcido para não atrapalhar a leitura */
 @media (max-width: 1500px) { .cubo-cena { opacity: .32; } }
-@media (max-width: 900px) { .cubo-cena { display: none; } }
+/* só em computadores (tela larga e mouse/trackpad); celulares e tablets não mostram o cubo */
+.cubo-cena { display: none; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .cubo-cena { display: block; } }

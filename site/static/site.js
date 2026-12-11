@@ -77,9 +77,10 @@
     atualizar();
   });
 
-  // fundo do topo: rede de conexões em movimento (partículas que se ligam quando se aproximam)
-  const tela = document.querySelector(".heroi-rede");
-  if (tela && tela.getContext) {
+  // fundo do topo e da seção de contato: rede de conexões em movimento
+  // (partículas que se ligam quando se aproximam); cada tela anima só enquanto está visível
+  document.querySelectorAll(".heroi-rede").forEach((tela) => {
+    if (!tela.getContext) return;
     const ctx = tela.getContext("2d");
     const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const DIST = 150;
@@ -142,7 +143,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((es) => { visivel = es[0].isIntersecting; }).observe(tela);
     }
-  }
+  });
 
   // formulário de contato: envio em segundo plano, sem sair da página
   const form = document.querySelector("[data-contato]");

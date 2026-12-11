@@ -67,7 +67,7 @@ grupos_de_pesquisa: []
 # cadastrado no serviço (Web3Forms), que devolve uma chave de acesso. Sem chave, o formulário não aparece.
 contato:
   servico: "https://api.web3forms.com/submit"
-  chave: ""
+  chave: "bae5bef0-9c03-4abc-a88f-b01fa989ea78"
 
 # Endereços antigos do site: cada página ganha ali um redirecionamento para o endereço atual.
 redirecionar_de:

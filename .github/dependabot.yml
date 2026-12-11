@@ -1,0 +1,16 @@
+# Atualizações supervisionadas: o Dependabot abre pull requests para revisão; nada é publicado sozinho.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Atualiza Actions"
+
+  - package-ecosystem: "pip"
+    directory: "/site"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Atualiza dependências"

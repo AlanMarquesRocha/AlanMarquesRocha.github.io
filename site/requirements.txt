@@ -1,3 +1,7 @@
+# Dependências diretas do gerador do site. As versões exatas (com hashes) ficam em requirements.lock,
+# gerado com: pip-compile --generate-hashes --allow-unsafe -o site/requirements.lock site/requirements.txt
 Jinja2>=3.1
 Markdown>=3.5
 PyYAML>=6.0
+nh3>=0.2
+pypdf>=5.0

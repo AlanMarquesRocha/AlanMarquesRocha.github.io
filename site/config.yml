@@ -76,6 +76,10 @@ semestre_atual: "2026.2"
 
 # Correções aplicadas ao importar o Lattes (site/lattes.py), sem alterar o currículo.
 lattes_ajustes:
+  formacao:
+    - campo: titulo
+      de: "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacoonal"
+      para: "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacional"
   atuacao:
     - instituicao: "Universidade Federal do Ceará"
       de: "Professor Substituto"

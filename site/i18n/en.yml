@@ -285,7 +285,7 @@ conteudo:
   # títulos de tese, dissertação e TCC (Lattes)
   "Aprendizado Profundo com Regularização Biomecânica Diferenciável para Segmentação Espaço-Temporal do Ventrículo Esquerdo e Estimativa da Fração de Ejeção em Ecocardiografia": "Deep Learning with Differentiable Biomechanical Regularization for Spatio-Temporal Left Ventricle Segmentation and Ejection Fraction Estimation in Echocardiography"
   "Rede neural convolucional híbrida otimizada por algoritmos genéticos para classificação em imagens eletroluminescentes de células fotovoltaicas": "Hybrid convolutional neural network optimized by genetic algorithms for the classification of electroluminescent images of photovoltaic cells"
-  "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacoonal": "Fault Detection in Photovoltaic Module Cells by Computer Vision"
+  "Detecção de Falhas em Células de Módulos Fotovoltaicos por Visão Computacional": "Fault Detection in Photovoltaic Module Cells by Computer Vision"
 
 padroes:
   - { de: '^Aula (\d+)$', para: 'Lecture \1' }

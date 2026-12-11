@@ -264,6 +264,12 @@ def aplicar_ajustes(dados: dict) -> list[str]:
     import yaml
     cfg = yaml.safe_load((Path(__file__).resolve().parent / "config.yml").read_text(encoding="utf-8"))
     feitos = []
+    for aj in (cfg.get("lattes_ajustes") or {}).get("formacao", []):
+        campo = aj.get("campo", "titulo")
+        for f in dados.get("formacao", []):
+            if f.get(campo) == aj.get("de"):
+                f[campo] = aj["para"]
+                feitos.append(f"formação ({campo}): {aj['de']} -> {aj['para']}")
     for aj in (cfg.get("lattes_ajustes") or {}).get("atuacao", []):
         for v in dados.get("atuacao", []):
             if v.get("instituicao") == aj.get("instituicao") and v.get("cargo") == aj.get("de"):

@@ -76,11 +76,20 @@
         <input type="hidden" name="from_name" value="{{ site.titulo }} ({{ lang_html }})">
         <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="campos-duplos">
-          <label>{{ _('contato_nome') }}<input type="text" name="name" required maxlength="120" autocomplete="name"></label>
-          <label>{{ _('contato_email') }}<input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+          <label><span class="rotulo">{{ _('contato_nome') }} <span class="obrigatorio" aria-hidden="true">*</span></span>
+            <input type="text" name="name" required maxlength="120" autocomplete="name" aria-describedby="erro-nome" data-regra="nome">
+            <span class="campo-erro" id="erro-nome" data-msg="{{ _('erro_nome') }}"></span></label>
+          <label><span class="rotulo">{{ _('contato_email') }} <span class="obrigatorio" aria-hidden="true">*</span></span>
+            <input type="email" name="email" required maxlength="160" autocomplete="email" inputmode="email" aria-describedby="erro-email" data-regra="email">
+            <span class="campo-erro" id="erro-email" data-msg="{{ _('erro_email') }}"></span></label>
         </div>
-        <label>{{ _('contato_assunto') }}<input type="text" name="subject" required maxlength="160"></label>
-        <label>{{ _('contato_mensagem') }}<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+        <label><span class="rotulo">{{ _('contato_assunto') }} <span class="obrigatorio" aria-hidden="true">*</span></span>
+          <input type="text" name="subject" required maxlength="160" aria-describedby="erro-assunto" data-regra="texto">
+          <span class="campo-erro" id="erro-assunto" data-msg="{{ _('erro_obrigatorio') }}"></span></label>
+        <label><span class="rotulo">{{ _('contato_mensagem') }} <span class="obrigatorio" aria-hidden="true">*</span></span>
+          <textarea name="message" rows="5" required maxlength="5000" aria-describedby="erro-mensagem" data-regra="texto"></textarea>
+          <span class="campo-erro" id="erro-mensagem" data-msg="{{ _('erro_obrigatorio') }}"></span></label>
+        <p class="nota">{{ _('contato_obrigatorios') }}</p>
         <div class="contato-acoes">
           <button type="submit" class="botao botao-primario" data-enviar>{{ _('contato_enviar') }}</button>
           <p class="contato-status" role="status" aria-live="polite"

@@ -483,3 +483,7 @@ a.cartao-disc:hover, a.cartao-cod-proj:hover, .cartao-cod-proj:hover { transform
 .contato-status.ok { color: #17663a; font-weight: 600; }
 .contato-status.erro { color: #c0392b; font-weight: 600; }
 @media (max-width: 800px) { .contato-int, .campos-duplos { grid-template-columns: 1fr; } }
+.obrigatorio { color: #c0392b; font-weight: 700; }
+.campo-erro { font-size: .82rem; font-weight: 600; color: #c0392b; min-height: 0; }
+.campo-erro:empty { display: none; }
+.contato-form .nota { margin: -.3rem 0 0; font-size: .82rem; }

@@ -150,14 +150,30 @@
     const status = form.querySelector(".contato-status");
     const botao = form.querySelector("[data-enviar]");
     const mostrar = (chave, classe) => { status.textContent = status.dataset[chave]; status.className = "contato-status " + (classe || ""); };
+    // regras: nome sem dígitos (letras, espaços, hífen, apóstrofo e ponto; ao menos 2 letras);
+    // e-mail no formato nome@dominio.ext; assunto e mensagem não podem ficar em branco
+    const REGRAS = {
+      nome: (v) => /^[\p{L}][\p{L}\p{M} .'’-]*$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 2,
+      email: (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v),
+      texto: (v) => v.length > 0,
+    };
+    const conferir = (campo) => {
+      const v = campo.value.trim();
+      const ok = REGRAS[campo.dataset.regra](v);
+      const erro = document.getElementById(campo.getAttribute("aria-describedby"));
+      campo.setAttribute("aria-invalid", String(!ok));
+      if (erro) erro.textContent = ok ? "" : erro.dataset.msg;
+      return ok;
+    };
+    const campos = form.querySelectorAll("[data-regra]");
+    campos.forEach((c) => {
+      c.addEventListener("blur", () => { if (c.value.trim()) conferir(c); });
+      c.addEventListener("input", () => { if (c.getAttribute("aria-invalid") === "true") conferir(c); });
+    });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       let valido = true;
-      form.querySelectorAll("[required]").forEach((c) => {
-        const ok = c.checkValidity() && c.value.trim() !== "";
-        c.setAttribute("aria-invalid", String(!ok));
-        if (!ok) valido = false;
-      });
+      campos.forEach((c) => { if (!conferir(c)) valido = false; });
       if (!valido) { mostrar("invalido", "erro"); form.querySelector('[aria-invalid="true"]').focus(); return; }
       if (form.botcheck.checked) return;  // robôs marcam o campo escondido
       botao.disabled = true; mostrar("enviando");
@@ -167,7 +183,7 @@
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
         });
         const dados = await r.json().catch(() => ({}));
-        if (r.ok && dados.success !== false) { form.reset(); mostrar("ok", "ok"); }
+        if (r.ok && dados.success !== false) { form.reset(); campos.forEach((c) => c.removeAttribute("aria-invalid")); mostrar("ok", "ok"); }
         else mostrar("erro", "erro");
       } catch (_) { mostrar("erro", "erro"); }
       botao.disabled = false;

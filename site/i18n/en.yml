@@ -122,6 +122,10 @@ ui:
   voltar_inicio: "Back to home"
 
   # contato
+  contato_obrigatorios: "* All fields are required."
+  erro_obrigatorio: "Please fill in this field."
+  erro_email: "Enter a valid email, such as name@example.com."
+  erro_nome: "Enter a valid name, without numbers."
   contato_sobre: "Contact"
   contato_titulo: "Get in touch"
   contato_sub: "Questions about the courses, research proposals or collaborations: send a message using the form."
@@ -134,7 +138,7 @@ ui:
   contato_enviando: "Sending…"
   contato_ok: "Message sent. Thank you for getting in touch!"
   contato_erro: "The message could not be sent right now. Please try again later."
-  contato_invalido: "Please fill in all fields with a valid email."
+  contato_invalido: "Please fix the highlighted fields before sending."
   contato_sem_js: "The form requires JavaScript to be enabled in your browser."
 
   # projetos e carrossel

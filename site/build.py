@@ -122,7 +122,7 @@ def instituicoes_html() -> "callable":
             return Markup("")
         if d.get("imagem"):
             return Markup(f'<span class="inst-logo" title="{html.escape(str(nome))}">'
-                          f'<img src="{{{{RAIZ}}}}static/instituicoes/{d["imagem"]}" alt="{html.escape(d.get("sigla", nome))}"></span>')
+                          f'<img src="{{{{RAIZ}}}}static/instituicoes/{html.escape(str(d["imagem"]))}" alt="{html.escape(d.get("sigla", nome))}"></span>')
         return Markup(f'<span class="inst-logo inst-sigla" title="{html.escape(str(nome))}">{html.escape(d.get("sigla", ""))}</span>')
     return instituicao
 

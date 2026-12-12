@@ -77,6 +77,9 @@ jobs:
       - name: Política de segurança de conteúdo (CSP) em todas as páginas
         run: python site/checar.py csp _site
 
+      - name: PROVA NEGATIVA TEMPORÁRIA (arquivo sintético; commit será revertido antes do merge)
+        run: echo "arquivo sintético da prova negativa" > _site/static/intruso-sintetico.txt
+
       - name: Auditoria do artefato (só páginas geradas e arquivos aprovados no manifesto; ZIPs inspecionados)
         run: python site/checar.py artefato _site | tee -a "$GITHUB_STEP_SUMMARY"
 

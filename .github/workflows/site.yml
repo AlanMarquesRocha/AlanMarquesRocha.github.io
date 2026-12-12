@@ -11,6 +11,13 @@ on:
 permissions:
   contents: read
 
+# Fail closed: sem "shell" explícito, o Actions usa "bash -e {0}", SEM pipefail, e uma falha antes de um
+# pipe (ex.: "checar.py artefato | tee") seria mascarada pelo código de saída do último comando.
+# Com pipefail, qualquer comando do pipeline que falhar reprova a etapa.
+defaults:
+  run:
+    shell: bash --noprofile --norc -eo pipefail {0}
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true

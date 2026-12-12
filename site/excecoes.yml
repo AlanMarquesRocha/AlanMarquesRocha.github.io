@@ -9,4 +9,17 @@
 #   responsavel: "Prof. Alan Rocha"
 #   revisado_em: 2026-12-11
 #   validade: 2027-12-31
-[]
+- caminho: 2026.2/RUS0310-aprendizado-de-maquina/aulas/RUS0310_ML_unidade-01.pdf
+  sha256: 26f9907bedecfc82b32d5e53d0d9d146d400098dbb105e494b80898e42981f92
+  regra: "PDF com 3 página(s) só com imagem"
+  motivo: "Páginas 8-10 são diagramas didáticos (IA e aprendizado de máquina) exportados como imagem; revisadas, sem dados pessoais."
+  responsavel: "Prof. Alan Rocha"
+  revisado_em: 2026-12-11
+  validade: 2027-12-31
+- caminho: 2026.2/RUS0310-aprendizado-de-maquina/aulas/RUS0310_ML_unidade-06_parte-3.pdf
+  sha256: ddaa372d62343a625f3c77dd8de32f7747ba2e068ee6f0473b3c7b2945035a78
+  regra: "PDF com 1 página(s) só com imagem"
+  motivo: "Página 37 é um mosaico ilustrativo do conjunto ImageNet; revisada, sem dados pessoais."
+  responsavel: "Prof. Alan Rocha"
+  revisado_em: 2026-12-11
+  validade: 2027-12-31

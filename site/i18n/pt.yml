@@ -20,7 +20,7 @@ ui:
   zoom: "Zoom da página"
   zoom_mais: "Aumentar zoom"
   zoom_menos: "Diminuir zoom"
-  zoom_restaurar: "Restaurar zoom (100%)"
+  zoom_restaurar: "restaurar zoom para 100%"
   voce_esta: "Você está em"
   marca_sub: "UFC · Campus de Russas"
   descricao_site: "Página do Prof. Alan Rocha: materiais das disciplinas, códigos e publicações. Universidade Federal do Ceará, Campus de Russas."

@@ -9,7 +9,7 @@
     <p class="pagina-sub">{{ _('grupos_sub') }}</p>
   </header>
   <div class="grade-projetos">
-    {% for g in grupos %}{{ m.atividade(g, _, t, lang, _('grupo')) }}{% endfor %}
+    {% for g in grupos %}{{ m.atividade(g, _, t, lang, _('grupo'), 2) }}{% endfor %}
   </div>
   {% if lattes and lattes.atualizado_no_lattes %}
   <p class="nota">{{ _('dados_lattes', data=data(lattes.atualizado_no_lattes)) }}</p>

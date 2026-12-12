@@ -43,7 +43,32 @@ O workflow só publica se todas as etapas passarem:
 | Regras de publicação (`site/checar.py`, `site/seguranca.py`) | nomes proibidos (resoluções, notas, protocolos...) e o **conteúdo** dos arquivos: segredos, CPF válido, matrícula com número, e-mail `@alu.ufc.br`, tipo de arquivo, tamanho, links simbólicos, SVG com script; PDFs são lidos por dentro |
 | Testes (`site/tests/`) | regras acima e filtragem de HTML, com dados sintéticos |
 | Links | nenhum link interno quebrado |
+| Análise estática (Bandit) e segredos no histórico (Gitleaks) | barra achados médios/altos do Bandit e qualquer segredo encontrado pelo Gitleaks em todo o histórico; versões e hash fixados |
+| Artefato (`checar.py artefato`) | o site gerado só contém páginas geradas e arquivos **aprovados no manifesto** (mesmo SHA-256); tipo real conferido; ZIPs inspecionados (caminhos, links, senha, tamanho e itens aprovados) |
 | CSP (`checar.py csp`) | toda página tem a política de segurança de conteúdo antes de qualquer recurso e nenhuma tem script, estilo ou evento embutido |
+
+### Publicar um arquivo novo (manifesto)
+
+Todo arquivo que vai para o site (PDFs, códigos, imagens, estáticos) precisa estar aprovado em
+`site/publicacao.yml`, com o SHA-256 do conteúdo revisado. Arquivo novo ou alterado sem aprovação **barra o
+build**. Para publicar:
+
+1. coloque o arquivo na pasta da disciplina;
+2. `make materiais` — lista o que é novo/alterado e já verifica o conteúdo;
+3. abra e revise cada arquivo listado;
+4. `make aprovar-materiais` — grava a aprovação; confira `git diff site/publicacao.yml`;
+5. commit e push (os hooks verificam de novo).
+
+A aprovação no manifesto não libera um arquivo com problema de conteúdo: a verificação continua barrando.
+Falso positivo revisado entra em `site/excecoes.yml` (um arquivo, uma versão/sha256, uma regra, com motivo,
+responsável e validade); se o arquivo mudar, a exceção deixa de valer.
+
+### Hooks locais
+
+`make instalar-hooks` (uma vez por cópia do repositório) liga `pre-commit` (verifica o que está no índice,
+não a pasta) e `pre-push` (verifica todos os commits novos, inclusive intermediários). Hooks locais podem ser
+contornados (`--no-verify`) e não substituem a Push Protection nem os gates do CI; não use `--no-verify` no
+fluxo normal.
 
 Outras proteções:
 - O HTML dos READMEs de código passa por um filtro (`nh3`) que remove scripts, eventos, estilos e esquemas de URL perigosos.
@@ -56,6 +81,7 @@ Outras proteções:
   O tema (`tema.js`) e os redirecionamentos (`redirecionar.js`) ficam em arquivos próprios pelo mesmo motivo.
 - `Referrer-Policy` por meta tag: outros sites recebem só a origem, não o endereço completo da página.
 - Vulnerabilidades são relatadas pelo relato privado do GitHub (ver `SECURITY.md`).
+- O CI roda toda segunda-feira, mesmo sem alterações, para pegar vulnerabilidades novas (sem publicar).
 
 Limitações do GitHub Pages (risco residual aceito): não é possível definir cabeçalhos HTTP próprios. Ficam de fora
 `frame-ancestors`/`X-Frame-Options` (o site pode ser exibido dentro de outro site), `Permissions-Policy`,

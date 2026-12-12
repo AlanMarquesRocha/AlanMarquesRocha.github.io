@@ -1,0 +1,12 @@
+# Exceções às regras de conteúdo: só para falso positivo revisado e aprovado pelo responsável pelo site.
+# Cada exceção vale para UM arquivo, NA versão do sha256 indicado, para UMA regra e até a data de validade.
+# Se o arquivo mudar ou a validade vencer, a exceção deixa de valer e a verificação volta a barrar.
+# Modelo (copie, preencha e remova o "#"):
+# - caminho: pasta/arquivo.pdf
+#   sha256: <sha256sum do arquivo>
+#   regra: "início da mensagem do verificador"
+#   motivo: "o que foi revisado e por que é seguro"
+#   responsavel: "Prof. Alan Rocha"
+#   revisado_em: 2026-12-11
+#   validade: 2027-12-31
+[]

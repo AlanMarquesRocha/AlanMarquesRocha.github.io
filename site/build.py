@@ -34,6 +34,7 @@ import markdown
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import publicacao  # noqa: E402
 import seguranca  # noqa: E402
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -97,11 +98,13 @@ def ferramentas_html(logos: dict):
     def ferramenta(nome, foco=False):
         logo = logos.get(str(nome).lower())
         if not logo:
-            return Markup(f'<span class="pilula ferramenta-texto">{html.escape(str(nome))}</span>')
+            # segurança (Bandit B704): nome escapado com html.escape
+            return Markup(f'<span class="pilula ferramenta-texto">{html.escape(str(nome))}</span>')  # nosec B704
         conteudo, larga = logo
         tab = ' tabindex="0"' if foco else ""
         classe = "ferramenta-logo ferramenta-larga" if larga else "ferramenta-logo"
-        return Markup(f'<span class="{classe}" role="img" aria-label="{html.escape(str(nome))}" '
+        # segurança (Bandit B704): texto escapado com html.escape; o logo vem de site/logos.yml, versionado e revisado
+        return Markup(f'<span class="{classe}" role="img" aria-label="{html.escape(str(nome))}" '  # nosec B704
                       f'data-nome="{html.escape(str(nome))}"{tab}>{conteudo}</span>')
 
     def ordenar(nomes):
@@ -121,9 +124,11 @@ def instituicoes_html() -> "callable":
         if not d:
             return Markup("")
         if d.get("imagem"):
-            return Markup(f'<span class="inst-logo" title="{html.escape(str(nome))}">'
+            # segurança (Bandit B704): vazio, sem dado externo
+            return Markup(f'<span class="inst-logo" title="{html.escape(str(nome))}">'  # nosec B704
                           f'<img src="{{{{RAIZ}}}}static/instituicoes/{html.escape(str(d["imagem"]))}" alt="{html.escape(d.get("sigla", nome))}"></span>')
-        return Markup(f'<span class="inst-logo inst-sigla" title="{html.escape(str(nome))}">{html.escape(d.get("sigla", ""))}</span>')
+        # segurança (Bandit B704): nome, sigla e arquivo escapados com html.escape; dados de site/instituicoes.yml
+        return Markup(f'<span class="inst-logo inst-sigla" title="{html.escape(str(nome))}">{html.escape(d.get("sigla", ""))}</span>')  # nosec B704
     return instituicao
 
 
@@ -222,9 +227,12 @@ def arquivos_versionados() -> list[str]:
     saida = git("ls-files", "-z")
     if saida:
         return sorted(p for p in saida.split("\0") if p)
-    print("aviso: git indisponível; usando todos os arquivos da pasta", file=sys.stderr)
-    return sorted(str(p.relative_to(RAIZ)).replace("\\", "/") for p in RAIZ.rglob("*")
-                  if p.is_file() and ".git" not in p.parts)
+    # sem git, a única fonte confiável é o manifesto aprovado (nunca "tudo o que está na pasta")
+    print("aviso: git indisponível; usando só os arquivos do manifesto de publicação", file=sys.stderr)
+    aprovados = publicacao.Manifesto.carregar().aprovados
+    textos = [str(p.relative_to(RAIZ)).replace("\\", "/") for p in (SITE / "disciplinas").glob("*.yml")]
+    textos += [str(p.relative_to(RAIZ)).replace("\\", "/") for p in RAIZ.glob("[0-9][0-9][0-9][0-9].[0-9]/**/README.md")]
+    return sorted(set(aprovados) | set(textos))
 
 
 def data_git(caminho: str) -> str:
@@ -414,6 +422,7 @@ class Construtor:
         self.config = yaml.safe_load((SITE / "config.yml").read_text(encoding="utf-8"))
         self.versionados = arquivos_versionados()
         self.versionados_set = set(self.versionados)
+        self.manifesto = publicacao.Manifesto.carregar()
         self.disciplinas: dict[str, Disciplina] = {}
         self.ofertas: "OrderedDict[str, list[Oferta]]" = OrderedDict()
         self.codigos: list[ProjetoCodigo] = []
@@ -426,6 +435,39 @@ class Construtor:
         self.lattes = json.loads(lattes.read_text(encoding="utf-8")) if lattes.exists() else None
 
     # ---------- arquivos ----------
+    def verificar_publicacao(self) -> None:
+        """Antes de gerar: todo arquivo que vai ao site (cópia ou ZIP) precisa estar aprovado com o mesmo
+        conteúdo; arquivo aprovado que sumiu também falha (o manifesto precisa ser revisto)."""
+        erros = []
+        publicados = [p for p in self.versionados if publicacao.classe_de(p)]
+        for p in publicados:
+            alvo = RAIZ / p
+            if alvo.is_symlink():
+                erros.append(f"{p}: link simbólico não é publicado")
+            elif alvo.is_file():
+                motivo = self.manifesto.problema(p, alvo.read_bytes())
+                if motivo:
+                    erros.append(f"{p}: {motivo}")
+        for p in self.manifesto.aprovados:
+            if p not in self.versionados_set or not (RAIZ / p).is_file():
+                erros.append(f"{p}: aprovado no manifesto, mas ausente do repositório")
+        if erros:
+            for e in erros:
+                print(f"ERRO: publicação — {e}", file=sys.stderr)
+            raise SystemExit("Publicação bloqueada: revise os arquivos e rode `make aprovar-materiais` "
+                             f"({len(erros)} problema(s)).")
+
+    def copiar_aprovado(self, origem: str, destino_rel: str) -> None:
+        dados = (RAIZ / origem).read_bytes()
+        motivo = self.manifesto.problema(origem, dados)
+        if motivo:  # defesa em profundidade: verificar_publicacao já deveria ter barrado
+            raise SystemExit(f"Publicação bloqueada: {origem}: {motivo}")
+        alvo = (self.saida / destino_rel).resolve()
+        if self.saida.resolve() not in alvo.parents:
+            raise SystemExit(f"Publicação bloqueada: destino fora do site ({destino_rel})")
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        alvo.write_bytes(dados)
+
     def arquivos_em(self, pasta: str) -> list[str]:
         prefixo = pasta.rstrip("/") + "/"
         return [p for p in self.versionados if p.startswith(prefixo)
@@ -491,7 +533,8 @@ class Construtor:
         # separador "·" entre links vira espaço (os links já são botões)
         resultado = "".join(partes)
         resultado = re.sub(r"(</a>|</span>)\s*·\s*(<a|<span)", r"\1 \2", resultado)
-        return Markup(resultado)
+        # segurança (Bandit B704): cada parte passa por html.escape (fmt) ou é montada com valores escapados
+        return Markup(resultado)  # nosec B704
 
     # ---------- README principal ----------
     def ler_readme_principal(self) -> list[tuple[str, list[str], str]]:
@@ -717,9 +760,12 @@ class Construtor:
             return f'{attr}="{self.url_github}/tree/{self.ramo}/{html.escape(alvo)}"'
 
         corpo = re.sub(r'(href|src)="([^"]+)"', ajustar, corpo)
-        corpo = re.sub(r"<h([1-5])>", lambda m: f"<h{min(int(m.group(1)) + 1, 6)}>", corpo)
-        corpo = re.sub(r"</h([1-5])>", lambda m: f"</h{min(int(m.group(1)) + 1, 6)}>", corpo)
-        proj.readme_html = Markup(seguranca.sanitizar_html(corpo))  # filtrado antes de ser marcado como seguro
+        # o menor nível de título do README vira h2 (a página já tem o h1), sem pular níveis
+        niveis = [int(n) for n in re.findall(r"<h([1-6])>", corpo)]
+        desloc = 2 - min(niveis) if niveis else 0
+        corpo = re.sub(r"<(/?)h([1-6])>", lambda m: f"<{m.group(1)}h{max(2, min(int(m.group(2)) + desloc, 6))}>", corpo)
+        # segurança (Bandit B704): HTML do README filtrado por nh3 (seguranca.sanitizar_html) antes de ser marcado como seguro
+        proj.readme_html = Markup(seguranca.sanitizar_html(corpo))  # filtrado antes de ser marcado como seguro  # nosec B704
 
     # ---------- publicações ----------
     def publicacoes(self) -> dict:
@@ -787,6 +833,7 @@ class Construtor:
 
     # ---------- execução ----------
     def preparar(self) -> None:
+        self.verificar_publicacao()
         self.descobrir_codigos()
         entradas = self.ler_readme_principal()
         for semestre, (pasta,), linha_json in entradas:
@@ -947,22 +994,11 @@ class Construtor:
         if pubs:
             (self.saida / "publicacoes" / "publicacoes.bib").write_text(self.bibtex(pubs), encoding="utf-8")
 
-        # arquivos das disciplinas (só os versionados) e estáticos
-        for p in self.versionados:
-            if SEMESTRE_RE.match(p.split("/")[0]) and PurePosixPath(p).name not in ("README.md", ".gitkeep"):
-                alvo = self.saida / p
-                alvo.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(RAIZ / p, alvo)
-        shutil.copytree(SITE / "static", self.saida / "static")
-        # imagens dos projetos (nada além de imagens sai dessas pastas)
-        for img in (SITE / "projetos").glob("*/*"):
-            if img.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".svg"}:
-                alvo = self.saida / "projetos" / img.parent.name / img.name
-                alvo.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(img, alvo)
-        for p in self.versionados:
-            if p.startswith("assets/"):
-                shutil.copy2(RAIZ / p, self.saida / "static" / PurePosixPath(p).name)
+        # arquivos das disciplinas, estáticos, assets e imagens dos projetos: só os aprovados no manifesto
+        # (site/publicacao.yml), com o conteúdo aprovado; nada de cópia de pasta inteira
+        for destino_rel, (origem, _h) in sorted(self.manifesto.destinos().items()):
+            if origem in self.versionados_set:
+                self.copiar_aprovado(origem, destino_rel)
         self.sitemap()
         self.redirecionamentos()
         for tr in self.tradutores:
@@ -998,7 +1034,12 @@ class Construtor:
         with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
             for a in ([proj.caminho] if proj.caminho in self.versionados_set else self.arquivos_em(proj.caminho)):
                 rel = a[len(proj.caminho) + 1:] or PurePosixPath(a).name
-                z.write(RAIZ / a, f"{pasta_zip}/{rel}")
+                dados = (RAIZ / a).read_bytes()
+                motivo = self.manifesto.problema(a, dados)
+                if motivo:
+                    raise SystemExit(f"Publicação bloqueada: {a} (ZIP {nome}): {motivo}")
+                z.writestr(zipfile.ZipInfo(f"{pasta_zip}/{rel}", date_time=(2020, 1, 1, 0, 0, 0)), dados,
+                           compress_type=zipfile.ZIP_DEFLATED)
         proj.zip_nome = nome
         proj.zip_tamanho = tamanho(destino.stat().st_size)
 

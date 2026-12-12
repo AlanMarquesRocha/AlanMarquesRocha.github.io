@@ -94,7 +94,7 @@
        role="region" aria-roledescription="{{ _('carrossel') }}" aria-label="{{ _('nav_publicacoes') }}">
     <div class="carrossel-trilho" tabindex="0">
       {% for p in carrossel %}
-      <article class="slide" role="group" aria-roledescription="slide" aria-label="{{ _('contador', i=loop.index, n=carrossel | length) }}">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="{{ _('contador', i=loop.index, n=carrossel | length) }}">
         <span class="pub-tipo">{{ _('tipo_' ~ p.tipo) }}{% if p.ano %} · {{ p.ano }}{% endif %}</span>
         <h3 class="slide-titulo">
           {% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.titulo }}</a>
@@ -103,7 +103,7 @@
         </h3>
         <p class="slide-autores">{% for a in p.autores %}{% if a.eu %}<strong>{{ a.nome }}</strong>{% else %}{{ a.nome }}{% endif %}{{ "; " if not loop.last }}{% endfor %}</p>
         {% if p.veiculo %}<p class="slide-veiculo"><em>{{ p.veiculo }}</em></p>{% endif %}
-      </article>
+      </div>
       {% endfor %}
     </div>
     <div class="carrossel-controles">

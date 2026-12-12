@@ -1,0 +1,10 @@
+#!/bin/sh
+# Python usado pelos hooks: o .venv do projeto (com as dependências travadas) ou, na falta dele, o python3.
+# Se as dependências não estiverem disponíveis, o hook falha (fail closed) em vez de deixar passar.
+RAIZ=$(git rev-parse --show-toplevel)
+if [ -x "$RAIZ/.venv/bin/python" ]; then PY="$RAIZ/.venv/bin/python"; else PY=python3; fi
+if ! "$PY" -c "import yaml, nh3, pypdf" 2>/dev/null; then
+  echo "hook de segurança: dependências ausentes. Rode 'make dependencias' (envio bloqueado)." >&2
+  exit 1
+fi
+exec "$PY" "$RAIZ/site/checar.py" "$@"

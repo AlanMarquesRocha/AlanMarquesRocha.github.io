@@ -46,6 +46,7 @@
       raizZoom.style.zoom = z === 1 ? "" : String(z);
       barraZoom.style.zoom = z === 1 ? "" : String(1 / z);   // a barra mantém sempre o mesmo tamanho
       valor.textContent = `${Math.round(z * 100)}%`;
+      valor.setAttribute("aria-label", `${valor.textContent} – ${valor.dataset.rotulo}`);  // inclui o texto visível
       mais.disabled = z >= NIVEIS[NIVEIS.length - 1];
       menos.disabled = z <= NIVEIS[0];
       try { z === 1 ? localStorage.removeItem("zoom") : localStorage.setItem("zoom", String(z)); } catch (e) { /* sem armazenamento */ }
@@ -94,7 +95,7 @@
       contador.textContent = modelo.replace("{i}", i + 1).replace("{n}", slides.length);
       ant.disabled = i <= 0;
       prox.disabled = i >= slides.length - 1;
-      slides.forEach((s, k) => s.setAttribute("aria-hidden", String(k !== i)));
+      slides.forEach((s, k) => { s.inert = k !== i; s.removeAttribute("aria-hidden"); });
     };
     ant.addEventListener("click", () => ir(atual() - 1));
     prox.addEventListener("click", () => ir(atual() + 1));

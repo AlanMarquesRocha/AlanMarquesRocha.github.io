@@ -1,0 +1,4 @@
+#!/bin/sh
+# Verifica o conteúdo PREPARADO para o commit (índice do git), não a pasta de trabalho:
+# segredos, dados pessoais, nomes proibidos, tipos de arquivo e aprovação no manifesto.
+exec "$(git rev-parse --show-toplevel)/.githooks/_python" indice

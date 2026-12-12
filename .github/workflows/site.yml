@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"   # auditoria semanal (segunda, 06:17 em Brasília), mesmo sem alterações; não publica
 
 permissions:
   contents: read
@@ -39,6 +41,20 @@ jobs:
           /tmp/auditoria/bin/pip install --require-hashes -r site/requirements-audit.lock
           /tmp/auditoria/bin/pip-audit -r site/requirements.lock --require-hashes --disable-pip
 
+      - name: Análise estática do gerador (Bandit; barra achados médios e altos)
+        run: /tmp/auditoria/bin/bandit -q -r site -x site/tests --severity-level medium --confidence-level medium
+
+      - name: Segredos em todo o histórico (Gitleaks, versão e hash fixados)
+        env:
+          GITLEAKS_VERSAO: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSAO}/gitleaks_${GITLEAKS_VERSAO}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner --exit-code 1 .
+
       - name: Regras de publicação (arquivos e conteúdo)
         run: python site/checar.py repo
 
@@ -54,8 +70,12 @@ jobs:
       - name: Política de segurança de conteúdo (CSP) em todas as páginas
         run: python site/checar.py csp _site
 
+      - name: Auditoria do artefato (só páginas geradas e arquivos aprovados no manifesto; ZIPs inspecionados)
+        run: python site/checar.py artefato _site | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # o artefato publicado é exatamente a pasta validada acima, nesta mesma execução
       - name: Empacotar para o Pages
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
@@ -63,7 +83,7 @@ jobs:
   deploy:
     name: Publicar
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

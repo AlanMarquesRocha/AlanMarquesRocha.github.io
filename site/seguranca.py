@@ -18,7 +18,7 @@ from pathlib import PurePosixPath
 EXTENSOES_PERMITIDAS = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".py", ".md", ".txt",
                         ".ttf", ".otf", ".woff", ".woff2", ".gitkeep"}
 TAMANHO_MAXIMO = 25 * 1024 * 1024          # 25 MB por arquivo
-TAMANHO_TEXTO = 2 * 1024 * 1024            # arquivos de texto maiores que isso não são lidos como texto
+# arquivos de texto são lidos por inteiro (até TAMANHO_MAXIMO): não há parte sem inspeção
 
 SEGREDOS = {
     "chave privada": re.compile(r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----"),
@@ -30,6 +30,8 @@ SEGREDOS = {
 }
 
 CPF = re.compile(r"\b(\d{3})\.(\d{3})\.(\d{3})-(\d{2})\b")
+# CPF sem pontuação só com contexto ("CPF: 12345678909"), para não confundir com outros números
+CPF_CONTEXTO = re.compile(r"\bC\.?P\.?F\.?\b[^0-9\n]{0,20}(\d{3}\.?\d{3}\.?\d{3}-?\d{2})\b", re.I)
 MATRICULA = re.compile(r"matr[ií]cula\s*(?:n[º°o.]*\s*)?[:\-]?\s*\d{5,}", re.I)
 EMAIL_ALUNO = re.compile(r"[A-Za-z0-9._%+\-]+@alu\.ufc\.br\b", re.I)
 
@@ -55,7 +57,8 @@ def segredos_em(texto: str) -> list[str]:
 
 def dados_pessoais_em(texto: str) -> list[str]:
     achados = []
-    if any(cpf_valido("".join(m.groups())) for m in CPF.finditer(texto)):
+    if any(cpf_valido("".join(m.groups())) for m in CPF.finditer(texto)) \
+            or any(cpf_valido(re.sub(r"\D", "", m.group(1))) for m in CPF_CONTEXTO.finditer(texto)):
         achados.append("CPF")
     if MATRICULA.search(texto):
         achados.append("matrícula de estudante")
@@ -64,8 +67,101 @@ def dados_pessoais_em(texto: str) -> list[str]:
     return achados
 
 
+# SVG: só desenho estático. Elementos e atributos fora destas listas recusam o arquivo.
+SVG_ELEMENTOS = {"svg", "g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "defs",
+                 "lineargradient", "radialgradient", "stop", "clippath", "mask", "title", "desc", "use",
+                 "symbol", "text", "tspan", "pattern", "metadata", "style", "marker"}
+SVG_ATRIBUTO_PROIBIDO = re.compile(r"^on|^formaction$", re.I)
+
+
 def svg_ativo(texto: str) -> bool:
-    return bool(SVG_ATIVO.search(texto))
+    """True se o SVG não puder ser lido com segurança ou tiver qualquer coisa além de desenho estático."""
+    import xml.etree.ElementTree as ET
+    if SVG_ATIVO.search(texto) or re.search(r"<!(?:DOCTYPE|ENTITY)", texto, re.I):
+        return True
+    try:
+        # segurança (Bandit B314): DOCTYPE/ENTITY recusados acima, antes do parse
+        raiz = ET.fromstring(texto.encode("utf-8"))  # nosec B314
+    except ET.ParseError:
+        return True
+    for el in raiz.iter():
+        nome = el.tag.rsplit("}", 1)[-1].lower() if isinstance(el.tag, str) else ""
+        if nome not in SVG_ELEMENTOS:
+            return True
+        if nome == "style" and re.search(r"@import|url\s*\(\s*['\"]?\s*(?!#)", el.text or "", re.I):
+            return True
+        for atributo, valor in el.attrib.items():
+            local = atributo.rsplit("}", 1)[-1]
+            if SVG_ATRIBUTO_PROIBIDO.search(local):
+                return True
+            if local == "href" and not valor.strip().startswith("#"):
+                return True
+            if re.search(r"url\s*\(\s*['\"]?\s*(?!#)", valor, re.I):
+                return True
+    return False
+
+
+# tipo real pelos primeiros bytes (a extensão sozinha não basta)
+ASSINATURAS = {
+    ".pdf": (b"%PDF-",), ".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",),
+    ".gif": (b"GIF87a", b"GIF89a"), ".webp": (b"RIFF",), ".woff": (b"wOFF",), ".woff2": (b"wOF2",),
+    ".ttf": (b"\x00\x01\x00\x00", b"true"), ".otf": (b"OTTO",), ".zip": (b"PK\x03\x04", b"PK\x05\x06"),
+}
+
+
+def tipo_confere(ext: str, dados: bytes) -> bool:
+    if ext not in ASSINATURAS:
+        return True
+    if ext == ".webp":
+        return dados[:4] == b"RIFF" and dados[8:12] == b"WEBP"
+    return dados.startswith(ASSINATURAS[ext])
+
+
+def imagem_com_localizacao(dados: bytes) -> bool:
+    """JPEG com bloco EXIF de GPS (0x8825) ou XMP com coordenadas; PNG com EXIF/XMP com GPS."""
+    trecho = dados[:262144]
+    if b"Exif\x00\x00" in trecho:
+        exif = trecho[trecho.index(b"Exif\x00\x00"):]
+        if b"\x88\x25" in exif[:65536] or b"\x25\x88" in exif[:65536]:
+            return True
+    return bool(re.search(rb"exif:GPS(?:Latitude|Longitude)|<exif:GPS", trecho))
+
+
+def inspecionar_pdf(dados: bytes) -> tuple[str, list[str]]:
+    """Texto do PDF e problemas estruturais: conteúdo ativo, anexos e páginas sem texto (digitalizadas).
+    Falha de leitura vira exceção: quem chama decide bloquear."""
+    import io
+    import logging
+    from pypdf import PdfReader
+    logging.getLogger("pypdf").setLevel(logging.ERROR)
+    leitor = PdfReader(io.BytesIO(dados))
+    if leitor.is_encrypted:
+        return "", ["PDF protegido por senha: revise manualmente antes de publicar"]
+    problemas, partes, digitalizadas = [], [], []
+    raiz = leitor.trailer["/Root"]
+    nomes = raiz.get("/Names")
+    nomes = nomes.get_object() if nomes is not None else {}
+    if "/JavaScript" in nomes or "/JS" in str(raiz.get("/OpenAction", "")):
+        problemas.append("PDF com JavaScript")
+    if "/EmbeddedFiles" in nomes:
+        problemas.append("PDF com arquivos anexados")
+    if re.search(rb"/(?:Launch|JavaScript|JS|RichMedia|XFA)\b", dados):
+        problemas.append("PDF com ação ou conteúdo ativo")
+    for n, pagina in enumerate(leitor.pages, 1):
+        texto = pagina.extract_text() or ""
+        partes.append(texto)
+        recursos = pagina.get("/Resources")
+        recursos = recursos.get_object() if recursos is not None else {}
+        xobjs = recursos.get("/XObject")
+        tem_imagem = bool(xobjs) and any(
+            (xobjs.get_object()[k].get_object().get("/Subtype") == "/Image") for k in xobjs.get_object())
+        if tem_imagem and len(texto.strip()) < 20:
+            digitalizadas.append(n)
+    if digitalizadas:
+        problemas.append(f"PDF com {len(digitalizadas)} página(s) só com imagem (digitalizada?): revise manualmente")
+    meta = leitor.metadata or {}
+    partes += [str(v) for v in meta.values() if v]
+    return "\n".join(partes), problemas
 
 
 def texto_de_pdf(dados: bytes) -> str:
@@ -100,18 +196,24 @@ def verificar_arquivo(caminho: str, dados: bytes, modo_git: str = "100644") -> l
     if e_conteudo_publico(caminho) and ext not in EXTENSOES_PERMITIDAS:
         problemas.append(f"tipo de arquivo não permitido no conteúdo público ({ext or 'sem extensão'})")
 
+    if ext in ASSINATURAS and not tipo_confere(ext, dados):
+        return problemas + [f"conteúdo não corresponde à extensão {ext}"]
+    if ext in (".jpg", ".jpeg", ".png", ".webp") and imagem_com_localizacao(dados):
+        problemas.append("imagem com localização GPS nos metadados")
+
     if ext == ".pdf":
         try:
-            texto = texto_de_pdf(dados)
+            texto, estruturais = inspecionar_pdf(dados)
         except Exception:  # PDF que não pode ser lido não pode ser verificado
             return problemas + ["PDF ilegível: revise manualmente antes de publicar"]
+        problemas += estruturais
         if len(texto.strip()) < 50:
             problemas.append("PDF sem texto legível (imagem escaneada?): revise manualmente antes de publicar")
         problemas += [f"possível {d}" for d in dados_pessoais_em(texto)]
         problemas += [f"possível {s}" for s in segredos_em(texto)]
         return problemas
 
-    if len(dados) <= TAMANHO_TEXTO and b"\x00" not in dados[:4096]:
+    if len(dados) <= TAMANHO_MAXIMO and b"\x00" not in dados[:4096]:
         texto = dados.decode("utf-8", errors="ignore")
         problemas += [f"possível {s}" for s in segredos_em(texto)]
         if e_conteudo_publico(caminho):
